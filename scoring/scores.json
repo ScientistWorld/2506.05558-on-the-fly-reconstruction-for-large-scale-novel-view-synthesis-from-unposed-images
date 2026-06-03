@@ -14,12 +14,25 @@
           "requires_precomputed_poses": 0.0,
           "num_anchors": 1.0,
           "num_keyframes": 185.0
+        },
+        "ours_counter": {
+          "psnr": 25.51150631904602,
+          "ssim": 0.8585067232449849,
+          "lpips": 0.2360014523069064,
+          "requires_precomputed_poses": 0.0,
+          "num_anchors": 1.0,
+          "num_keyframes": 196.0
         }
       },
       "_metadata_by_method": {
         "ours": {
           "output_dir": "checkpoints/on_the_fly_mipnerf360_garden",
           "data_dir": "data/downloads/MipNeRF360/garden",
+          "source": "method output metadata.json"
+        },
+        "ours_counter": {
+          "output_dir": "/home/user/checkpoints/on_the_fly_mipnerf360_counter",
+          "data_dir": "/home/user/data/downloads/MipNeRF360/counter",
           "source": "method output metadata.json"
         }
       }
