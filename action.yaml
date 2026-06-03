@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Retry after forcing local CUDA extension rebuilds with a broader TORCH_CUDA_ARCH_LIST and cleaning run.sh, then run official on-the-fly NVS on MipNeRF360 garden."
+notes: "Retry after disabling uv cache for local CUDA extension builds so fused_ssim is freshly compiled for H200/sm90, then run official on-the-fly NVS on MipNeRF360 garden."

@@ -38,7 +38,7 @@ fi
 
 cd "$METHOD_DIR"
 uv pip install --system plyfile tqdm opencv-python lpips
-uv pip install --system --no-build-isolation --reinstall \
+uv pip install --system --no-cache --no-build-isolation --reinstall \
     submodules/diff-gaussian-rasterization \
     submodules/fused-ssim \
     submodules/simple-knn

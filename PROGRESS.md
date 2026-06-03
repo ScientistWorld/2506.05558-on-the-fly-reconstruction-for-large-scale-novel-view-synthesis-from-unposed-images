@@ -28,6 +28,7 @@ No reproduction run has completed successfully yet. Current milestone remains `n
 - The fifth environment setup attempt reached PyTorch CUDA extension compilation and failed because no GPU was visible during setup, leaving PyTorch unable to infer CUDA architectures. Fixed by setting `TORCH_CUDA_ARCH_LIST` explicitly and bounding `MAX_JOBS`.
 - Job `57cdb7ed-07b` reached method startup on GPU and failed while CuPy JIT-compiled the paper's RANSAC CUDA kernel. CuPy 14's bundled CUDA C++ headers require C++17, while the official code requested C++14. Fixed both CuPy raw modules (`ransac.py` and `guided_mvs.py`) to compile with C++17.
 - Job `ec5cfce9-f7f` progressed further: the method compiled the feature extractor, began reconstruction, created seven keyframes, and reached the first Gaussian optimization loop. It failed in `fused_ssim` with "no kernel image is available for execution on the device", meaning the setup-built CUDA extensions did not include the assigned GPU architecture. Fixed by adding Pascal architectures to `TORCH_CUDA_ARCH_LIST`, forcing local extension reinstall/rebuilds, and cleaning stale template commands from `scripts/run.sh`.
+- Job `3e9da387-88e` ran on NVIDIA H200 GPUs (compute capability 9.0) and failed at the same `fused_ssim` kernel launch, indicating the prior setup likely reused cached local extension wheels instead of recompiling with the updated architecture list. Fixed by adding `--no-cache` to the local CUDA extension install command so setup must rebuild them.
 
 ## Deviations from Paper
 

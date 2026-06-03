@@ -50,5 +50,9 @@
 - Second compute job reached the paper method's reconstruction loop, added keyframes, and entered Gaussian optimization.
 - Runtime failed in the setup-built `fused_ssim` CUDA extension due a missing GPU architecture image; patched setup to rebuild local extensions for a broader architecture list.
 
+### [2026-06-03 08:45] - none
+- Third compute job confirmed the assigned GPU architecture is H200 / compute capability 9.0.
+- The same `fused_ssim` kernel-image error persisted, so setup now disables uv cache for local CUDA extension builds to prevent stale wheel reuse.
+
 ## Stop Justification
 - Not stopped.
