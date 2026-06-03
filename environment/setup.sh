@@ -37,6 +37,8 @@ if [ ! -d "$METHOD_DIR" ]; then
 fi
 
 cd "$METHOD_DIR"
+echo "Rebuilding local CUDA extensions for TORCH_CUDA_ARCH_LIST=$TORCH_CUDA_ARCH_LIST"
+uv pip uninstall --system diff-gaussian-rasterization fused-ssim simple-knn || true
 uv pip install --system plyfile tqdm opencv-python lpips
 uv pip install --system --no-cache --no-build-isolation --reinstall \
     submodules/diff-gaussian-rasterization \

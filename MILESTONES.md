@@ -58,5 +58,9 @@
 - Fourth compute job rebuilt setup but still failed at `fused_ssim` on H100 / compute capability 9.0.
 - Found and patched `fused-ssim`'s custom setup script, which ignored `TORCH_CUDA_ARCH_LIST` and omitted `sm_90` from fallback builds.
 
+### [2026-06-03 09:01] - none
+- Fifth compute job still used a `fused_ssim` binary without a kernel image for H200 / compute capability 9.0.
+- Updated setup to uninstall and rebuild the method's local CUDA extensions so the patched `fused-ssim` setup script is applied in the environment overlay.
+
 ## Stop Justification
 - Not stopped.
