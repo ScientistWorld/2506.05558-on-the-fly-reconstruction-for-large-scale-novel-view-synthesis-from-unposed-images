@@ -42,5 +42,9 @@
 - Environment setup reached compilation of the paper method's CUDA extensions.
 - Added an explicit CUDA architecture list for setup-time extension builds where no GPU is visible.
 
+### [2026-06-03 08:24] - none
+- First compute job reached method startup and attempted CuPy JIT compilation of the paper's RANSAC kernel.
+- Runtime failed because CuPy 14 requires C++17 for raw kernels; patched both CuPy raw modules to compile as C++17.
+
 ## Stop Justification
 - Not stopped.

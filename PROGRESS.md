@@ -10,7 +10,7 @@
 
 ## Results
 
-No GPU job has completed yet. Current milestone remains `none`.
+No reproduction run has completed successfully yet. Current milestone remains `none`.
 
 ## Remaining
 
@@ -26,6 +26,7 @@ No GPU job has completed yet. Current milestone remains `none`.
 - The third environment setup attempt reached `graphdecoviewer` and failed because that first-party submodule uses the `hatchling` build backend without declaring it for the non-isolated build. Fixed by installing `hatchling` before repository requirements.
 - The fourth environment setup attempt reached `imgui-bundle`, a transitive interactive-viewer dependency of `graphdecoviewer`, and failed on another undeclared build backend. The reproduction runs headless with `--viewer_mode none`, so `train.py` now imports viewer modules lazily and `setup.sh` installs only headless method dependencies plus the core rasterization/SSIM/KNN extensions.
 - The fifth environment setup attempt reached PyTorch CUDA extension compilation and failed because no GPU was visible during setup, leaving PyTorch unable to infer CUDA architectures. Fixed by setting `TORCH_CUDA_ARCH_LIST` explicitly and bounding `MAX_JOBS`.
+- Job `57cdb7ed-07b` reached method startup on GPU and failed while CuPy JIT-compiled the paper's RANSAC CUDA kernel. CuPy 14's bundled CUDA C++ headers require C++17, while the official code requested C++14. Fixed both CuPy raw modules (`ransac.py` and `guided_mvs.py`) to compile with C++17.
 
 ## Deviations from Paper
 
