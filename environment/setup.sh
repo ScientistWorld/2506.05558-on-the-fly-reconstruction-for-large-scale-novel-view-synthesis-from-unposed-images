@@ -22,7 +22,7 @@ uv pip install --system \
     torch==2.7.0 torchvision==0.22.0 \
     --index-url https://download.pytorch.org/whl/cu128
 
-uv pip install --system xformers==0.0.30 cupy-cuda12x
+uv pip install --system xformers==0.0.30 cupy-cuda12x hatchling
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORKSPACE_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"

@@ -30,5 +30,9 @@
 - Environment setup reached the official repository's local extension builds.
 - Fixed uv build isolation so first-party extension packages can import the already installed `torch` dependency during setup.
 
+### [2026-06-03 07:56] - none
+- Environment setup reached the `graphdecoviewer` submodule build.
+- Added the missing `hatchling` build backend dependency to `setup.sh`.
+
 ## Stop Justification
 - Not stopped.

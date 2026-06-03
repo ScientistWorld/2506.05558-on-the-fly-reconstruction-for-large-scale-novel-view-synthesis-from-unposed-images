@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Retry after disabling uv build isolation for local CUDA extensions, then run official on-the-fly NVS on MipNeRF360 garden and evaluate PSNR/SSIM/LPIPS plus the no-precomputed-poses constraint."
+notes: "Retry after adding missing hatchling build backend for graphdecoviewer, then run official on-the-fly NVS on MipNeRF360 garden and evaluate PSNR/SSIM/LPIPS plus the no-precomputed-poses constraint."
