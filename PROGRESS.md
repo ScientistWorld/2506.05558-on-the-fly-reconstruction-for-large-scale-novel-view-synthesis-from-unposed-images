@@ -19,7 +19,8 @@
 
 ## Remaining
 
-- Higher milestones would require additional datasets or reproducing the paper's ablations.
+- A `bonsai` run has been queued to complete the three official MipNeRF360 scenes packaged in this workspace.
+- Higher milestones after that would require additional datasets or reproducing the paper's ablations.
 
 ## Issues
 

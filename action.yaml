@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Reproduced the core claim on two MipNeRF360 scenes with the official on-the-fly method; validation passes."
+notes: "Run the official on-the-fly method on the remaining MipNeRF360 bonsai scene to extend the core claim coverage."
