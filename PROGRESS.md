@@ -2,19 +2,25 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Official repository cloned into `method/on-the-fly-nvs`.
+- XFeat loading is patched to use a local vendored checkout and local `xfeat.pt`, avoiding compute-node internet access.
+- Depth-Anything-V2 Large and XFeat weights are cached locally.
+- Official MipNeRF360 data has been downloaded and extracted under `data/downloads/MipNeRF360`.
+- `scripts/method.sh` runs the official method on MipNeRF360 `garden` with `test_hold=8`, writes a run manifest, and calls the reusable evaluator.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No GPU job has completed yet. Current milestone remains `none`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Submit and inspect the first GPU run.
+- If the run succeeds, compare PSNR/SSIM/LPIPS against the paper's MipNeRF360 Table 1 values.
+- If setup or runtime fails, fix the container or dependency issue and resubmit.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- Shared model storage is read-only in this environment, so pretrained checkpoints are stored in the workspace and fetched by `scripts/download.sh`.
 
 ## Deviations from Paper
 
@@ -35,3 +41,5 @@
      The test: could someone reading your code identify which algorithm from
      the paper you implemented? If not, you replaced the method. -->
 
+- The first run targets one official MipNeRF360 scene (`garden`) rather than the paper's full average across `garden`, `bonsai`, and `counter`.
+- The method implementation is the official released code. Patches are limited to replacing runtime internet loading with local checkpoint loading.

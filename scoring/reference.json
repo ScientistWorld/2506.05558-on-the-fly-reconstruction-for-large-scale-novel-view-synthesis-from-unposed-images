@@ -1,0 +1,65 @@
+{
+  "experiments": {
+    "mipnerf360_unposed_nvs": {
+      "description": "MipNeRF360 average novel-view synthesis from ordered unposed images, reported in Table 1 of the paper.",
+      "weight": 1.0,
+      "primary_metric": "psnr",
+      "metrics": {
+        "psnr": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "ssim": {
+          "higher_is_better": true,
+          "coefficient": 0.3
+        },
+        "lpips": {
+          "higher_is_better": false,
+          "coefficient": -0.3
+        },
+        "requires_precomputed_poses": {
+          "higher_is_better": false,
+          "coefficient": -0.5
+        },
+        "num_anchors": {
+          "higher_is_better": false,
+          "coefficient": -0.05
+        },
+        "num_keyframes": {
+          "higher_is_better": false,
+          "coefficient": -0.02
+        }
+      },
+      "results": {
+        "photo_slam": {
+          "type": "baseline",
+          "psnr": 16.54,
+          "ssim": 0.505,
+          "lpips": 0.603,
+          "requires_precomputed_poses": 0.0
+        },
+        "monogs": {
+          "type": "baseline",
+          "psnr": 14.46,
+          "ssim": 0.436,
+          "lpips": 0.663,
+          "requires_precomputed_poses": 0.0
+        },
+        "colmap_3dgs_7k": {
+          "type": "baseline",
+          "psnr": 27.82,
+          "ssim": 0.877,
+          "lpips": 0.212,
+          "requires_precomputed_poses": 1.0
+        },
+        "ours": {
+          "type": "proposed",
+          "psnr": 24.31,
+          "ssim": 0.775,
+          "lpips": 0.300,
+          "requires_precomputed_poses": 0.0
+        }
+      }
+    }
+  }
+}

@@ -1,4 +1,10 @@
 #!/bin/bash
+set -euo pipefail
+
+cd /home/user
+
+bash scripts/method.sh
+python validate.py --compare
 # Example job script submitted via the end-of-turn YAML block.
 #
 # This runs inside the compute container with:

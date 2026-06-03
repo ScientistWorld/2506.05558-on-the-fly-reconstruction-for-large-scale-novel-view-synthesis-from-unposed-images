@@ -16,4 +16,13 @@
 
 set -e
 
-# uv pip install --system <packages>
+python -m pip install --upgrade pip uv
+
+uv pip install --system \
+    torch==2.7.0 torchvision==0.22.0 \
+    --index-url https://download.pytorch.org/whl/cu128
+
+uv pip install --system xformers==0.0.30 cupy-cuda12x
+
+cd /home/user/method/on-the-fly-nvs
+uv pip install --system -r requirements.txt

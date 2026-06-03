@@ -92,3 +92,8 @@ sequence-processing component. ...
 
 Delete this comment block and fill in your actual direction below.
 -->
+# Direction
+
+Work within the online/unposed novel-view synthesis setting: estimate camera geometry and optimize a renderable 3D representation from the incoming ordered images.
+
+Do not switch the task to an offline SfM-plus-3DGS pipeline and claim an improvement on the active target. Offline posed baselines are useful for context, but the benchmark direction is to improve quality and stability under the unposed-input constraint.

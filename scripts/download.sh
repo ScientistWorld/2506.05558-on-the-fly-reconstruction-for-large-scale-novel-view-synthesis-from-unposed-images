@@ -1,30 +1,35 @@
 #!/bin/bash
-# Download all data and models needed for this environment.
-#
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
-#
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
-#
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
-#
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+set -euo pipefail
 
-set -e
+# Downloads required for the MipNeRF360 reproduction.
+# Estimated download size: about 2.3 GB compressed/checkpoints.
+# Estimated disk usage after extraction: about 3.6 GB.
 
-cd "$(dirname "$0")"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT_DIR"
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+mkdir -p \
+    data/downloads \
+    method/on-the-fly-nvs/models \
+    method/on-the-fly-nvs/submodules/accelerated_features/weights
+
+if [ ! -f data/downloads/MipNeRF360.zip ]; then
+    curl -L --fail -C - -o data/downloads/MipNeRF360.zip \
+        https://repo-sam.inria.fr/nerphys/on-the-fly-nvs/datasets/MipNeRF360.zip
+fi
+
+if [ ! -d data/downloads/MipNerf360 ] && [ ! -d data/downloads/MipNeRF360 ]; then
+    unzip -q data/downloads/MipNeRF360.zip -d data/downloads
+fi
+
+if [ ! -f method/on-the-fly-nvs/submodules/accelerated_features/weights/xfeat.pt ]; then
+    curl -L --fail -o method/on-the-fly-nvs/submodules/accelerated_features/weights/xfeat.pt \
+        https://github.com/verlab/accelerated_features/raw/main/weights/xfeat.pt
+fi
+
+if [ ! -f method/on-the-fly-nvs/models/depth_anything_v2_vitl.pth ]; then
+    curl -L --fail -o method/on-the-fly-nvs/models/depth_anything_v2_vitl.pth \
+        https://huggingface.co/depth-anything/Depth-Anything-V2-Large/resolve/main/depth_anything_v2_vitl.pth
+fi
+
+echo "Downloads are ready."

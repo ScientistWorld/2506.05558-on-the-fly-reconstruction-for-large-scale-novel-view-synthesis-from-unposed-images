@@ -15,7 +15,11 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-03 00:00] - none
+- Read the paper and identified the core unposed on-the-fly NVS claim.
+- Cloned the official implementation and patched runtime XFeat loading for offline compute nodes.
+- Downloaded the official MipNeRF360 archive plus XFeat and Depth-Anything-V2 checkpoints.
+- Prepared scripts and scoring for the first GPU reproduction run.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped.

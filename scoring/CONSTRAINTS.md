@@ -76,3 +76,8 @@ Example checklist (for the sentiment analysis example above):
 ONLY WRITE ABOUT WHAT TO RESTRICT. NEVER WRITE ABOUT WHAT REMAINS OPEN.
 
 -->
+# Constraints
+
+Submissions must consume the same ordered image sequence format and must not require COLMAP, GLOMAP, ground-truth poses, or any other precomputed camera trajectory as input for the active target.
+
+Future methods may change implementation details, but the reported `mipnerf360_unposed_nvs` score is only comparable when `requires_precomputed_poses` is `0`. Scaling to more epochs or extra refinement should be reported separately from the initial on-the-fly reconstruction.

@@ -48,3 +48,8 @@ Delete this comment block and fill in your actual targets below.
 <!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
 
 <!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+# Targets
+
+The active target is `mipnerf360_unposed_nvs`.
+
+Optimize novel-view synthesis quality on the official MipNeRF360 scenes while preserving the paper's unposed-input constraint. The primary metric is PSNR. SSIM and LPIPS are supporting perceptual/image-quality metrics. `requires_precomputed_poses` must remain `0`, because the paper's core claim is reconstruction directly from ordered unposed images.
