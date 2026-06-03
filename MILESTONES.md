@@ -73,4 +73,4 @@
 - The scoring schema now records both the garden and counter scene runs, so the core unposed reconstruction claim is reproduced on more than one official setting.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the official method is packaged and validated on two MipNeRF360 scenes. Higher milestones would require broader dataset coverage or ablations beyond the current budget target.
+- Completed at milestone `core_claim_plus`.
