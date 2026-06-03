@@ -1,0 +1,21 @@
+{
+  "experiments": {
+    "mipnerf360_unposed_nvs": {
+      "_metadata": {
+        "output_dir": "/home/user/checkpoints/on_the_fly_mipnerf360_garden",
+        "data_dir": "/home/user/data/downloads/MipNeRF360/garden",
+        "source": "method output metadata.json"
+      },
+      "results": {
+        "ours": {
+          "psnr": 23.33235204219818,
+          "ssim": 0.63958889991045,
+          "lpips": 0.2970474741111199,
+          "requires_precomputed_poses": 0.0,
+          "num_anchors": 1.0,
+          "num_keyframes": 185.0
+        }
+      }
+    }
+  }
+}
