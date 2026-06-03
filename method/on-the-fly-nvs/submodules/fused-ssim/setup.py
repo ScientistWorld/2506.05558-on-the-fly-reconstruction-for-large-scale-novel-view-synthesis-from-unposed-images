@@ -11,9 +11,15 @@ sys.stderr.reconfigure(line_buffering=True)
 
 # Default fallback architectures
 fallback_archs = [
+    "-gencode=arch=compute_60,code=sm_60",
+    "-gencode=arch=compute_61,code=sm_61",
+    "-gencode=arch=compute_70,code=sm_70",
     "-gencode=arch=compute_75,code=sm_75",
     "-gencode=arch=compute_80,code=sm_80",
+    "-gencode=arch=compute_86,code=sm_86",
     "-gencode=arch=compute_89,code=sm_89",
+    "-gencode=arch=compute_90,code=sm_90",
+    "-gencode=arch=compute_90,code=compute_90",
 ]
 
 nvcc_args = [
@@ -24,7 +30,24 @@ nvcc_args = [
 
 detected_arch = None
 
-if torch.cuda.is_available():
+def arch_flags_from_env(arch_list):
+    flags = []
+    for raw_arch in arch_list.replace(",", ";").split(";"):
+        raw_arch = raw_arch.strip()
+        if not raw_arch:
+            continue
+        include_ptx = raw_arch.endswith("+PTX")
+        arch = raw_arch.removesuffix("+PTX").replace(".", "")
+        flags.append(f"-gencode=arch=compute_{arch},code=sm_{arch}")
+        if include_ptx:
+            flags.append(f"-gencode=arch=compute_{arch},code=compute_{arch}")
+    return flags
+
+env_arch_list = os.environ.get("TORCH_CUDA_ARCH_LIST")
+if env_arch_list:
+    nvcc_args.extend(arch_flags_from_env(env_arch_list))
+    detected_arch = f"TORCH_CUDA_ARCH_LIST={env_arch_list}"
+elif torch.cuda.is_available():
     try:
         device = torch.cuda.current_device()
         compute_capability = torch.cuda.get_device_capability(device)

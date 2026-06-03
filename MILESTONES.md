@@ -54,5 +54,9 @@
 - Third compute job confirmed the assigned GPU architecture is H200 / compute capability 9.0.
 - The same `fused_ssim` kernel-image error persisted, so setup now disables uv cache for local CUDA extension builds to prevent stale wheel reuse.
 
+### [2026-06-03 08:57] - none
+- Fourth compute job rebuilt setup but still failed at `fused_ssim` on H100 / compute capability 9.0.
+- Found and patched `fused-ssim`'s custom setup script, which ignored `TORCH_CUDA_ARCH_LIST` and omitted `sm_90` from fallback builds.
+
 ## Stop Justification
 - Not stopped.
