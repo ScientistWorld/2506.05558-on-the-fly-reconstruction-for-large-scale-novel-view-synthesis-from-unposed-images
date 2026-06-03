@@ -34,4 +34,4 @@ if [ ! -d "$METHOD_DIR" ]; then
 fi
 
 cd "$METHOD_DIR"
-uv pip install --system -r requirements.txt
+uv pip install --system --no-build-isolation -r requirements.txt

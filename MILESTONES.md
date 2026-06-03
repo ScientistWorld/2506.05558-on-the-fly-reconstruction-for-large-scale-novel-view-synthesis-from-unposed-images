@@ -26,5 +26,9 @@
 - Patched `setup.sh` to locate the method checkout relative to the script path used by the scheduler.
 - Reference scoring validation still passes.
 
+### [2026-06-03 07:49] - none
+- Environment setup reached the official repository's local extension builds.
+- Fixed uv build isolation so first-party extension packages can import the already installed `torch` dependency during setup.
+
 ## Stop Justification
 - Not stopped.

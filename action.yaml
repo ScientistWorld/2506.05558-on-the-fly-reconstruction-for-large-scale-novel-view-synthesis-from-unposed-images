@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Run the official on-the-fly NVS method on MipNeRF360 garden with unposed ordered images and evaluate PSNR/SSIM/LPIPS plus the no-precomputed-poses constraint."
+notes: "Retry after disabling uv build isolation for local CUDA extensions, then run official on-the-fly NVS on MipNeRF360 garden and evaluate PSNR/SSIM/LPIPS plus the no-precomputed-poses constraint."
