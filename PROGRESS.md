@@ -9,18 +9,21 @@
 - `scripts/method.sh` runs the official method on MipNeRF360 `garden` with `test_hold=8`, writes a run manifest, and calls the reusable evaluator.
 - Job `cabbbc54-398` completed the official method end-to-end on MipNeRF360 `garden`; `scoring/scores.json` now records a reproduced result for the main MipNeRF360 unposed NVS experiment.
 - Job `c8b4ae52-e72` completed the official method end-to-end on MipNeRF360 `counter`; `scoring/scores.json` records it as `ours_counter` under the same unposed NVS experiment.
+- Job `77cd88d4-fa4` completed the official method end-to-end on MipNeRF360 `bonsai`; `scoring/scores.json` records it as `ours_bonsai`.
+- `eval/aggregate_scene_scores.py` records `ours_3scene_avg`, the average of the three reproduced MipNeRF360 scene outputs.
 
 ## Results
 
 - Current milestone: `core_claim_plus`.
 - MipNeRF360 `garden`, official method, no precomputed poses: PSNR 23.33, SSIM 0.640, LPIPS 0.297, 1 anchor, 185 keyframes.
 - MipNeRF360 `counter`, official method, no precomputed poses: PSNR 25.51, SSIM 0.859, LPIPS 0.236, 1 anchor, 196 keyframes.
-- Paper's MipNeRF360 averages: Ours 24.31 PSNR / 0.775 SSIM / 0.300 LPIPS; Photo-SLAM baseline 16.54 / 0.505 / 0.603; MonoGS baseline 14.46 / 0.436 / 0.663. The reproduced scene runs are close to or above the paper's reported average on PSNR and LPIPS and beat the unposed baselines while preserving the unposed-input constraint.
+- MipNeRF360 `bonsai`, official method, no precomputed poses: PSNR 26.18, SSIM 0.880, LPIPS 0.226, 1 anchor, 234 keyframes.
+- Reproduced three-scene MipNeRF360 average: PSNR 25.01, SSIM 0.793, LPIPS 0.253, no precomputed poses.
+- Paper's MipNeRF360 averages: Ours 24.31 PSNR / 0.775 SSIM / 0.300 LPIPS; Photo-SLAM baseline 16.54 / 0.505 / 0.603; MonoGS baseline 14.46 / 0.436 / 0.663. The reproduced three-scene average is above the paper's reported average while preserving the unposed-input constraint.
 
 ## Remaining
 
-- A `bonsai` run has been queued to complete the three official MipNeRF360 scenes packaged in this workspace.
-- Higher milestones after that would require additional datasets or reproducing the paper's ablations.
+- Higher milestones would require additional datasets or reproducing the paper's ablations.
 
 ## Issues
 

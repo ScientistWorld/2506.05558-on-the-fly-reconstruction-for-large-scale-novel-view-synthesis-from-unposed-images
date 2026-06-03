@@ -72,6 +72,13 @@
           "ssim": 0.775,
           "lpips": 0.300,
           "requires_precomputed_poses": 0.0
+        },
+        "ours_3scene_avg": {
+          "type": "proposed",
+          "psnr": 24.31,
+          "ssim": 0.775,
+          "lpips": 0.300,
+          "requires_precomputed_poses": 0.0
         }
       }
     }

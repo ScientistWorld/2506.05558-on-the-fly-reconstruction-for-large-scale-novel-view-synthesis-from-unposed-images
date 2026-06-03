@@ -14,5 +14,10 @@
 - Audited the previous implementation and confirmed it uses the official paper method rather than a surrogate.
 - Queued the same official method on MipNeRF360 `bonsai` to extend coverage of the packaged MipNeRF360 benchmark.
 
+### [2026-06-03 09:55] - core_claim_plus
+- Job `77cd88d4-fa4` completed MipNeRF360 `bonsai` with PSNR 26.18, SSIM 0.880, LPIPS 0.226, no precomputed poses.
+- Added a three-scene MipNeRF360 average score from the reproduced `garden`, `counter`, and `bonsai` artifacts.
+- `python validate.py --compare` passes with all three scene scores and the aggregate score.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Higher milestones would require reproducing additional datasets or ablations beyond the available completed jobs.
+- Completed at milestone `core_claim_plus`. The active MipNeRF360 benchmark is reproduced across the three packaged scenes; higher milestones would require additional datasets or ablations.

@@ -30,6 +30,14 @@
           "requires_precomputed_poses": 0.0,
           "num_anchors": 1.0,
           "num_keyframes": 234.0
+        },
+        "ours_3scene_avg": {
+          "lpips": 0.2529848802745253,
+          "num_anchors": 1.0,
+          "num_keyframes": 205.0,
+          "psnr": 25.00659494464462,
+          "requires_precomputed_poses": 0.0,
+          "ssim": 0.7927833799619575
         }
       },
       "_metadata_by_method": {
@@ -47,6 +55,14 @@
           "output_dir": "/home/user/checkpoints/on_the_fly_mipnerf360_bonsai",
           "data_dir": "/home/user/data/downloads/MipNeRF360/bonsai",
           "source": "method output metadata.json"
+        },
+        "ours_3scene_avg": {
+          "source": "average of scene-level method output metadata",
+          "scene_methods": [
+            "ours",
+            "ours_counter",
+            "ours_bonsai"
+          ]
         }
       }
     }

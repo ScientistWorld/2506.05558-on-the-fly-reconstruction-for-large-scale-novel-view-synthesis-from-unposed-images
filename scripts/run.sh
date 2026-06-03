@@ -11,4 +11,5 @@ export METHOD_NAME="ours_bonsai"
 export EXPERIMENT="mipnerf360_unposed_nvs"
 
 bash scripts/method.sh
+python eval/aggregate_scene_scores.py
 python validate.py --compare
