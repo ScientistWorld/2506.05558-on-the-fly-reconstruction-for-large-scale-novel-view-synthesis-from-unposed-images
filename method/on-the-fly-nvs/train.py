@@ -30,9 +30,6 @@ from scene.dense_extractor import DenseExtractor
 from scene.keyframe import Keyframe
 from scene.mono_depth import MonoDepthEstimator
 from scene.scene_model import SceneModel
-from gaussianviewer import GaussianViewer
-from webviewer.webviewer import WebViewer
-from graphdecoviewer.types import ViewerMode
 from utils import align_mean_up_fwd, increment_runtime
 
 if __name__ == "__main__":
@@ -70,12 +67,17 @@ if __name__ == "__main__":
 
     # Initialize the viewer
     if args.viewer_mode in ["server", "local"]:
+        from gaussianviewer import GaussianViewer
+        from graphdecoviewer.types import ViewerMode
+
         viewer_mode = ViewerMode.SERVER if args.viewer_mode == "server" else ViewerMode.LOCAL
         viewer = GaussianViewer.from_scene_model(scene_model, viewer_mode)
         viewer_thd = Thread(target=viewer.run, args=(args.ip, args.port), daemon=True)
         viewer_thd.start()
         viewer.throttling = True # Enable throttling when training
     elif args.viewer_mode == "web":
+        from webviewer.webviewer import WebViewer
+
         ip = "0.0.0.0"
         server = TCPServer((ip, 8000), SimpleHTTPRequestHandler)
         server_thd = Thread(target=server.serve_forever, daemon=True)

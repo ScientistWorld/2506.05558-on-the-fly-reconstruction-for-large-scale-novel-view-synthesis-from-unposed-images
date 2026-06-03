@@ -34,5 +34,9 @@
 - Environment setup reached the `graphdecoviewer` submodule build.
 - Added the missing `hatchling` build backend dependency to `setup.sh`.
 
+### [2026-06-03 08:02] - none
+- Environment setup reached the interactive-viewer dependency chain and failed in `imgui-bundle`.
+- Patched the training entrypoint to lazy-import viewer modules and changed setup to install the headless dependencies required by the paper method run.
+
 ## Stop Justification
 - Not stopped.

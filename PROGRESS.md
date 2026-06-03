@@ -24,6 +24,7 @@ No GPU job has completed yet. Current milestone remains `none`.
 - The first environment setup attempt failed after PyTorch/xFormers/CuPy installed because `setup.sh` used `/home/user/method/on-the-fly-nvs`; setup runs from the scheduler's host workspace path, not the later job mount. Fixed by resolving the method checkout relative to `environment/setup.sh`.
 - The second environment setup attempt reached the repository requirements but failed while building local CUDA extensions under uv build isolation; those packages import `torch` from `setup.py`. Fixed by installing the repository requirements with `--no-build-isolation` after torch is installed.
 - The third environment setup attempt reached `graphdecoviewer` and failed because that first-party submodule uses the `hatchling` build backend without declaring it for the non-isolated build. Fixed by installing `hatchling` before repository requirements.
+- The fourth environment setup attempt reached `imgui-bundle`, a transitive interactive-viewer dependency of `graphdecoviewer`, and failed on another undeclared build backend. The reproduction runs headless with `--viewer_mode none`, so `train.py` now imports viewer modules lazily and `setup.sh` installs only headless method dependencies plus the core rasterization/SSIM/KNN extensions.
 
 ## Deviations from Paper
 
