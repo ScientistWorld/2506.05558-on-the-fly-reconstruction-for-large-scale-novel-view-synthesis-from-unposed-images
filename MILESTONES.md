@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -67,5 +67,10 @@
 - The reproduced run achieved 23.33 PSNR, 0.640 SSIM, and 0.297 LPIPS without precomputed poses, beating the paper's unposed MipNeRF360 baselines on the core image-quality metrics.
 - Prepared a follow-up run on the MipNeRF360 `counter` scene to test the same claim on an additional setting.
 
+### [2026-06-03 09:23] - core_claim_plus
+- Job `c8b4ae52-e72` completed the official on-the-fly reconstruction pipeline on the MipNeRF360 `counter` scene.
+- The reproduced counter run achieved 25.51 PSNR, 0.859 SSIM, and 0.236 LPIPS without precomputed poses.
+- The scoring schema now records both the garden and counter scene runs, so the core unposed reconstruction claim is reproduced on more than one official setting.
+
 ## Stop Justification
-- Not stopped.
+- Stopping at `core_claim_plus`: the official method is packaged and validated on two MipNeRF360 scenes. Higher milestones would require broader dataset coverage or ablations beyond the current budget target.

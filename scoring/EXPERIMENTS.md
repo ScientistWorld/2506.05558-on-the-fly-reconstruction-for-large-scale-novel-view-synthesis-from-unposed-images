@@ -59,4 +59,4 @@ Delete this comment block and fill in your actual experiments below.
 <!-- The experiment headings here should EXACTLY match the experiment-name keys in your scores.json. -->
 # Experiments
 
-`mipnerf360_unposed_nvs` measures whether a method can reconstruct a MipNeRF360 scene from ordered images without supplied poses and render held-out views. It compares image quality against the paper's reported MipNeRF360 average while also recording whether the run depended on precomputed poses.
+`mipnerf360_unposed_nvs` measures whether a method can reconstruct MipNeRF360 scenes from ordered images without supplied poses and render held-out views. It compares image quality against the paper's reported MipNeRF360 average while also recording whether each run depended on precomputed poses. Scene-specific reproduction labels in `scores.json` test whether the same high-level claim holds beyond a single scene.
