@@ -20,4 +20,4 @@
 - `python validate.py --compare` passes with all three scene scores and the aggregate score.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. The active MipNeRF360 benchmark is reproduced across the three packaged scenes; higher milestones would require additional datasets or ablations.
+- Completed at milestone `core_claim_plus`.
