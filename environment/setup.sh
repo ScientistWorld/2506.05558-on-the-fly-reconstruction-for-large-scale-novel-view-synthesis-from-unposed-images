@@ -24,6 +24,9 @@ uv pip install --system \
 
 uv pip install --system xformers==0.0.30 cupy-cuda12x
 
+export TORCH_CUDA_ARCH_LIST="${TORCH_CUDA_ARCH_LIST:-7.0;7.5;8.0;8.6;8.9;9.0+PTX}"
+export MAX_JOBS="${MAX_JOBS:-4}"
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORKSPACE_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 METHOD_DIR="$WORKSPACE_DIR/method/on-the-fly-nvs"

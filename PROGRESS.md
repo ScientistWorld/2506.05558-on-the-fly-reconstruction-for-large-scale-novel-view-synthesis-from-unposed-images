@@ -25,6 +25,7 @@ No GPU job has completed yet. Current milestone remains `none`.
 - The second environment setup attempt reached the repository requirements but failed while building local CUDA extensions under uv build isolation; those packages import `torch` from `setup.py`. Fixed by installing the repository requirements with `--no-build-isolation` after torch is installed.
 - The third environment setup attempt reached `graphdecoviewer` and failed because that first-party submodule uses the `hatchling` build backend without declaring it for the non-isolated build. Fixed by installing `hatchling` before repository requirements.
 - The fourth environment setup attempt reached `imgui-bundle`, a transitive interactive-viewer dependency of `graphdecoviewer`, and failed on another undeclared build backend. The reproduction runs headless with `--viewer_mode none`, so `train.py` now imports viewer modules lazily and `setup.sh` installs only headless method dependencies plus the core rasterization/SSIM/KNN extensions.
+- The fifth environment setup attempt reached PyTorch CUDA extension compilation and failed because no GPU was visible during setup, leaving PyTorch unable to infer CUDA architectures. Fixed by setting `TORCH_CUDA_ARCH_LIST` explicitly and bounding `MAX_JOBS`.
 
 ## Deviations from Paper
 

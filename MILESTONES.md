@@ -38,5 +38,9 @@
 - Environment setup reached the interactive-viewer dependency chain and failed in `imgui-bundle`.
 - Patched the training entrypoint to lazy-import viewer modules and changed setup to install the headless dependencies required by the paper method run.
 
+### [2026-06-03 08:09] - none
+- Environment setup reached compilation of the paper method's CUDA extensions.
+- Added an explicit CUDA architecture list for setup-time extension builds where no GPU is visible.
+
 ## Stop Justification
 - Not stopped.

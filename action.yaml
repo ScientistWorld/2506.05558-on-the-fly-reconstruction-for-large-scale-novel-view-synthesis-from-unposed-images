@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Retry with headless setup that skips interactive viewer dependencies, then run official on-the-fly NVS on MipNeRF360 garden and evaluate PSNR/SSIM/LPIPS plus the no-precomputed-poses constraint."
+notes: "Retry after setting TORCH_CUDA_ARCH_LIST for setup-time CUDA extension builds, then run official on-the-fly NVS on MipNeRF360 garden and evaluate PSNR/SSIM/LPIPS plus the no-precomputed-poses constraint."
