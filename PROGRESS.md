@@ -21,6 +21,7 @@ No GPU job has completed yet. Current milestone remains `none`.
 ## Issues
 
 - Shared model storage is read-only in this environment, so pretrained checkpoints are stored in the workspace and fetched by `scripts/download.sh`.
+- The first environment setup attempt failed after PyTorch/xFormers/CuPy installed because `setup.sh` used `/home/user/method/on-the-fly-nvs`; setup runs from the scheduler's host workspace path, not the later job mount. Fixed by resolving the method checkout relative to `environment/setup.sh`.
 
 ## Deviations from Paper
 

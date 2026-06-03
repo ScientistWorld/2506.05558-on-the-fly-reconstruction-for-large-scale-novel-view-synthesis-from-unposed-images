@@ -21,5 +21,10 @@
 - Downloaded the official MipNeRF360 archive plus XFeat and Depth-Anything-V2 checkpoints.
 - Prepared scripts and scoring for the first GPU reproduction run.
 
+### [2026-06-03 07:43] - none
+- Environment setup failed before job submission because `setup.sh` hardcoded the compute mount path `/home/user`.
+- Patched `setup.sh` to locate the method checkout relative to the script path used by the scheduler.
+- Reference scoring validation still passes.
+
 ## Stop Justification
 - Not stopped.

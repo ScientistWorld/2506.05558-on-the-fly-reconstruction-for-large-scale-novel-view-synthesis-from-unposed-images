@@ -24,5 +24,14 @@ uv pip install --system \
 
 uv pip install --system xformers==0.0.30 cupy-cuda12x
 
-cd /home/user/method/on-the-fly-nvs
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+WORKSPACE_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+METHOD_DIR="$WORKSPACE_DIR/method/on-the-fly-nvs"
+
+if [ ! -d "$METHOD_DIR" ]; then
+    echo "Could not find method checkout at $METHOD_DIR" >&2
+    exit 1
+fi
+
+cd "$METHOD_DIR"
 uv pip install --system -r requirements.txt
