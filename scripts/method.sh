@@ -9,6 +9,7 @@ if [ ! -d "$DATA_DIR" ]; then
 fi
 OUT_DIR="${OUT_DIR:-$ROOT_DIR/checkpoints/on_the_fly_mipnerf360_garden}"
 TEST_HOLD="${TEST_HOLD:-8}"
+METHOD_NAME="${METHOD_NAME:-ours}"
 
 mkdir -p "$OUT_DIR"
 
@@ -40,4 +41,4 @@ manifest_path.write_text(json.dumps(manifest, indent=2))
 PY
 
 cd "$ROOT_DIR"
-bash scripts/evaluate.sh "$OUT_DIR" "$DATA_DIR" ours "$EXPERIMENT"
+bash scripts/evaluate.sh "$OUT_DIR" "$DATA_DIR" "$METHOD_NAME" "$EXPERIMENT"

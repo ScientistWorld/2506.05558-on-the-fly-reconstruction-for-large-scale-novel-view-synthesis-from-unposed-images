@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -61,6 +61,11 @@
 ### [2026-06-03 09:01] - none
 - Fifth compute job still used a `fused_ssim` binary without a kernel image for H200 / compute capability 9.0.
 - Updated setup to uninstall and rebuild the method's local CUDA extensions so the patched `fused-ssim` setup script is applied in the environment overlay.
+
+### [2026-06-03 09:18] - core_claim
+- Job `cabbbc54-398` completed the official on-the-fly reconstruction pipeline on the MipNeRF360 `garden` scene.
+- The reproduced run achieved 23.33 PSNR, 0.640 SSIM, and 0.297 LPIPS without precomputed poses, beating the paper's unposed MipNeRF360 baselines on the core image-quality metrics.
+- Prepared a follow-up run on the MipNeRF360 `counter` scene to test the same claim on an additional setting.
 
 ## Stop Justification
 - Not stopped.

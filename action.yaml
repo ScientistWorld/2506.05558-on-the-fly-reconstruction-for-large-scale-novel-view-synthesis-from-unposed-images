@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: none
-notes: "Retry after forcing setup to uninstall and rebuild stale local CUDA extensions so patched fused-ssim builds sm90 kernels, then run official on-the-fly NVS on MipNeRF360 garden."
+milestone: core_claim
+notes: "Core claim reproduced on MipNeRF360 garden. Run the official method on MipNeRF360 counter as an additional setting and merge it into scoring/scores.json as ours_counter."

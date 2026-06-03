@@ -64,7 +64,20 @@ def main() -> None:
     parser.add_argument("--scores-path", default=Path("scoring/scores.json"), type=Path)
     args = parser.parse_args()
 
-    scores = collect(args.output_dir, args.data_dir, args.method_name, args.experiment)
+    scores = {}
+    if args.scores_path.exists():
+        scores = _load_json(args.scores_path)
+
+    new_scores = collect(args.output_dir, args.data_dir, args.method_name, args.experiment)
+    experiment_scores = new_scores["experiments"][args.experiment]
+    target_experiment = scores.setdefault("experiments", {}).setdefault(
+        args.experiment, {"results": {}}
+    )
+    target_experiment.setdefault("results", {}).update(experiment_scores["results"])
+    target_experiment.setdefault("_metadata_by_method", {})[args.method_name] = (
+        experiment_scores["_metadata"]
+    )
+
     args.scores_path.parent.mkdir(parents=True, exist_ok=True)
     args.scores_path.write_text(json.dumps(scores, indent=2))
     print(json.dumps(scores, indent=2))
