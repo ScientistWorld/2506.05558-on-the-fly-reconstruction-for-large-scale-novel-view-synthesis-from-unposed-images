@@ -22,6 +22,14 @@
           "requires_precomputed_poses": 0.0,
           "num_anchors": 1.0,
           "num_keyframes": 196.0
+        },
+        "ours_bonsai": {
+          "psnr": 26.175926472689653,
+          "ssim": 0.8802545167304374,
+          "lpips": 0.22590571440554955,
+          "requires_precomputed_poses": 0.0,
+          "num_anchors": 1.0,
+          "num_keyframes": 234.0
         }
       },
       "_metadata_by_method": {
@@ -33,6 +41,11 @@
         "ours_counter": {
           "output_dir": "/home/user/checkpoints/on_the_fly_mipnerf360_counter",
           "data_dir": "/home/user/data/downloads/MipNeRF360/counter",
+          "source": "method output metadata.json"
+        },
+        "ours_bonsai": {
+          "output_dir": "/home/user/checkpoints/on_the_fly_mipnerf360_bonsai",
+          "data_dir": "/home/user/data/downloads/MipNeRF360/bonsai",
           "source": "method output metadata.json"
         }
       }
