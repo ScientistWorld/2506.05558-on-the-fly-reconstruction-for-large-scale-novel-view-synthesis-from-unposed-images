@@ -24,7 +24,7 @@ uv pip install --system \
 
 uv pip install --system xformers==0.0.30 cupy-cuda12x
 
-export TORCH_CUDA_ARCH_LIST="${TORCH_CUDA_ARCH_LIST:-7.0;7.5;8.0;8.6;8.9;9.0+PTX}"
+export TORCH_CUDA_ARCH_LIST="${TORCH_CUDA_ARCH_LIST:-6.0;6.1;7.0;7.5;8.0;8.6;8.9;9.0+PTX}"
 export MAX_JOBS="${MAX_JOBS:-4}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -37,8 +37,8 @@ if [ ! -d "$METHOD_DIR" ]; then
 fi
 
 cd "$METHOD_DIR"
-uv pip install --system --no-build-isolation \
-    plyfile tqdm opencv-python lpips \
+uv pip install --system plyfile tqdm opencv-python lpips
+uv pip install --system --no-build-isolation --reinstall \
     submodules/diff-gaussian-rasterization \
     submodules/fused-ssim \
     submodules/simple-knn

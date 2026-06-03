@@ -46,5 +46,9 @@
 - First compute job reached method startup and attempted CuPy JIT compilation of the paper's RANSAC kernel.
 - Runtime failed because CuPy 14 requires C++17 for raw kernels; patched both CuPy raw modules to compile as C++17.
 
+### [2026-06-03 08:28] - none
+- Second compute job reached the paper method's reconstruction loop, added keyframes, and entered Gaussian optimization.
+- Runtime failed in the setup-built `fused_ssim` CUDA extension due a missing GPU architecture image; patched setup to rebuild local extensions for a broader architecture list.
+
 ## Stop Justification
 - Not stopped.

@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Retry after switching CuPy raw kernels to C++17 for CUDA 12/CuPy 14 compatibility, then run official on-the-fly NVS on MipNeRF360 garden and evaluate PSNR/SSIM/LPIPS plus the no-precomputed-poses constraint."
+notes: "Retry after forcing local CUDA extension rebuilds with a broader TORCH_CUDA_ARCH_LIST and cleaning run.sh, then run official on-the-fly NVS on MipNeRF360 garden."
