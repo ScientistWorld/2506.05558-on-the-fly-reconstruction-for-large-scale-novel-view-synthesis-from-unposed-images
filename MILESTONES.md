@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-04 20:44] - core_claim_plus
+- Re-ran `python validate.py --compare`; all scoring and structure checks pass.
+- Confirmed no additional low-risk secondary experiment is warranted within the remaining packaged state.
+- Staged cleanup of tracked generated trajectory artifacts; the reusable gym remains at `core_claim_plus`.
+
 ### [2026-06-04 20:41] - core_claim_plus
 - Completed final verification of the gym package.
 - Confirmed `python validate.py --compare` passes, download URLs resolve, and the active reference values match the paper's MipNeRF360 table.

@@ -12,6 +12,7 @@
 - Job `c8b4ae52-e72` completed the official method end-to-end on MipNeRF360 `counter`; `scoring/scores.json` records it as `ours_counter` under the same unposed NVS experiment.
 - Job `77cd88d4-fa4` completed the official method end-to-end on MipNeRF360 `bonsai`; `scoring/scores.json` records it as `ours_bonsai`.
 - `eval/aggregate_scene_scores.py` records `ours_3scene_avg`, the average of the three reproduced MipNeRF360 scene outputs.
+- `python validate.py --compare` passes after the final audit, including scoring, method/eval separation, and reusable train/test evaluator checks.
 
 ## Results
 
@@ -25,6 +26,7 @@
 ## Remaining
 
 - Higher milestones would require additional datasets or reproducing the paper's ablations.
+- A final audit found no small secondary experiment that could be added without either changing the paper's algorithm or spending another full GPU reproduction cycle.
 
 ## Issues
 
