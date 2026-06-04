@@ -175,4 +175,4 @@ For the first reproduction target, run on the official MipNeRF360 `garden` scene
 **Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
