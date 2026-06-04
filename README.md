@@ -227,6 +227,26 @@ The active reproduction target runs the official MipNeRF360 `garden`, `counter`,
 
 </details>
 
+### Iteration 6: gpt-5.5 (designer_stage_3)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 1m | **GPU**: 0.0h
+- **Jobs**: 9 total (3 completed, 6 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-04 20:14] - core_claim_plus
+- Audited the continued workspace and verified the implementation uses the paper's official on-the-fly reconstruction pipeline rather than a surrogate.
+- Re-ran `python validate.py --compare`; the three-scene MipNeRF360 reproduction remains valid and numerically plausible.
+- Hardened `scripts/reproduce.sh` so compute-node runs fail fast when required downloaded data or model weights are missing instead of attempting internet downloads.
+
+### [2026-06-04 20:09] - core_claim_plus
+- Verified the official on-the-fly NVS method has completed end-to-end on three MipNeRF360 scenes: garden, counter, and bonsai.
+- `scoring/scores.json` contains scene-level results plus `ours_3scene_avg`, all with `requires_precomputed_poses: 0`.
+- `python validate.py --compare` passes, including evaluation/method separation checks.
+
+</details>
+
 
 ---
 
