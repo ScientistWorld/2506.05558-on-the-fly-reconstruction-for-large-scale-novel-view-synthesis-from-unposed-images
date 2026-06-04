@@ -1,8 +1,9 @@
-# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+# This iteration writes files only — do NOT submit compute jobs.
+# Once you set action to 'done', STOP immediately.
+# Do NOT sleep, poll, or wait. The system reads this file
+# only after your turn ends.
+action: pending
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Audited continued workspace, restored core_claim_plus, and hardened the packaged reproduction. Three-scene MipNeRF360 aggregate remains PSNR/SSIM/LPIPS = 25.01/0.793/0.253 with no precomputed poses, compared with paper 24.31/0.775/0.300."
+notes: ""
