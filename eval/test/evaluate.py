@@ -1,0 +1,314 @@
+#!/usr/bin/env python3
+"""Score the held-out test slice from existing NVS render outputs."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Iterable
+
+import cv2
+import numpy as np
+from PIL import Image
+
+
+SLICE = "test"
+SPLIT_RULE = "sorted rendered test images with odd zero-based indices"
+
+
+@dataclass(frozen=True)
+class MethodEntry:
+    name: str
+    output_dir: Path | None = None
+    data_dir: Path | None = None
+    component_methods: tuple[str, ...] = ()
+
+
+def load_json(path: Path) -> dict:
+    if not path.exists():
+        raise FileNotFoundError(f"Missing required file: {path}")
+    return json.loads(path.read_text())
+
+
+def write_scores(path: Path, experiment: str, results: dict, metadata: dict) -> None:
+    scores = {}
+    if path.exists():
+        scores = load_json(path)
+    exp_scores = scores.setdefault("experiments", {}).setdefault(
+        experiment, {"results": {}}
+    )
+    exp_scores["results"] = results
+    exp_scores["_metadata_by_method"] = metadata
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(scores, indent=2))
+    print(json.dumps(scores, indent=2))
+
+
+def uses_precomputed_poses(output_dir: Path) -> bool:
+    manifest_path = output_dir / "run_manifest.json"
+    if not manifest_path.exists():
+        return False
+    manifest = load_json(manifest_path)
+    return bool(
+        manifest.get("uses_precomputed_poses", manifest.get("uses_colmap_poses", False))
+    )
+
+
+def metadata_metric(metadata: dict, key: str, default: float | None = None) -> float | None:
+    if key not in metadata:
+        return default
+    return float(metadata[key])
+
+
+def rendered_images(output_dir: Path) -> list[Path]:
+    image_dir = output_dir / "test_images"
+    if not image_dir.exists():
+        raise FileNotFoundError(f"Missing rendered-image directory: {image_dir}")
+    images = sorted(
+        path
+        for path in image_dir.iterdir()
+        if path.suffix.lower() in {".jpg", ".jpeg", ".png"}
+    )
+    if not images:
+        raise FileNotFoundError(f"No rendered test images found in {image_dir}")
+    return images
+
+
+def select_slice(images: list[Path]) -> list[Path]:
+    selected = [path for index, path in enumerate(images) if index % 2 == 1]
+    if not selected:
+        raise ValueError("Slice selection produced no images")
+    return selected
+
+
+def load_rgb(path: Path, size: tuple[int, int] | None = None) -> np.ndarray:
+    image = Image.open(path).convert("RGB")
+    if size is not None and image.size != size:
+        image = image.resize(size, Image.Resampling.LANCZOS)
+    return np.asarray(image, dtype=np.float32) / 255.0
+
+
+def psnr(pred: np.ndarray, gt: np.ndarray) -> float:
+    mse = float(np.mean((pred - gt) ** 2))
+    if mse == 0.0:
+        return 100.0
+    return -10.0 * math.log10(mse)
+
+
+def ssim(pred: np.ndarray, gt: np.ndarray) -> float:
+    kernel = cv2.getGaussianKernel(11, 1.5)
+    window = kernel @ kernel.T
+    c1 = 0.01**2
+    c2 = 0.03**2
+    channel_scores = []
+    for channel in range(3):
+        x = pred[:, :, channel]
+        y = gt[:, :, channel]
+        mux = cv2.filter2D(x, -1, window)[5:-5, 5:-5]
+        muy = cv2.filter2D(y, -1, window)[5:-5, 5:-5]
+        mux2 = mux * mux
+        muy2 = muy * muy
+        muxy = mux * muy
+        sigx2 = cv2.filter2D(x * x, -1, window)[5:-5, 5:-5] - mux2
+        sigy2 = cv2.filter2D(y * y, -1, window)[5:-5, 5:-5] - muy2
+        sigxy = cv2.filter2D(x * y, -1, window)[5:-5, 5:-5] - muxy
+        score = ((2 * muxy + c1) * (2 * sigxy + c2)) / (
+            (mux2 + muy2 + c1) * (sigx2 + sigy2 + c2)
+        )
+        channel_scores.append(float(score.mean()))
+    return float(np.mean(channel_scores))
+
+
+def lpips_scores(pairs: Iterable[tuple[np.ndarray, np.ndarray]]) -> list[float]:
+    import torch
+    import lpips
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model = lpips.LPIPS(net="alex").to(device).eval()
+    values = []
+    with torch.no_grad():
+        for pred, gt in pairs:
+            pred_t = torch.from_numpy(pred).permute(2, 0, 1).unsqueeze(0)
+            gt_t = torch.from_numpy(gt).permute(2, 0, 1).unsqueeze(0)
+            pred_t = pred_t.mul(2.0).sub(1.0).to(device)
+            gt_t = gt_t.mul(2.0).sub(1.0).to(device)
+            values.append(float(model(pred_t, gt_t).item()))
+    return values
+
+
+def score_entry(entry: MethodEntry) -> tuple[dict, dict]:
+    if entry.output_dir is None or entry.data_dir is None:
+        raise ValueError(f"Method {entry.name!r} is missing output/data directories")
+
+    metadata = load_json(entry.output_dir / "metadata.json")
+    all_images = rendered_images(entry.output_dir)
+    selected = select_slice(all_images)
+
+    psnrs = []
+    ssims = []
+    lpips_pairs = []
+    for pred_path in selected:
+        gt_path = entry.data_dir / "images" / pred_path.name
+        if not gt_path.exists():
+            raise FileNotFoundError(f"Missing ground-truth image for {pred_path.name}: {gt_path}")
+        pred = load_rgb(pred_path)
+        gt = load_rgb(gt_path, size=(pred.shape[1], pred.shape[0]))
+        psnrs.append(psnr(pred, gt))
+        ssims.append(ssim(pred, gt))
+        lpips_pairs.append((pred, gt))
+
+    method_scores = {
+        "psnr": float(np.mean(psnrs)),
+        "ssim": float(np.mean(ssims)),
+        "lpips": float(np.mean(lpips_scores(lpips_pairs))),
+        "requires_precomputed_poses": 1.0 if uses_precomputed_poses(entry.output_dir) else 0.0,
+    }
+    num_anchors = metadata_metric(metadata, "num anchors")
+    num_keyframes = metadata_metric(metadata, "num keyframes")
+    if num_anchors is not None:
+        method_scores["num_anchors"] = num_anchors
+    if num_keyframes is not None:
+        method_scores["num_keyframes"] = num_keyframes
+
+    method_metadata = {
+        "slice": SLICE,
+        "split_rule": SPLIT_RULE,
+        "output_dir": str(entry.output_dir),
+        "data_dir": str(entry.data_dir),
+        "source": "rendered test_images rescored against data images",
+        "num_total_rendered_test_images": len(all_images),
+        "num_scored_images": len(selected),
+        "scored_images": [path.name for path in selected],
+    }
+    return method_scores, method_metadata
+
+
+def average_components(
+    entry: MethodEntry, results: dict[str, dict], metadata: dict[str, dict]
+) -> tuple[dict, dict]:
+    missing = [name for name in entry.component_methods if name not in results]
+    if missing:
+        raise KeyError(f"Cannot average {entry.name}; missing component methods: {missing}")
+    common_metrics = sorted(
+        set.intersection(*(set(results[name]) for name in entry.component_methods))
+    )
+    averaged = {
+        metric: float(np.mean([results[name][metric] for name in entry.component_methods]))
+        for metric in common_metrics
+    }
+    return averaged, {
+        "slice": SLICE,
+        "split_rule": SPLIT_RULE,
+        "source": "average of slice scene-level rendered-image metrics",
+        "component_methods": list(entry.component_methods),
+        "component_metadata": {
+            name: {
+                "output_dir": metadata[name].get("output_dir"),
+                "data_dir": metadata[name].get("data_dir"),
+                "num_scored_images": metadata[name].get("num_scored_images"),
+            }
+            for name in entry.component_methods
+        },
+    }
+
+
+def entries_from_train_scores(train_scores: Path, experiment: str) -> list[MethodEntry]:
+    scores = load_json(train_scores)
+    exp_scores = scores.get("experiments", {}).get(experiment)
+    if exp_scores is None:
+        raise KeyError(f"Experiment {experiment!r} not found in {train_scores}")
+    result_names = list(exp_scores.get("results", {}))
+    metadata = exp_scores.get("_metadata_by_method", {})
+    entries = []
+    for name in result_names:
+        meta = metadata.get(name, {})
+        components = meta.get("component_methods") or meta.get("scene_methods") or []
+        if components:
+            entries.append(MethodEntry(name=name, component_methods=tuple(components)))
+            continue
+        if "output_dir" not in meta or "data_dir" not in meta:
+            raise KeyError(
+                f"Train score entry {name!r} lacks output_dir/data_dir metadata; "
+                "cannot run held-out scoring without method artifacts"
+            )
+        entries.append(
+            MethodEntry(name=name, output_dir=Path(meta["output_dir"]), data_dir=Path(meta["data_dir"]))
+        )
+    return entries
+
+
+def infer_data_dir(output_dir: Path, data_root: Path) -> Path:
+    manifest_path = output_dir / "run_manifest.json"
+    if manifest_path.exists():
+        manifest_data_dir = load_json(manifest_path).get("data_dir")
+        if manifest_data_dir:
+            return Path(manifest_data_dir)
+    if (data_root / "images").exists():
+        return data_root
+    scene_name = output_dir.name.rsplit("_", 1)[-1]
+    return data_root / scene_name
+
+
+def discover_from_disk(output_root: Path, data_root: Path, method_name: str | None) -> list[MethodEntry]:
+    if output_root.is_dir() and (output_root / "metadata.json").exists():
+        return [
+            MethodEntry(
+                name=method_name or output_root.name,
+                output_dir=output_root,
+                data_dir=infer_data_dir(output_root, data_root),
+            )
+        ]
+
+    entries = []
+    if not output_root.exists():
+        return entries
+    for metadata_path in sorted(output_root.glob("*/metadata.json")):
+        output_dir = metadata_path.parent
+        entries.append(
+            MethodEntry(
+                name=output_dir.name,
+                output_dir=output_dir,
+                data_dir=infer_data_dir(output_dir, data_root),
+            )
+        )
+    return entries
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output-root", default=Path("checkpoints"), type=Path)
+    parser.add_argument("--data-root", default=Path("data/downloads/MipNeRF360"), type=Path)
+    parser.add_argument("--method-name")
+    parser.add_argument("--experiment", default="mipnerf360_unposed_nvs")
+    parser.add_argument("--scores-path", default=Path("scoring/scores_test.json"), type=Path)
+    parser.add_argument("--train-scores", default=Path("scoring/scores_train.json"), type=Path)
+    args = parser.parse_args()
+
+    if args.train_scores.exists():
+        entries = entries_from_train_scores(args.train_scores, args.experiment)
+    else:
+        entries = discover_from_disk(args.output_root, args.data_root, args.method_name)
+    if not entries:
+        raise FileNotFoundError(
+            f"No method outputs found in {args.output_root}; expected metadata.json files"
+        )
+
+    results: dict[str, dict] = {}
+    metadata: dict[str, dict] = {}
+    aggregate_entries = []
+    for entry in entries:
+        if entry.component_methods:
+            aggregate_entries.append(entry)
+            continue
+        results[entry.name], metadata[entry.name] = score_entry(entry)
+    for entry in aggregate_entries:
+        results[entry.name], metadata[entry.name] = average_components(entry, results, metadata)
+
+    write_scores(args.scores_path, args.experiment, results, metadata)
+
+
+if __name__ == "__main__":
+    main()
