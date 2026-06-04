@@ -67,6 +67,7 @@ docker_*.tar.xz
 
 # Swarm/worker artifacts
 trajectory/
+jobs/
 .empty_*/
 outputs/
 logs/
@@ -184,6 +185,8 @@ catboost_info/
 .neptune/
 
 # Python tool caches
+.cupy/
+.nv/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/

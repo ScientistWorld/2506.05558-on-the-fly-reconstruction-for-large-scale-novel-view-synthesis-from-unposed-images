@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-04 20:38] - core_claim_plus
+- Audited the packaged reproduction with subagents; validation still passes and the implementation is the official on-the-fly NVS method.
+- Updated `scripts/run.sh` to execute the full three-scene reproduction script for the next scheduler job instead of only evaluating existing checkpoints.
+- Untracked generated job, trajectory, CuPy, and CUDA cache artifacts so they no longer ship as repository content.
+
 ### [2026-06-04 20:14] - core_claim_plus
 - Audited the continued workspace and verified the implementation uses the paper's official on-the-fly reconstruction pipeline rather than a surrogate.
 - Re-ran `python validate.py --compare`; the three-scene MipNeRF360 reproduction remains valid and numerically plausible.

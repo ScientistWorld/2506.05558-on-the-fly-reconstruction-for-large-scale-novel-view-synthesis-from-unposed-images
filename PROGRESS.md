@@ -7,6 +7,7 @@
 - Depth-Anything-V2 Large and XFeat weights are cached locally.
 - Official MipNeRF360 data has been downloaded and extracted under `data/downloads/MipNeRF360`.
 - `scripts/method.sh` runs the official method on MipNeRF360 `garden` with `test_hold=8`, writes a run manifest, and calls the reusable evaluator.
+- `scripts/run.sh` now calls `scripts/reproduce.sh`, which reruns the official method on `garden`, `counter`, and `bonsai`, aggregates the scene scores, and validates the package.
 - Job `cabbbc54-398` completed the official method end-to-end on MipNeRF360 `garden`; `scoring/scores.json` now records a reproduced result for the main MipNeRF360 unposed NVS experiment.
 - Job `c8b4ae52-e72` completed the official method end-to-end on MipNeRF360 `counter`; `scoring/scores.json` records it as `ours_counter` under the same unposed NVS experiment.
 - Job `77cd88d4-fa4` completed the official method end-to-end on MipNeRF360 `bonsai`; `scoring/scores.json` records it as `ours_bonsai`.
@@ -27,6 +28,8 @@
 
 ## Issues
 
+- Continued-work audit found tracked generated job logs, trajectory files, CuPy kernels, and CUDA compute caches. They are now removed from the git index and explicitly ignored.
+- `README.md`, `manifest.json`, and `protocol.md` are mounted as read-only `/dev/null` devices in this execution environment. `README.md` and `manifest.json` are marked skip-worktree locally so git status/diff can ignore the mount artifact; no repository content was changed for those files.
 - Continued-work audit found `scripts/reproduce.sh` was calling `scripts/download.sh`; it now checks for required artifacts and instructs users to run downloads on an internet-enabled node before compute submission.
 - Shared model storage is read-only in this environment, so pretrained checkpoints are stored in the workspace and fetched by `scripts/download.sh`.
 - The first environment setup attempt failed after PyTorch/xFormers/CuPy installed because `setup.sh` used `/home/user/method/on-the-fly-nvs`; setup runs from the scheduler's host workspace path, not the later job mount. Fixed by resolving the method checkout relative to `environment/setup.sh`.
