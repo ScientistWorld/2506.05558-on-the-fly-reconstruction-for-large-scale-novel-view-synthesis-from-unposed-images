@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
+
+### [2026-06-04 20:09] - core_claim_plus
+- Verified the official on-the-fly NVS method has completed end-to-end on three MipNeRF360 scenes: garden, counter, and bonsai.
+- `scoring/scores.json` contains scene-level results plus `ours_3scene_avg`, all with `requires_precomputed_poses: 0`.
+- `python validate.py --compare` passes, including evaluation/method separation checks.
 
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

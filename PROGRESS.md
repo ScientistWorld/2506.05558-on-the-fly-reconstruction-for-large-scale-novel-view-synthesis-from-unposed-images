@@ -60,5 +60,5 @@
      The test: could someone reading your code identify which algorithm from
      the paper you implemented? If not, you replaced the method. -->
 
-- The reproduced runs target two official MipNeRF360 scenes (`garden` and `counter`) rather than the paper's full average across `garden`, `bonsai`, and `counter`.
+- The reproduced runs target the three official MipNeRF360 scenes used for this reproduction (`garden`, `counter`, and `bonsai`) rather than every dataset and ablation in the paper.
 - The method implementation is the official released code. Patches are limited to replacing runtime internet loading with local checkpoint loading.
