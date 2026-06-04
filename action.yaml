@@ -1,8 +1,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run evaluate_train.sh and evaluate_test.sh against existing checkpoints; populate split score files for inspection."
+notes: "Even/odd rendered-image split; 40 train metric values and 40 test metric values across 4 method identifiers; aggregate test is close to train (PSNR +0.586, SSIM +0.024, LPIPS -0.017); caveat: GT targets remain available in dataset tree."
