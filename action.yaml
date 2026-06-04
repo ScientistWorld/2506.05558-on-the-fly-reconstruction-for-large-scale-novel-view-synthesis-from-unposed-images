@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Official method reproduced on three MipNeRF360 scenes; aggregate scores validate the core unposed NVS claim beyond the minimum."
+notes: "Audited continued workspace, restored core_claim_plus, and hardened the packaged reproduction. Three-scene MipNeRF360 aggregate remains PSNR/SSIM/LPIPS = 25.01/0.793/0.253 with no precomputed poses, compared with paper 24.31/0.775/0.300."

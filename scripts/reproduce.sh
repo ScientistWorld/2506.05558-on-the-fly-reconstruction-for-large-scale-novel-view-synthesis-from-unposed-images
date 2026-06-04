@@ -4,7 +4,21 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-bash scripts/download.sh
+required_artifacts=(
+    "data/downloads/MipNeRF360/garden"
+    "data/downloads/MipNeRF360/counter"
+    "data/downloads/MipNeRF360/bonsai"
+    "method/on-the-fly-nvs/submodules/accelerated_features/weights/xfeat.pt"
+    "method/on-the-fly-nvs/models/depth_anything_v2_vitl.pth"
+)
+
+for artifact in "${required_artifacts[@]}"; do
+    if [ ! -e "$artifact" ]; then
+        echo "Missing required artifact: $artifact" >&2
+        echo "Run scripts/download.sh on an internet-enabled node before submitting compute jobs." >&2
+        exit 1
+    fi
+done
 
 for scene in garden counter bonsai; do
     case "$scene" in

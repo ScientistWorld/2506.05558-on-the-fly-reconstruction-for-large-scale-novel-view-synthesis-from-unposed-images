@@ -12,4 +12,4 @@ The same table reports pose-free online baselines Photo-SLAM at 16.54/0.505/0.60
 
 ## Evaluation Protocol
 
-For the first reproduction target, run on the official MipNeRF360 `garden` scene with `test_hold=8`. The method writes a reconstruction output directory containing `metadata.json` and `run_manifest.json`. `scripts/evaluate.sh` reads those artifacts and writes `scoring/scores.json`.
+The active reproduction target runs the official MipNeRF360 `garden`, `counter`, and `bonsai` scenes with `test_hold=8`. Each run writes a reconstruction output directory containing `metadata.json` and `run_manifest.json`. `scripts/evaluate.sh` reads those artifacts and writes per-scene entries in `scoring/scores.json`; `eval/aggregate_scene_scores.py` then adds the three-scene aggregate used for comparison with the paper's MipNeRF360 average.
