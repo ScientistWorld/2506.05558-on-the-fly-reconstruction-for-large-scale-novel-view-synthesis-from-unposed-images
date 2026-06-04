@@ -1,8 +1,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Refresh the packaged three-scene MipNeRF360 reproduction via scripts/reproduce.sh after aligning scripts/run.sh with the end-to-end method path."
+notes: "Final verification passed; docs, scoring coefficients, download URLs, and reusable evaluation are ready for gym use."

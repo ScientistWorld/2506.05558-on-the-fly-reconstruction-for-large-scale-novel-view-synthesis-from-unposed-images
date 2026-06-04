@@ -1,15 +1,15 @@
 # Evaluation
 
+## Task
+
+Evaluate novel-view synthesis from ordered image sequences where camera poses are not supplied to the method. A submission must produce a reconstruction output directory for each scene, including rendered held-out images and metadata that records image-quality scores and whether precomputed poses were used.
+
 ## Metrics
 
-Novel-view quality is measured with PSNR and SSIM, where higher is better, and LPIPS, where lower is better. The benchmark also records `requires_precomputed_poses`; this must remain `0` for the unposed reconstruction target.
+The primary metric is PSNR on held-out views; higher is better. SSIM is a supporting structural-similarity metric; higher is better. LPIPS is a supporting perceptual-distance metric; lower is better.
 
-## Baselines and Targets
+The benchmark also records guardrail metrics. `requires_precomputed_poses` must remain `0` for the active unposed-input target. Additional error metrics such as color, edge, and gradient MAE are used in train/test scoring to catch shortcuts that preserve average fidelity while degrading visible structure.
 
-The active target is the paper's MipNeRF360 evaluation. Table 1 reports the proposed method at PSNR 24.31, SSIM 0.775, and LPIPS 0.300 on the MipNeRF360 average without precomputed poses.
+## Protocol
 
-The same table reports pose-free online baselines Photo-SLAM at 16.54/0.505/0.603 and MonoGS at 14.46/0.436/0.663. Offline COLMAP+3DGS reaches higher quality but violates the active unposed-input constraint.
-
-## Evaluation Protocol
-
-The active reproduction target runs the official MipNeRF360 `garden`, `counter`, and `bonsai` scenes with `test_hold=8`. Each run writes a reconstruction output directory containing `metadata.json` and `run_manifest.json`. `scripts/evaluate.sh` reads those artifacts and writes per-scene entries in `scoring/scores.json`; `eval/aggregate_scene_scores.py` then adds the three-scene aggregate used for comparison with the paper's MipNeRF360 average.
+The active benchmark uses the provided MipNeRF360 scene subset with the repository's fixed held-out-view convention. Methods should write outputs under `checkpoints/` or another directory with the same artifact format. `scripts/evaluate.sh` scores a single output directory, while `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` rescore all discoverable method outputs on disjoint even/odd held-out render slices.

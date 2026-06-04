@@ -12,27 +12,27 @@
         },
         "ssim": {
           "higher_is_better": true,
-          "coefficient": 0.3,
+          "coefficient": 0.4,
           "description": "Mean structural similarity on held-out novel-view renders."
         },
         "lpips": {
           "higher_is_better": false,
-          "coefficient": -0.3,
+          "coefficient": -0.4,
           "description": "Mean learned perceptual image patch similarity distance on held-out novel-view renders."
         },
         "color_mae": {
           "higher_is_better": false,
-          "coefficient": -1.0,
+          "coefficient": -0.2,
           "description": "Mean absolute RGB error, added to catch exposure or color shifts that can be hidden by aggregate fidelity metrics."
         },
         "edge_mae": {
           "higher_is_better": false,
-          "coefficient": -1.0,
+          "coefficient": -0.2,
           "description": "Mean absolute RGB error on high-gradient ground-truth regions, added to penalize methods that blur structure while preserving average color."
         },
         "gradient_mae": {
           "higher_is_better": false,
-          "coefficient": -0.5,
+          "coefficient": -0.1,
           "description": "Mean absolute Sobel-gradient error, added to catch texture and edge failures that may not strongly move PSNR."
         },
         "near_duplicate_fraction": {
@@ -42,13 +42,13 @@
         },
         "requires_precomputed_poses": {
           "higher_is_better": false,
-          "coefficient": -0.5,
+          "coefficient": -2.0,
           "description": "Binary guardrail for whether the method used precomputed camera poses, which violates the unposed-input target."
         },
         "num_anchors": {
           "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Diagnostic representation-size guardrail from method metadata; fewer anchors are preferred when quality is comparable."
+          "coefficient": -0.01,
+          "description": "Diagnostic representation-size guardrail from method metadata; this is intentionally weak so image quality remains the main objective."
         },
         "num_keyframes": {
           "higher_is_better": false,

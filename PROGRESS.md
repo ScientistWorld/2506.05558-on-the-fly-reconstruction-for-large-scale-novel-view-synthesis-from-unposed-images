@@ -28,6 +28,8 @@
 
 ## Issues
 
+- Final verification found method labels, paper numbers, and template text in method-agnostic scoring/briefing documents. These files were rewritten to describe only the benchmark task, evaluation contract, constraints, and allowed research direction.
+- Final verification adjusted auxiliary metric coefficients so PSNR/SSIM/LPIPS and the unposed-input guardrail drive scoring more than diagnostic metadata or shortcut-catcher MAE metrics.
 - Continued-work audit found tracked generated job logs, trajectory files, CuPy kernels, and CUDA compute caches. They are now removed from the git index and explicitly ignored.
 - `README.md`, `manifest.json`, and `protocol.md` are mounted as read-only `/dev/null` devices in this execution environment. `README.md` and `manifest.json` are marked skip-worktree locally so git status/diff can ignore the mount artifact; no repository content was changed for those files.
 - Continued-work audit found `scripts/reproduce.sh` was calling `scripts/download.sh`; it now checks for required artifacts and instructs users to run downloads on an internet-enabled node before compute submission.

@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-04 20:41] - core_claim_plus
+- Completed final verification of the gym package.
+- Confirmed `python validate.py --compare` passes, download URLs resolve, and the active reference values match the paper's MipNeRF360 table.
+- Cleaned method-agnostic documentation and scoring guidance for future improve/from-scratch agents.
+
 ### [2026-06-04 20:38] - core_claim_plus
 - Audited the packaged reproduction with subagents; validation still passes and the implementation is the official on-the-fly NVS method.
 - Updated `scripts/run.sh` to execute the full three-scene reproduction script for the next scheduler job instead of only evaluating existing checkpoints.
