@@ -5,7 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
 OUTPUT_DIR="${1:-checkpoints/on_the_fly_mipnerf360_garden}"
-DATA_DIR="${2:-data/downloads/MipNerf360/garden}"
+DATA_DIR="${2:-data/downloads/MipNeRF360/garden}"
 METHOD_NAME="${3:-ours}"
 EXPERIMENT="${4:-mipnerf360_unposed_nvs}"
 

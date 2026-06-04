@@ -6,16 +6,18 @@ The workspace started at `core_claim_plus` with a valid three-scene MipNeRF360 r
 
 ## Issues Found
 
-- Minor: method-agnostic documents included paper-specific method labels, reported values, and template comments that were not appropriate for from-scratch scientist agents.
-- Minor: auxiliary train/test MAE metrics and diagnostic representation metrics had coefficients that were too large relative to the primary image-quality objective.
-- Cosmetic/environmental: root metadata files are mounted as read-only device files in this execution environment, but tracked content was already protected with local skip-worktree settings. This is a runner mount artifact, not a repository content issue.
+- Minor: `scripts/evaluate.sh` had a default dataset path with incorrect capitalization, so standalone evaluation could fail on a fresh checkout even though explicit evaluation calls worked.
+- Minor: downloaded model checkpoints were fetched under `method/`, and the upstream method still had runtime download fallbacks. That is fragile on compute nodes without internet and blurs the data/download boundary.
+- Minor: generated scheduler logs under `jobs/` were tracked even though the directory is ignored.
+- Cosmetic/environmental: root metadata files are mounted as read-only device files in this execution environment. This is a runner mount artifact, not a repository content issue.
 
 ## Fixes Applied
 
-- Rewrote `briefing/evaluation.md`, `scoring/EXPERIMENTS.md`, `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, and `scoring/DIRECTION.md` to be concise, method-safe, and gym-facing.
-- Adjusted `scoring/reference.json` coefficients so PSNR/SSIM/LPIPS and the unposed-input guardrail dominate scoring, while auxiliary MAE and metadata metrics remain weak guardrails.
+- Corrected the standalone `scripts/evaluate.sh` default path to `data/downloads/MipNeRF360/garden`.
+- Moved the required XFeat and Depth-Anything download targets to `data/downloads/models/`, exported those paths from `scripts/method.sh`, and patched the method to fail fast if the files are missing instead of attempting internet downloads during compute jobs.
+- Removed tracked `jobs/` artifacts; `.gitignore` already keeps future scheduler output out of git.
 - Verified `scripts/download.sh` URLs with `curl -I -L --max-time 15`; all required public sources returned 200 responses.
-- Ran `python validate.py --compare`, `bash scripts/evaluate.sh ...`, and shell syntax checks successfully.
+- Ran shell syntax checks, `bash scripts/evaluate.sh`, and `python validate.py --compare` successfully after the cleanup.
 
 ## Final Judgment
 

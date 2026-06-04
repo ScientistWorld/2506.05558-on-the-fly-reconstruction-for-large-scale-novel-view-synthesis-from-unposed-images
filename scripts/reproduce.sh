@@ -8,8 +8,8 @@ required_artifacts=(
     "data/downloads/MipNeRF360/garden"
     "data/downloads/MipNeRF360/counter"
     "data/downloads/MipNeRF360/bonsai"
-    "method/on-the-fly-nvs/submodules/accelerated_features/weights/xfeat.pt"
-    "method/on-the-fly-nvs/models/depth_anything_v2_vitl.pth"
+    "data/downloads/models/xfeat.pt"
+    "data/downloads/models/depth_anything_v2_vitl.pth"
 )
 
 for artifact in "${required_artifacts[@]}"; do

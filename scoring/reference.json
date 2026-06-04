@@ -48,12 +48,12 @@
         "num_anchors": {
           "higher_is_better": false,
           "coefficient": -0.01,
-          "description": "Diagnostic representation-size guardrail from method metadata; this is intentionally weak so image quality remains the main objective."
+          "description": "Diagnostic representation-size guardrail from reconstruction metadata; this is intentionally weak so image quality remains the main objective."
         },
         "num_keyframes": {
           "higher_is_better": false,
           "coefficient": -0.002,
-          "description": "Diagnostic input-retention guardrail from method metadata; fewer keyframes are preferred when quality is comparable."
+          "description": "Diagnostic input-retention guardrail from reconstruction metadata; fewer keyframes are preferred when quality is comparable."
         }
       },
       "results": {

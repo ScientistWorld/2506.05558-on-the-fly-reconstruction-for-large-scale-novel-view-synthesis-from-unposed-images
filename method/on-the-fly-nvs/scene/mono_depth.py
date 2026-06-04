@@ -12,7 +12,7 @@
 import torch
 import os
 import sys
-import urllib.request
+from pathlib import Path
 import torch.nn.functional as F
 
 from poses.feature_detector import DescribedKeypoints
@@ -26,21 +26,23 @@ size = 518
 encoder = "vitl"
 
 
+def depth_weights_path() -> Path:
+    env_path = os.environ.get("DEPTH_ANYTHING_V2_WEIGHTS")
+    if env_path:
+        return Path(env_path)
+    workspace_root = Path(__file__).resolve().parents[3]
+    return workspace_root / "data" / "downloads" / "models" / f"depth_anything_v2_{encoder}.pth"
+
+
 class MonoDepthInternal(torch.nn.Module):
     def __init__(self):
         super(MonoDepthInternal, self).__init__()
-        model_path = f"models/depth_anything_v2_{encoder}.pth"
-        if not os.path.exists(model_path):
-            print(f"Downloading Depth-Anything-V2 model for {encoder}, may take a few minutes...")
-            model_sizes = {
-                "vits": "Small",
-                "vitb": "Base",
-                "vitl": "Large",
-                "vitg": "Giant",
-            }
-            url = f"https://huggingface.co/depth-anything/Depth-Anything-V2-{model_sizes[encoder]}/resolve/main/depth_anything_v2_{encoder}.pth"
-            os.makedirs(os.path.dirname(model_path), exist_ok=True)
-            urllib.request.urlretrieve(url, model_path)
+        model_path = depth_weights_path()
+        if not model_path.exists():
+            raise FileNotFoundError(
+                f"Missing Depth-Anything-V2 weights at {model_path}. "
+                "Run scripts/download.sh on an internet-enabled node first."
+            )
         model_configs = {
             "vits": {
                 "encoder": "vits",
@@ -65,7 +67,7 @@ class MonoDepthInternal(torch.nn.Module):
         }
         model = DepthAnythingV2(**model_configs[encoder])
         model.load_state_dict(
-            torch.load(model_path, map_location="cpu", weights_only=True)
+            torch.load(str(model_path), map_location="cpu", weights_only=True)
         )
         self.model = model.to("cuda").half().eval()
         self.sobel_x = (

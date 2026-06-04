@@ -13,6 +13,9 @@ METHOD_NAME="${METHOD_NAME:-ours}"
 
 mkdir -p "$OUT_DIR"
 
+export XFEAT_WEIGHTS="${XFEAT_WEIGHTS:-$ROOT_DIR/data/downloads/models/xfeat.pt}"
+export DEPTH_ANYTHING_V2_WEIGHTS="${DEPTH_ANYTHING_V2_WEIGHTS:-$ROOT_DIR/data/downloads/models/depth_anything_v2_vitl.pth}"
+
 cd "$ROOT_DIR/method/on-the-fly-nvs"
 python train.py \
     -s "$DATA_DIR" \

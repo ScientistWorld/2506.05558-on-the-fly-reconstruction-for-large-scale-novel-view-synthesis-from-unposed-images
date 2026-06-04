@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-04 20:49] - core_claim_plus
+- Completed final verification cleanup without changing the achieved milestone.
+- Fixed fresh-clone portability issues in download/model-weight paths and standalone evaluation defaults.
+- Confirmed shell syntax checks, `bash scripts/evaluate.sh`, and `python validate.py --compare` pass.
+
 ### [2026-06-04 20:44] - core_claim_plus
 - Re-ran `python validate.py --compare`; all scoring and structure checks pass.
 - Confirmed no additional low-risk secondary experiment is warranted within the remaining packaged state.
