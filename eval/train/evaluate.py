@@ -98,6 +98,35 @@ def psnr(pred: np.ndarray, gt: np.ndarray) -> float:
     return -10.0 * math.log10(mse)
 
 
+def color_mae(pred: np.ndarray, gt: np.ndarray) -> float:
+    return float(np.mean(np.abs(pred - gt)))
+
+
+def edge_mae(pred: np.ndarray, gt: np.ndarray) -> float:
+    pred_gray = cv2.cvtColor(pred, cv2.COLOR_RGB2GRAY)
+    gt_gray = cv2.cvtColor(gt, cv2.COLOR_RGB2GRAY)
+    gt_dx = cv2.Sobel(gt_gray, cv2.CV_32F, 1, 0, ksize=3)
+    gt_dy = cv2.Sobel(gt_gray, cv2.CV_32F, 0, 1, ksize=3)
+    gt_edges = cv2.magnitude(gt_dx, gt_dy)
+    threshold = float(np.quantile(gt_edges, 0.75))
+    mask = gt_edges >= threshold
+    if not np.any(mask):
+        return color_mae(pred, gt)
+    return float(np.mean(np.abs(pred[mask] - gt[mask])))
+
+
+def gradient_mae(pred: np.ndarray, gt: np.ndarray) -> float:
+    pred_gray = cv2.cvtColor(pred, cv2.COLOR_RGB2GRAY)
+    gt_gray = cv2.cvtColor(gt, cv2.COLOR_RGB2GRAY)
+    pred_dx = cv2.Sobel(pred_gray, cv2.CV_32F, 1, 0, ksize=3)
+    pred_dy = cv2.Sobel(pred_gray, cv2.CV_32F, 0, 1, ksize=3)
+    gt_dx = cv2.Sobel(gt_gray, cv2.CV_32F, 1, 0, ksize=3)
+    gt_dy = cv2.Sobel(gt_gray, cv2.CV_32F, 0, 1, ksize=3)
+    pred_edges = cv2.magnitude(pred_dx, pred_dy)
+    gt_edges = cv2.magnitude(gt_dx, gt_dy)
+    return float(np.mean(np.abs(pred_edges - gt_edges)))
+
+
 def ssim(pred: np.ndarray, gt: np.ndarray) -> float:
     kernel = cv2.getGaussianKernel(11, 1.5)
     window = kernel @ kernel.T
@@ -149,6 +178,10 @@ def score_entry(entry: MethodEntry) -> tuple[dict, dict]:
 
     psnrs = []
     ssims = []
+    color_maes = []
+    edge_maes = []
+    gradient_maes = []
+    near_duplicate_flags = []
     lpips_pairs = []
     for pred_path in selected:
         gt_path = entry.data_dir / "images" / pred_path.name
@@ -156,14 +189,30 @@ def score_entry(entry: MethodEntry) -> tuple[dict, dict]:
             raise FileNotFoundError(f"Missing ground-truth image for {pred_path.name}: {gt_path}")
         pred = load_rgb(pred_path)
         gt = load_rgb(gt_path, size=(pred.shape[1], pred.shape[0]))
-        psnrs.append(psnr(pred, gt))
+        image_psnr = psnr(pred, gt)
+        image_color_mae = color_mae(pred, gt)
+        image_gradient_mae = gradient_mae(pred, gt)
+        psnrs.append(image_psnr)
         ssims.append(ssim(pred, gt))
+        color_maes.append(image_color_mae)
+        edge_maes.append(edge_mae(pred, gt))
+        gradient_maes.append(image_gradient_mae)
+        near_duplicate_flags.append(
+            1.0
+            if image_psnr >= 80.0
+            or (image_color_mae < 1.0 / 1024.0 and image_gradient_mae < 1.0 / 1024.0)
+            else 0.0
+        )
         lpips_pairs.append((pred, gt))
 
     method_scores = {
         "psnr": float(np.mean(psnrs)),
         "ssim": float(np.mean(ssims)),
         "lpips": float(np.mean(lpips_scores(lpips_pairs))),
+        "color_mae": float(np.mean(color_maes)),
+        "edge_mae": float(np.mean(edge_maes)),
+        "gradient_mae": float(np.mean(gradient_maes)),
+        "near_duplicate_fraction": float(np.mean(near_duplicate_flags)),
         "requires_precomputed_poses": 1.0 if uses_precomputed_poses(entry.output_dir) else 0.0,
     }
     num_anchors = metadata_metric(metadata, "num anchors")
@@ -267,6 +316,8 @@ def discover_from_disk(output_root: Path, data_root: Path, method_name: str | No
         return entries
     for metadata_path in sorted(output_root.glob("*/metadata.json")):
         output_dir = metadata_path.parent
+        if method_name and output_dir.name != method_name:
+            continue
         entries.append(
             MethodEntry(
                 name=output_dir.name,
