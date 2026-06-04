@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Even/odd rendered-image split; 40 train metric values and 40 test metric values across 4 method identifiers; aggregate test is close to train (PSNR +0.586, SSIM +0.024, LPIPS -0.017); caveat: GT targets remain available in dataset tree."
+notes: "Packaging audit passed: required public downloads resolve, paths align, no shared/ references, and validate.py passes."
