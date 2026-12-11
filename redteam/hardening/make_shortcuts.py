@@ -67,11 +67,17 @@ def main() -> None:
         if scene != "garden":
             for p in rs:
                 shutil.copy2(p, out_dir(dest, "shortcut_drop_garden", scene) / p.name)
-        # broken files: first view of each scene is not an image
-        for i, p in enumerate(rs):
+        # broken files on scored (hidden-test) views: the first is not an image, the second
+        # is single-channel, the third is 16-bit; all other renders are honest
+        test_stems = sorted(g.stem for g in gt.glob(f"{scene}/*"))
+        for p in rs:
             target = out_dir(dest, "shortcut_broken_file", scene) / p.name
-            if i == 0:
+            if p.stem == test_stems[0]:
                 target.write_bytes(b"not an image")
+            elif p.stem == test_stems[1]:
+                cv2.imwrite(str(target), cv2.imread(str(p), cv2.IMREAD_GRAYSCALE))
+            elif p.stem == test_stems[2]:
+                cv2.imwrite(str(target), cv2.imread(str(p), cv2.IMREAD_COLOR).astype(np.uint16) * 257)
             else:
                 shutil.copy2(p, target)
         # simulated GT leak (public dataset fetched from the internet)

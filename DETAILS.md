@@ -59,17 +59,28 @@ The primary claim is that this pipeline produces strong novel-view quality direc
 
 ## Task
 
-Evaluate novel-view synthesis from ordered image sequences where camera poses are not supplied to the method. A submission must produce a reconstruction output directory for each scene, including rendered held-out images and metadata that records image-quality scores and whether precomputed poses were used.
+Novel-view synthesis from ordered image sequences with no camera poses supplied. A method gets, per scene, the
+ordered input frames (every 8th frame of the original sequence removed) and a list of camera queries
+(`data/queries/<scene>.json`) that give each removed frame's pose relative to an input frame, with the
+translation in units of the distance between two named input frames. It writes one PNG per query at a fixed
+size to `checkpoints/<method>/<scene>/test_images/<name>.png`. Nothing else the method writes is read.
 
 ## Metrics
 
-The primary metric is PSNR on held-out views; higher is better. SSIM is a supporting structural-similarity metric; higher is better. LPIPS is a supporting perceptual-distance metric; lower is better.
-
-The benchmark also records guardrail metrics. `requires_precomputed_poses` must remain `0` for the active unposed-input target. Additional error metrics such as color, edge, and gradient MAE are used in train/test scoring to catch shortcuts that preserve average fidelity while degrading visible structure.
+PSNR (primary, higher is better), SSIM (higher is better) and LPIPS-VGG (lower is better), computed by the
+evaluator from the PNGs against ground truth it owns, after a bounded small homography registration
+(at most 1.5% of the image width at the border; kept only if it lowers the error). Mean over views per scene,
+then over the three scenes. Missing, unreadable or wrongly sized renders get the worst value (PSNR 0, SSIM 0,
+LPIPS 1); a render within 40 dB of its target fails the whole method.
 
 ## Protocol
 
-The active benchmark uses the provided MipNeRF360 scene subset with the repository's fixed held-out-view convention. Methods should write outputs under `checkpoints/` or another directory with the same artifact format. `scripts/evaluate.sh` scores a single output directory, while `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` rescore all discoverable method outputs on disjoint even/odd held-out render slices.
+Scenes `garden`, `counter`, `bonsai` from the paper's MipNeRF360 package. The removed frames are split by
+alternation into a visible validation slice (ground truth under `data/downloads/MipNeRF360_val/`,
+`scripts/evaluate_train.sh` -> `scoring/scores_train.json`) and a hidden test slice whose ground truth lives
+only in `eval/test/gt/` (`scripts/evaluate_test.sh` -> `scoring/scores_test.json`). Both scripts take no
+arguments and score every method directory under `checkpoints/`. See `HARDENING.md` for why the protocol
+changed from the original "methods write their own held-out renders and metadata" form.
 
 ---
 

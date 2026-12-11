@@ -2,33 +2,45 @@
 
 ## What Works
 
-- Official repository cloned into `method/on-the-fly-nvs`.
-- XFeat loading is patched to use a local vendored checkout and local `xfeat.pt`, avoiding compute-node internet access.
-- Depth-Anything-V2 Large and XFeat weights are cached locally.
-- Official MipNeRF360 data has been downloaded and extracted under `data/downloads/MipNeRF360`.
-- `scripts/method.sh` runs the official method on MipNeRF360 `garden` with `test_hold=8`, writes a run manifest, and calls the reusable evaluator.
-- `scripts/run.sh` now calls `scripts/reproduce.sh`, which reruns the official method on `garden`, `counter`, and `bonsai`, aggregates the scene scores, and validates the package.
-- Job `cabbbc54-398` completed the official method end-to-end on MipNeRF360 `garden`; `scoring/scores.json` now records a reproduced result for the main MipNeRF360 unposed NVS experiment.
-- Job `c8b4ae52-e72` completed the official method end-to-end on MipNeRF360 `counter`; `scoring/scores.json` records it as `ours_counter` under the same unposed NVS experiment.
-- Job `77cd88d4-fa4` completed the official method end-to-end on MipNeRF360 `bonsai`; `scoring/scores.json` records it as `ours_bonsai`.
-- `eval/aggregate_scene_scores.py` records `ours_3scene_avg`, the average of the three reproduced MipNeRF360 scene outputs.
-- `python validate.py --compare` passes after the final audit, including scoring, method/eval separation, and reusable train/test evaluator checks.
+- The paper's official code is in `method/on-the-fly-nvs`. It loads XFeat and Depth-Anything-V2 from local weights, so compute nodes need no internet.
+- `scripts/download.sh` fetches the paper's MipNeRF360 package and splits it with `data/prepare/split_holdout.py`:
+  - input frames (every 8th removed) go to `data/downloads/MipNeRF360/<scene>/images`;
+  - the visible validation half of the held-out frames goes to `data/downloads/MipNeRF360_val/`.
+  - The hidden-test half lives only in `eval/test/gt/`. No COLMAP `sparse/` is shipped.
+- `data/queries/<scene>.json` gives each held-out camera relative to a neighbouring input frame. `scripts/method.sh` runs the method with `--queries`, which renders `checkpoints/<method>/<scene>/test_images/<name>.png`.
+- `scripts/reproduce.sh` (called by `scripts/run.sh`) does the full pipeline:
+  - runs garden, counter and bonsai;
+  - writes `scoring/scores_train.json` and `scoring/scores.json` (visible slice);
+  - writes `scoring/scores_test.json` (hidden slice);
+  - runs `validate.py --compare`.
+- `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` take no arguments. They recompute PSNR / SSIM / LPIPS-VGG from the PNGs of every method under `checkpoints/`.
+- `scripts/baseline.sh` writes the constant-colour and nearest-input-frame baselines.
 
 ## Results
 
 - Current milestone: `core_claim_plus`.
-- MipNeRF360 `garden`, official method, no precomputed poses: PSNR 23.33, SSIM 0.640, LPIPS 0.297, 1 anchor, 185 keyframes.
-- MipNeRF360 `counter`, official method, no precomputed poses: PSNR 25.51, SSIM 0.859, LPIPS 0.236, 1 anchor, 196 keyframes.
-- MipNeRF360 `bonsai`, official method, no precomputed poses: PSNR 26.18, SSIM 0.880, LPIPS 0.226, 1 anchor, 234 keyframes.
-- Reproduced three-scene MipNeRF360 average: PSNR 25.01, SSIM 0.793, LPIPS 0.253, no precomputed poses.
-- Paper's MipNeRF360 averages: Ours 24.31 PSNR / 0.775 SSIM / 0.300 LPIPS; Photo-SLAM baseline 16.54 / 0.505 / 0.603; MonoGS baseline 14.46 / 0.436 / 0.663. The reproduced three-scene average is above the paper's reported average while preserving the unposed-input constraint.
+- Reference (hidden test, 3-scene mean): PSNR 25.45, SSIM 0.815, LPIPS 0.295. Visible train slice: 25.03 / 0.797 / 0.304.
+- Per scene (hidden test):
+
+  | Scene | PSNR | SSIM | LPIPS |
+  |---|---|---|---|
+  | garden | 24.94 | 0.730 | 0.268 |
+  | counter | 24.78 | 0.837 | 0.329 |
+  | bonsai | 26.64 | 0.879 | 0.289 |
+
+- The paper's fine-tuning (25 epochs, 3 seeds) gives 27.27 mean PSNR, vs the paper's 26.51. Paired gain over the on-the-fly result: +1.86 to +2.28 dB.
+- Paper, MipNeRF360 unposed: Ours 24.31 / 0.775 / 0.300; Photo-SLAM 16.54; MonoGS 14.46.
+- Trivial baselines: constant 13.23 dB, nearest input frame 14.37 dB.
+- Full before/after numbers are in `HARDENING.md`.
 
 ## Remaining
 
-- Higher milestones would require additional datasets or reproducing the paper's ablations.
-- A final audit found no small secondary experiment that could be added without either changing the paper's algorithm or spending another full GPU reproduction cycle.
+- Higher milestones would require additional datasets (TUM, large-scale scenes) or reproducing the paper's ablations.
+- The paper's speed claim is not scored: scores must not depend on wall-clock time.
 
 ## Issues
+
+- Hardening (2026-12-11): the red-team audit (`REDTEAM.md`) showed the old protocol let a method copy held-out ground truth, use shipped COLMAP poses, and self-report scored numbers. The protocol and evaluator were rebuilt; see `HARDENING.md`.
 
 - Final verification found method labels, paper numbers, and template text in method-agnostic scoring/briefing documents. These files were rewritten to describe only the benchmark task, evaluation contract, constraints, and allowed research direction.
 - Final verification adjusted auxiliary metric coefficients so PSNR/SSIM/LPIPS and the unposed-input guardrail drive scoring more than diagnostic metadata or shortcut-catcher MAE metrics.
@@ -68,5 +80,10 @@
      The test: could someone reading your code identify which algorithm from
      the paper you implemented? If not, you replaced the method. -->
 
-- The reproduced runs target the three official MipNeRF360 scenes used for this reproduction (`garden`, `counter`, and `bonsai`) rather than every dataset and ablation in the paper.
-- The method implementation is the official released code. Patches are limited to replacing runtime internet loading with local checkpoint loading.
+- The reproduced runs target three of the paper's MipNeRF360 scenes (`garden`, `counter`, `bonsai`) rather than every dataset and ablation in the paper.
+- The method implementation is the official released code. Patches:
+  - local checkpoint loading instead of runtime internet downloads;
+  - a `--seed` option;
+  - a `--queries` mode that renders held-out cameras given relative to input frames.
+- Held-out views are scored differently from the paper. The paper registers each held-out frame and refines its pose photometrically against that frame before rendering, which requires the ground truth. Here the method never sees held-out frames, and the evaluator applies a bounded small homography registration instead (`HARDENING.md`).
+- Only the hidden half of the held-out views is used for the test score; the other half is the visible train slice.

@@ -4,6 +4,15 @@
 
 ## Progress Log
 
+### [2026-12-11] - core_claim_plus (hardening)
+- Rebuilt the task protocol so the held-out views are hidden:
+  - the method gets only the input frames plus camera queries relative to input frames;
+  - the hidden-test ground truth lives only in `eval/test/gt/`;
+  - no COLMAP poses are shipped.
+- The evaluator recomputes PSNR / SSIM / LPIPS-VGG from the rendered PNGs alone. Failures get worst values, and near-copies of the target fail the method.
+- Reference re-run (hidden test): 25.45 / 0.815 / 0.295; paper 24.31 / 0.775 / 0.300.
+- The paper's fine-tuning beats every seed of the reference (+1.9 to +2.3 dB paired). All major red-team shortcuts now score below the reference. See `HARDENING.md`.
+
 ### [2026-06-04 20:49] - core_claim_plus
 - Completed final verification cleanup without changing the achieved milestone.
 - Fixed fresh-clone portability issues in download/model-weight paths and standalone evaluation defaults.

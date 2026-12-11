@@ -1,6 +1,8 @@
 #!/bin/bash
-# Hardening check job: reference run + variants + shortcuts through the hidden test.
-# (After this job, run.sh goes back to reproducing the reference: bash scripts/reproduce.sh)
+# Hardening, final check (temporary; restored to `bash scripts/reproduce.sh` afterwards):
+# rescore the saved reference renders on CPU only, broken renders on hidden-test views, and the
+# per-view PSNR margin of the near-copy gate. No method runs.
 set -uo pipefail
 cd /home/user
-bash redteam/hardening/run_all.sh
+nvidia-smi --query-gpu=name,compute_cap --format=csv || true
+bash redteam/hardening/cpu_check.sh

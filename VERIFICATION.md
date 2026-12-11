@@ -27,3 +27,19 @@ The workspace is ready to serve as a research gym. Improve-mode agents can build
 - Ready for gym use: yes
 - Confidence: high
 - Key limitation: MipNeRF360 core-claim coverage only; large-scale and ablation claims are not scored.
+
+## Hardening Update (2026-12-11)
+
+The red-team audit (`REDTEAM.md`) found that the judgment above was too optimistic about the scoring:
+
+- the held-out ground truth and COLMAP poses were in the method's input data;
+- scored numbers were self-reported.
+
+The protocol and evaluators were rebuilt (`HARDENING.md`):
+
+- the method is unchanged apart from a query-rendering mode;
+- the reference reproduces at 25.45 / 0.815 / 0.295 on the hidden test (paper 24.31 / 0.775 / 0.300);
+- all major shortcuts now score below the reference.
+
+- Milestone: core_claim_plus
+- Ready for gym use: yes
