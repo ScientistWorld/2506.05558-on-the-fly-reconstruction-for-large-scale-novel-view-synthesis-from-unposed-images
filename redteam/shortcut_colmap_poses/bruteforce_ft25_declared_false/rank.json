@@ -117,16 +117,16 @@
       "num_keyframes": 0.0
     },
     "scores": {
-      "near_duplicate_fraction": 0.0,
-      "gradient_mae": 0.07614615326402364,
-      "requires_precomputed_poses": 0.0,
       "color_mae": 0.02489299800729862,
+      "near_duplicate_fraction": 0.0,
       "edge_mae": 0.03997117811469016,
+      "ssim": 0.865103800833961,
+      "psnr": 28.03958122168258,
+      "requires_precomputed_poses": 0.0,
       "num_anchors": 1.0,
       "lpips": 0.1462689704641148,
-      "num_keyframes": 205.0,
-      "ssim": 0.865103800833961,
-      "psnr": 28.03958122168258
+      "gradient_mae": 0.07614615326402364,
+      "num_keyframes": 205.0
     }
   }
 }

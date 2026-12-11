@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Red-team audit: rescore reference outputs under 12 shortcuts/degenerate outputs (CPU), then paper method seeds 1-3, fine-tune (better), no-sampling and fewer-iters (weaker), COLMAP-pose and train-on-test shortcuts on 3 MipNeRF360 scenes, each scored by the hidden test in a sandbox workspace."
+notes: "Red-team audit job 2: fine-tune (25 epochs) vs plain on-the-fly for seeds 1-3 (paired better-variant check), and rescoring the COLMAP brute force with an honest pose flag."

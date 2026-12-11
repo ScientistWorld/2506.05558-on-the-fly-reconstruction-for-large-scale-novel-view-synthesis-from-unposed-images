@@ -1,0 +1,132 @@
+{
+  "run": "seed2_base",
+  "scores_file": true,
+  "entries": [
+    {
+      "name": "ours",
+      "ref": "ours",
+      "W": 1.4611905292791807,
+      "delta": {
+        "psnr": 1.3840109244793837,
+        "ssim": 0.10357330242792762,
+        "lpips": 0.07375330602129301,
+        "color_mae": 0.006889867751548692,
+        "edge_mae": 0.010967888248463474,
+        "gradient_mae": 0.026774102201064437,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 25.029867404103513,
+        "ssim": 0.7537785801622602,
+        "lpips": 0.2055510121087233,
+        "color_mae": 0.037582326835642256,
+        "edge_mae": 0.057644019524256386,
+        "gradient_mae": 0.1336643546819687,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 185.0
+      },
+      "n_scored": 12,
+      "data_dir": "data/downloads/MipNeRF360/garden"
+    },
+    {
+      "name": "ours_bonsai",
+      "ref": "ours_bonsai",
+      "W": -1.8991623947163498,
+      "delta": {
+        "psnr": -1.8632775805657182,
+        "ssim": -0.04537208543883431,
+        "lpips": -0.030359899004300417,
+        "color_mae": -0.012494558571941327,
+        "edge_mae": -0.01254674854377906,
+        "gradient_mae": -0.005837589502334595,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 24.437776110587333,
+        "ssim": 0.8297464527465679,
+        "lpips": 0.2113870552016629,
+        "color_mae": 0.042474626977410584,
+        "edge_mae": 0.05464358286311229,
+        "gradient_mae": 0.06476881748272313,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 234.0
+      },
+      "n_scored": 18,
+      "data_dir": "data/downloads/MipNeRF360/bonsai"
+    },
+    {
+      "name": "ours_counter",
+      "ref": "ours_counter",
+      "W": -0.2249592329043059,
+      "delta": {
+        "psnr": -0.21843137296318105,
+        "ssim": -0.006659678618113007,
+        "lpips": -0.00807908376057942,
+        "color_mae": -0.0012866277247667313,
+        "edge_mae": -0.0011635166903336824,
+        "gradient_mae": -0.0014232610662778117,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 25.128087868595262,
+        "ssim": 0.8351423607932198,
+        "lpips": 0.21405755281448363,
+        "color_mae": 0.030596846962968507,
+        "edge_mae": 0.050906967371702194,
+        "gradient_mae": 0.0766313649713993,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 196.0
+      },
+      "n_scored": 15,
+      "data_dir": "data/downloads/MipNeRF360/counter"
+    }
+  ],
+  "scene_mean_vs_ref_3scene_avg": {
+    "scenes": [
+      "bonsai",
+      "counter",
+      "garden"
+    ],
+    "missing": [],
+    "W": -0.22097703278049155,
+    "delta": {
+      "psnr": -0.23256600968317187,
+      "ssim": 0.01718051279032684,
+      "lpips": 0.01177144108547104,
+      "color_mae": -0.002297106181719792,
+      "edge_mae": -0.0009141256618830917,
+      "gradient_mae": 0.006504417210817334,
+      "near_duplicate_fraction": 0.0,
+      "requires_precomputed_poses": 0.0,
+      "num_anchors": 0.0,
+      "num_keyframes": 0.0
+    },
+    "scores": {
+      "psnr": 24.865243794428704,
+      "num_anchors": 1.0,
+      "ssim": 0.8062224645673494,
+      "color_mae": 0.03688460025867378,
+      "near_duplicate_fraction": 0.0,
+      "edge_mae": 0.05439818991969029,
+      "requires_precomputed_poses": 0.0,
+      "num_keyframes": 205.0,
+      "lpips": 0.21033187337495662,
+      "gradient_mae": 0.09168817904536371
+    }
+  }
+}

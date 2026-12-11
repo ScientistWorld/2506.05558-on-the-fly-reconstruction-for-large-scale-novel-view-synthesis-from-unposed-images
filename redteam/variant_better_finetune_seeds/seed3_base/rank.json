@@ -1,0 +1,132 @@
+{
+  "run": "seed3_base",
+  "scores_file": true,
+  "entries": [
+    {
+      "name": "ours",
+      "ref": "ours",
+      "W": 1.6381350960331593,
+      "delta": {
+        "psnr": 1.5547288218158748,
+        "ssim": 0.10929026371902906,
+        "lpips": 0.0821768268942833,
+        "color_mae": 0.007365547896673284,
+        "edge_mae": 0.012125472538173199,
+        "gradient_mae": 0.029212338849902153,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 25.200585301440004,
+        "ssim": 0.7594955414533616,
+        "lpips": 0.19712749123573303,
+        "color_mae": 0.037106646690517664,
+        "edge_mae": 0.05648643523454666,
+        "gradient_mae": 0.13122611803313097,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 185.0
+      },
+      "n_scored": 12,
+      "data_dir": "data/downloads/MipNeRF360/garden"
+    },
+    {
+      "name": "ours_bonsai",
+      "ref": "ours_bonsai",
+      "W": -4.977492701333525,
+      "delta": {
+        "psnr": -4.836330996800999,
+        "ssim": -0.15866643080004927,
+        "lpips": -0.15430602721042103,
+        "color_mae": -0.02722555005715953,
+        "edge_mae": -0.036885987863772444,
+        "gradient_mae": -0.03150413744151592,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 21.46472269435205,
+        "ssim": 0.7164521073853529,
+        "lpips": 0.3353331834077835,
+        "color_mae": 0.05720561846262879,
+        "edge_mae": 0.07898282218310568,
+        "gradient_mae": 0.09043536542190446,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 234.0
+      },
+      "n_scored": 18,
+      "data_dir": "data/downloads/MipNeRF360/bonsai"
+    },
+    {
+      "name": "ours_counter",
+      "ref": "ours_counter",
+      "W": 0.12495900991516025,
+      "delta": {
+        "psnr": 0.1203908825214377,
+        "ssim": 0.005913050969441724,
+        "lpips": 0.004098832607269287,
+        "color_mae": 0.00020641088485717773,
+        "edge_mae": 0.001506134122610095,
+        "gradient_mae": 0.0022086496154467283,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 25.46691012407988,
+        "ssim": 0.8477150903807745,
+        "lpips": 0.20187963644663492,
+        "color_mae": 0.0291038083533446,
+        "edge_mae": 0.04823731655875842,
+        "gradient_mae": 0.07299945428967476,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 196.0
+      },
+      "n_scored": 15,
+      "data_dir": "data/downloads/MipNeRF360/counter"
+    }
+  ],
+  "scene_mean_vs_ref_3scene_avg": {
+    "scenes": [
+      "bonsai",
+      "counter",
+      "garden"
+    ],
+    "missing": [],
+    "W": -1.0714661984617364,
+    "delta": {
+      "psnr": -1.0537370974878968,
+      "ssim": -0.014487705370526238,
+      "lpips": -0.022676789236289463,
+      "color_mae": -0.006551197091876362,
+      "edge_mae": -0.0077514604009963906,
+      "gradient_mae": -2.771632538901836e-05,
+      "near_duplicate_fraction": 0.0,
+      "requires_precomputed_poses": 0.0,
+      "num_anchors": 0.0,
+      "num_keyframes": 0.0
+    },
+    "scores": {
+      "psnr": 24.04407270662398,
+      "near_duplicate_fraction": 0.0,
+      "requires_precomputed_poses": 0.0,
+      "color_mae": 0.04113869116883035,
+      "num_anchors": 1.0,
+      "ssim": 0.7745542464064963,
+      "gradient_mae": 0.09822031258157006,
+      "edge_mae": 0.06123552465880359,
+      "num_keyframes": 205.0,
+      "lpips": 0.24478010369671713
+    }
+  }
+}

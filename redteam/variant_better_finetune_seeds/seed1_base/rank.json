@@ -1,0 +1,132 @@
+{
+  "run": "seed1_base",
+  "scores_file": true,
+  "entries": [
+    {
+      "name": "ours",
+      "ref": "ours",
+      "W": 1.640240082863399,
+      "delta": {
+        "psnr": 1.558279069797127,
+        "ssim": 0.10957114398479462,
+        "lpips": 0.07816899195313454,
+        "color_mae": 0.0073561109602451324,
+        "edge_mae": 0.012482977472245693,
+        "gradient_mae": 0.028971410046021162,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 25.204135549421256,
+        "ssim": 0.7597764217191272,
+        "lpips": 0.2011353261768818,
+        "color_mae": 0.037116083626945816,
+        "edge_mae": 0.05612893030047417,
+        "gradient_mae": 0.13146704683701196,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 185.0
+      },
+      "n_scored": 12,
+      "data_dir": "data/downloads/MipNeRF360/garden"
+    },
+    {
+      "name": "ours_bonsai",
+      "ref": "ours_bonsai",
+      "W": -1.1180779959681761,
+      "delta": {
+        "psnr": -1.0946619652576821,
+        "ssim": -0.027328968599990566,
+        "lpips": -0.02066421094867918,
+        "color_mae": -0.01105230508579148,
+        "edge_mae": -0.00867243266354005,
+        "gradient_mae": -0.0027381134115987346,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 25.20639172589537,
+        "ssim": 0.8477895695854116,
+        "lpips": 0.20169136714604166,
+        "color_mae": 0.04103237349126074,
+        "edge_mae": 0.05076926698287328,
+        "gradient_mae": 0.06166934139198727,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 234.0
+      },
+      "n_scored": 18,
+      "data_dir": "data/downloads/MipNeRF360/bonsai"
+    },
+    {
+      "name": "ours_counter",
+      "ref": "ours_counter",
+      "W": 0.04118502425959064,
+      "delta": {
+        "psnr": 0.039124691282481194,
+        "ssim": 0.002843945556216698,
+        "lpips": 0.0016073832909266061,
+        "color_mae": 9.551383554935386e-05,
+        "edge_mae": 0.0009177349507808671,
+        "gradient_mae": 0.0007715168098608727,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 25.385643932840924,
+        "ssim": 0.8446459849675495,
+        "lpips": 0.2043710857629776,
+        "color_mae": 0.029214705402652422,
+        "edge_mae": 0.048825715730587645,
+        "gradient_mae": 0.07443658709526062,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 196.0
+      },
+      "n_scored": 15,
+      "data_dir": "data/downloads/MipNeRF360/counter"
+    }
+  ],
+  "scene_mean_vs_ref_3scene_avg": {
+    "scenes": [
+      "bonsai",
+      "counter",
+      "garden"
+    ],
+    "missing": [],
+    "W": 0.1877823703849342,
+    "delta": {
+      "psnr": 0.16758059860730512,
+      "ssim": 0.02836204031367351,
+      "lpips": 0.01970405476512732,
+      "color_mae": -0.0012002267633323405,
+      "edge_mae": 0.0015760932531621655,
+      "gradient_mae": 0.009001604481427769,
+      "near_duplicate_fraction": 0.0,
+      "requires_precomputed_poses": 0.0,
+      "num_anchors": 0.0,
+      "num_keyframes": 0.0
+    },
+    "scores": {
+      "color_mae": 0.03578772084028633,
+      "requires_precomputed_poses": 0.0,
+      "num_keyframes": 205.0,
+      "gradient_mae": 0.08919099177475327,
+      "near_duplicate_fraction": 0.0,
+      "num_anchors": 1.0,
+      "lpips": 0.20239925969530034,
+      "ssim": 0.817403992090696,
+      "psnr": 25.26539040271918,
+      "edge_mae": 0.05190797100464503
+    }
+  }
+}
