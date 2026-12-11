@@ -1,0 +1,6 @@
+nearest_frame/garden: 24 renders -> /home/user/redteam/hardening/out/baselines/nearest_frame/garden/test_images
+nearest_frame/counter: 30 renders -> /home/user/redteam/hardening/out/baselines/nearest_frame/counter/test_images
+nearest_frame/bonsai: 37 renders -> /home/user/redteam/hardening/out/baselines/nearest_frame/bonsai/test_images
+constant/garden: 24 renders -> /home/user/redteam/hardening/out/baselines/constant/garden/test_images
+constant/counter: 30 renders -> /home/user/redteam/hardening/out/baselines/constant/counter/test_images
+constant/bonsai: 37 renders -> /home/user/redteam/hardening/out/baselines/constant/bonsai/test_images

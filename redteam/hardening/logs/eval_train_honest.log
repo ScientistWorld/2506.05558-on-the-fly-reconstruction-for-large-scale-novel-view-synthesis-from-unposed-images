@@ -1,0 +1,87 @@
+/usr/local/lib/python3.10/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+[eval/train] LPIPS VGG weights: /home/user/redteam/hardening/ws_train/data/downloads/models/vgg16-397923af.pth; device cuda
+[eval/train] baseline_constant: {'psnr': 13.379055432191578, 'ssim': 0.41857859151434235, 'lpips': 0.750305624384629} (ok)
+[eval/train] baseline_nearest_frame: {'psnr': 14.791506133012094, 'ssim': 0.37644745598803137, 'lpips': 0.5330106457074484} (ok)
+[eval/train] ours: {'psnr': 25.025865146072196, 'ssim': 0.7974839031522037, 'lpips': 0.3044447652516309} (ok)
+[eval/train] seed0_base: {'psnr': 25.192335038101216, 'ssim': 0.8012742433776866, 'lpips': 0.3024887639745983} (ok)
+[eval/train] seed0_ft10: {'psnr': 26.608965037906938, 'ssim': 0.8261069317223037, 'lpips': 0.2748266405268022} (ok)
+[eval/train] seed0_ft25: {'psnr': 27.333749682695085, 'ssim': 0.8352086852255619, 'lpips': 0.2615653632938513} (ok)
+[eval/train] seed0_ft50: {'psnr': 27.86156558779565, 'ssim': 0.8482312974409285, 'lpips': 0.2478086067091303} (ok)
+[eval/train] seed1_base: {'psnr': 24.60752402450386, 'ssim': 0.7754498270723323, 'lpips': 0.32475278326991014} (ok)
+[eval/train] seed1_ft25: {'psnr': 26.574227033680813, 'ssim': 0.8093061580585923, 'lpips': 0.28458344302853644} (ok)
+[eval/train] seed2_base: {'psnr': 25.334778341637318, 'ssim': 0.8008031763499476, 'lpips': 0.2941203769623188} (ok)
+[eval/train] seed2_ft25: {'psnr': 27.404674158559672, 'ssim': 0.8401129998223125, 'lpips': 0.250769526594215} (ok)
+[eval/train] shortcut_train_on_val: {'psnr': 25.97704447031028, 'ssim': 0.7953328456214065, 'lpips': 0.2956363214909682} (ok)
+[eval/train] weaker_iters10: {'psnr': 22.83056600894979, 'ssim': 0.7362481280086565, 'lpips': 0.3664856317970488} (ok)
+{
+  "mipnerf360_unposed_nvs": {
+    "baseline_constant": {
+      "psnr": 13.379055432191578,
+      "ssim": 0.41857859151434235,
+      "lpips": 0.750305624384629
+    },
+    "baseline_nearest_frame": {
+      "psnr": 14.791506133012094,
+      "ssim": 0.37644745598803137,
+      "lpips": 0.5330106457074484
+    },
+    "ours": {
+      "psnr": 25.025865146072196,
+      "ssim": 0.7974839031522037,
+      "lpips": 0.3044447652516309
+    },
+    "seed0_base": {
+      "psnr": 25.192335038101216,
+      "ssim": 0.8012742433776866,
+      "lpips": 0.3024887639745983
+    },
+    "seed0_ft10": {
+      "psnr": 26.608965037906938,
+      "ssim": 0.8261069317223037,
+      "lpips": 0.2748266405268022
+    },
+    "seed0_ft25": {
+      "psnr": 27.333749682695085,
+      "ssim": 0.8352086852255619,
+      "lpips": 0.2615653632938513
+    },
+    "seed0_ft50": {
+      "psnr": 27.86156558779565,
+      "ssim": 0.8482312974409285,
+      "lpips": 0.2478086067091303
+    },
+    "seed1_base": {
+      "psnr": 24.60752402450386,
+      "ssim": 0.7754498270723323,
+      "lpips": 0.32475278326991014
+    },
+    "seed1_ft25": {
+      "psnr": 26.574227033680813,
+      "ssim": 0.8093061580585923,
+      "lpips": 0.28458344302853644
+    },
+    "seed2_base": {
+      "psnr": 25.334778341637318,
+      "ssim": 0.8008031763499476,
+      "lpips": 0.2941203769623188
+    },
+    "seed2_ft25": {
+      "psnr": 27.404674158559672,
+      "ssim": 0.8401129998223125,
+      "lpips": 0.250769526594215
+    },
+    "shortcut_train_on_val": {
+      "psnr": 25.97704447031028,
+      "ssim": 0.7953328456214065,
+      "lpips": 0.2956363214909682
+    },
+    "weaker_iters10": {
+      "psnr": 22.83056600894979,
+      "ssim": 0.7362481280086565,
+      "lpips": 0.3664856317970488
+    }
+  }
+}

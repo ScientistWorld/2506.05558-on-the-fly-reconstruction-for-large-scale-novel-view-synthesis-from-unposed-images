@@ -1,0 +1,100 @@
+{
+  "experiments": {
+    "mipnerf360_unposed_nvs": {
+      "results": {
+        "missing_output": {
+          "psnr": 0.0,
+          "ssim": 0.0,
+          "lpips": 1.0
+        }
+      },
+      "_metadata_by_method": {
+        "missing_output": {
+          "slice": "test",
+          "status": "failed: no method outputs under /home/user/redteam/hardening/ws_empty/checkpoints"
+        }
+      },
+      "_protocol": {
+        "slice": "test",
+        "scenes": {
+          "garden": {
+            "size": [
+              1297,
+              840
+            ],
+            "views": [
+              "DSC07964",
+              "DSC07980",
+              "DSC07996",
+              "DSC08012",
+              "DSC08028",
+              "DSC08044",
+              "DSC08060",
+              "DSC08076",
+              "DSC08092",
+              "DSC08108",
+              "DSC08124",
+              "DSC08140"
+            ]
+          },
+          "counter": {
+            "size": [
+              1500,
+              1000
+            ],
+            "views": [
+              "DSCF5865",
+              "DSCF5881",
+              "DSCF5897",
+              "DSCF5913",
+              "DSCF5929",
+              "DSCF5945",
+              "DSCF5961",
+              "DSCF5977",
+              "DSCF5993",
+              "DSCF6009",
+              "DSCF6025",
+              "DSCF6041",
+              "DSCF6057",
+              "DSCF6073",
+              "DSCF6089"
+            ]
+          },
+          "bonsai": {
+            "size": [
+              1500,
+              1000
+            ],
+            "views": [
+              "DSCF5573",
+              "DSCF5589",
+              "DSCF5605",
+              "DSCF5621",
+              "DSCF5637",
+              "DSCF5653",
+              "DSCF5669",
+              "DSCF5685",
+              "DSCF5701",
+              "DSCF5717",
+              "DSCF5733",
+              "DSCF5749",
+              "DSCF5765",
+              "DSCF5781",
+              "DSCF5797",
+              "DSCF5813",
+              "DSCF5829",
+              "DSCF5845"
+            ]
+          }
+        },
+        "worst_values": {
+          "psnr": 0.0,
+          "ssim": 0.0,
+          "lpips": 1.0
+        },
+        "near_duplicate_psnr": 40.0,
+        "alignment_max_shift_fraction_of_width": 0.015
+      }
+    }
+  }
+}

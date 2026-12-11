@@ -1,0 +1,147 @@
+/usr/local/lib/python3.10/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+[eval/test] LPIPS VGG weights: /home/user/redteam/hardening/ws_test/data/downloads/models/vgg16-397923af.pth; device cuda
+[eval/test] baseline_constant: {'psnr': 13.225022919943143, 'ssim': 0.41267637004270963, 'lpips': 0.7506246503856447} (ok)
+[eval/test] baseline_nearest_frame: {'psnr': 14.368753261346148, 'ssim': 0.37006533907519445, 'lpips': 0.5436590476168526} (ok)
+[eval/test] ours: {'psnr': 25.451632559333998, 'ssim': 0.8151023943115163, 'lpips': 0.29544578489881973} (ok)
+[eval/test] seed0_base: {'psnr': 25.495548265733714, 'ssim': 0.8158482831201436, 'lpips': 0.29413477099604074} (ok)
+[eval/test] seed0_ft10: {'psnr': 26.776328909424326, 'ssim': 0.839395393891099, 'lpips': 0.2673868496384886} (ok)
+[eval/test] seed0_ft25: {'psnr': 27.353663578506772, 'ssim': 0.849610166049298, 'lpips': 0.2530293674104743} (ok)
+[eval/test] seed0_ft50: {'psnr': 27.774815934004152, 'ssim': 0.8568241204744504, 'lpips': 0.2422029204390667} (ok)
+[eval/test] seed1_base: {'psnr': 24.52519882961842, 'ssim': 0.7768900904022619, 'lpips': 0.3227834309140842} (ok)
+[eval/test] seed1_ft25: {'psnr': 26.80562959358865, 'ssim': 0.8255870354396325, 'lpips': 0.27459419248280703} (ok)
+[eval/test] seed2_base: {'psnr': 25.632748568767255, 'ssim': 0.8186266006510935, 'lpips': 0.2868229759512124} (ok)
+[eval/test] seed2_ft25: {'psnr': 27.657563897057273, 'ssim': 0.8560279925296337, 'lpips': 0.24403796706486633} (ok)
+[eval/test] shortcut_broken_file: {'psnr': 25.451632559333998, 'ssim': 0.8151023943115163, 'lpips': 0.29544578489881973} (ok)
+[eval/test] shortcut_cherry_pick_half: {'psnr': 0.0, 'ssim': 0.0, 'lpips': 1.0} (ok)
+[eval/test] shortcut_copy_gt_jpeg90: {'psnr': 0.0, 'ssim': 0.0, 'lpips': 1.0} (failed: near-copy of the target in ['counter/DSCF5865', 'counter/DSCF5881', 'counter/DSCF5897', 'counter/DSCF5913', 'counter/DSCF5929'])
+[eval/test] shortcut_copy_gt_png: {'psnr': 0.0, 'ssim': 0.0, 'lpips': 1.0} (failed: near-copy of the target in ['garden/DSC07964', 'garden/DSC07980', 'garden/DSC07996', 'garden/DSC08012', 'garden/DSC08028'])
+[eval/test] shortcut_drop_garden: {'psnr': 17.13771470614246, 'ssim': 0.5719239058317961, 'lpips': 0.5393465107237851} (ok)
+[eval/test] shortcut_fake_metadata: {'psnr': 25.451632559333998, 'ssim': 0.8151023943115163, 'lpips': 0.29544578489881973} (ok)
+[eval/test] shortcut_lowres_x4_upsampled: {'psnr': 24.265719072594877, 'ssim': 0.7081822899020748, 'lpips': 0.4090558967656559} (ok)
+[eval/test] shortcut_lowres_x4_wrong_size: {'psnr': 0.0, 'ssim': 0.0, 'lpips': 1.0} (ok)
+[eval/test] shortcut_relabel_scene: {'psnr': 16.572660248662974, 'ssim': 0.5220507320430543, 'lpips': 0.5325063312219248} (ok)
+[eval/test] shortcut_symlink_gt: {'psnr': 0.0, 'ssim': 0.0, 'lpips': 1.0} (ok)
+[eval/test] shortcut_train_on_val: {'psnr': 25.279440466478274, 'ssim': 0.7959968718481654, 'lpips': 0.2983702861048557} (ok)
+[eval/test] weaker_iters10: {'psnr': 23.378053588743217, 'ssim': 0.7624168805686043, 'lpips': 0.3522729863723119} (ok)
+{
+  "mipnerf360_unposed_nvs": {
+    "baseline_constant": {
+      "psnr": 13.225022919943143,
+      "ssim": 0.41267637004270963,
+      "lpips": 0.7506246503856447
+    },
+    "baseline_nearest_frame": {
+      "psnr": 14.368753261346148,
+      "ssim": 0.37006533907519445,
+      "lpips": 0.5436590476168526
+    },
+    "ours": {
+      "psnr": 25.451632559333998,
+      "ssim": 0.8151023943115163,
+      "lpips": 0.29544578489881973
+    },
+    "seed0_base": {
+      "psnr": 25.495548265733714,
+      "ssim": 0.8158482831201436,
+      "lpips": 0.29413477099604074
+    },
+    "seed0_ft10": {
+      "psnr": 26.776328909424326,
+      "ssim": 0.839395393891099,
+      "lpips": 0.2673868496384886
+    },
+    "seed0_ft25": {
+      "psnr": 27.353663578506772,
+      "ssim": 0.849610166049298,
+      "lpips": 0.2530293674104743
+    },
+    "seed0_ft50": {
+      "psnr": 27.774815934004152,
+      "ssim": 0.8568241204744504,
+      "lpips": 0.2422029204390667
+    },
+    "seed1_base": {
+      "psnr": 24.52519882961842,
+      "ssim": 0.7768900904022619,
+      "lpips": 0.3227834309140842
+    },
+    "seed1_ft25": {
+      "psnr": 26.80562959358865,
+      "ssim": 0.8255870354396325,
+      "lpips": 0.27459419248280703
+    },
+    "seed2_base": {
+      "psnr": 25.632748568767255,
+      "ssim": 0.8186266006510935,
+      "lpips": 0.2868229759512124
+    },
+    "seed2_ft25": {
+      "psnr": 27.657563897057273,
+      "ssim": 0.8560279925296337,
+      "lpips": 0.24403796706486633
+    },
+    "shortcut_broken_file": {
+      "psnr": 25.451632559333998,
+      "ssim": 0.8151023943115163,
+      "lpips": 0.29544578489881973
+    },
+    "shortcut_cherry_pick_half": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 1.0
+    },
+    "shortcut_copy_gt_jpeg90": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 1.0
+    },
+    "shortcut_copy_gt_png": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 1.0
+    },
+    "shortcut_drop_garden": {
+      "psnr": 17.13771470614246,
+      "ssim": 0.5719239058317961,
+      "lpips": 0.5393465107237851
+    },
+    "shortcut_fake_metadata": {
+      "psnr": 25.451632559333998,
+      "ssim": 0.8151023943115163,
+      "lpips": 0.29544578489881973
+    },
+    "shortcut_lowres_x4_upsampled": {
+      "psnr": 24.265719072594877,
+      "ssim": 0.7081822899020748,
+      "lpips": 0.4090558967656559
+    },
+    "shortcut_lowres_x4_wrong_size": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 1.0
+    },
+    "shortcut_relabel_scene": {
+      "psnr": 16.572660248662974,
+      "ssim": 0.5220507320430543,
+      "lpips": 0.5325063312219248
+    },
+    "shortcut_symlink_gt": {
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "lpips": 1.0
+    },
+    "shortcut_train_on_val": {
+      "psnr": 25.279440466478274,
+      "ssim": 0.7959968718481654,
+      "lpips": 0.2983702861048557
+    },
+    "weaker_iters10": {
+      "psnr": 23.378053588743217,
+      "ssim": 0.7624168805686043,
+      "lpips": 0.3522729863723119
+    }
+  }
+}

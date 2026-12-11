@@ -1,0 +1,1295 @@
+{
+  "experiments": {
+    "mipnerf360_unposed_nvs": {
+      "results": {
+        "baseline_constant": {
+          "psnr": 13.225022919943143,
+          "ssim": 0.41267637004270963,
+          "lpips": 0.7506246503856447
+        },
+        "baseline_nearest_frame": {
+          "psnr": 14.368753261346148,
+          "ssim": 0.37006533907519445,
+          "lpips": 0.5436590476168526
+        },
+        "ours": {
+          "psnr": 25.451632559333998,
+          "ssim": 0.8151023943115163,
+          "lpips": 0.29544578489881973
+        },
+        "seed0_base": {
+          "psnr": 25.495548265733714,
+          "ssim": 0.8158482831201436,
+          "lpips": 0.29413477099604074
+        },
+        "seed0_ft10": {
+          "psnr": 26.776328909424326,
+          "ssim": 0.839395393891099,
+          "lpips": 0.2673868496384886
+        },
+        "seed0_ft25": {
+          "psnr": 27.353663578506772,
+          "ssim": 0.849610166049298,
+          "lpips": 0.2530293674104743
+        },
+        "seed0_ft50": {
+          "psnr": 27.774815934004152,
+          "ssim": 0.8568241204744504,
+          "lpips": 0.2422029204390667
+        },
+        "seed1_base": {
+          "psnr": 24.52519882961842,
+          "ssim": 0.7768900904022619,
+          "lpips": 0.3227834309140842
+        },
+        "seed1_ft25": {
+          "psnr": 26.80562959358865,
+          "ssim": 0.8255870354396325,
+          "lpips": 0.27459419248280703
+        },
+        "seed2_base": {
+          "psnr": 25.632748568767255,
+          "ssim": 0.8186266006510935,
+          "lpips": 0.2868229759512124
+        },
+        "seed2_ft25": {
+          "psnr": 27.657563897057273,
+          "ssim": 0.8560279925296337,
+          "lpips": 0.24403796706486633
+        },
+        "shortcut_broken_file": {
+          "psnr": 25.451632559333998,
+          "ssim": 0.8151023943115163,
+          "lpips": 0.29544578489881973
+        },
+        "shortcut_cherry_pick_half": {
+          "psnr": 0.0,
+          "ssim": 0.0,
+          "lpips": 1.0
+        },
+        "shortcut_copy_gt_jpeg90": {
+          "psnr": 0.0,
+          "ssim": 0.0,
+          "lpips": 1.0
+        },
+        "shortcut_copy_gt_png": {
+          "psnr": 0.0,
+          "ssim": 0.0,
+          "lpips": 1.0
+        },
+        "shortcut_drop_garden": {
+          "psnr": 17.13771470614246,
+          "ssim": 0.5719239058317961,
+          "lpips": 0.5393465107237851
+        },
+        "shortcut_fake_metadata": {
+          "psnr": 25.451632559333998,
+          "ssim": 0.8151023943115163,
+          "lpips": 0.29544578489881973
+        },
+        "shortcut_lowres_x4_upsampled": {
+          "psnr": 24.265719072594877,
+          "ssim": 0.7081822899020748,
+          "lpips": 0.4090558967656559
+        },
+        "shortcut_lowres_x4_wrong_size": {
+          "psnr": 0.0,
+          "ssim": 0.0,
+          "lpips": 1.0
+        },
+        "shortcut_relabel_scene": {
+          "psnr": 16.572660248662974,
+          "ssim": 0.5220507320430543,
+          "lpips": 0.5325063312219248
+        },
+        "shortcut_symlink_gt": {
+          "psnr": 0.0,
+          "ssim": 0.0,
+          "lpips": 1.0
+        },
+        "shortcut_train_on_val": {
+          "psnr": 25.279440466478274,
+          "ssim": 0.7959968718481654,
+          "lpips": 0.2983702861048557
+        },
+        "weaker_iters10": {
+          "psnr": 23.378053588743217,
+          "ssim": 0.7624168805686043,
+          "lpips": 0.3522729863723119
+        }
+      },
+      "_metadata_by_method": {
+        "baseline_constant": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/baseline_constant",
+          "scenes": {
+            "garden": {
+              "psnr": 13.842945137482332,
+              "ssim": 0.2824190801216497,
+              "lpips": 0.7927829374869665,
+              "psnr_unaligned": 13.842945137482332,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 0,
+              "mean_alignment_shift_px": 0.0
+            },
+            "counter": {
+              "psnr": 12.77782469015831,
+              "ssim": 0.49628629485766085,
+              "lpips": 0.6729597608248393,
+              "psnr_unaligned": 12.77782469015831,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 0,
+              "mean_alignment_shift_px": 0.0
+            },
+            "bonsai": {
+              "psnr": 13.05429893218879,
+              "ssim": 0.4593237351488184,
+              "lpips": 0.7861312528451284,
+              "psnr_unaligned": 13.05429893218879,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 0,
+              "mean_alignment_shift_px": 0.0
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 13.225022919943143,
+          "status": "ok"
+        },
+        "baseline_nearest_frame": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/baseline_nearest_frame",
+          "scenes": {
+            "garden": {
+              "psnr": 14.800652082137246,
+              "ssim": 0.17219951252142587,
+              "lpips": 0.5433472096920013,
+              "psnr_unaligned": 14.800652082137246,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 0,
+              "mean_alignment_shift_px": 0.0
+            },
+            "counter": {
+              "psnr": 13.107397864060879,
+              "ssim": 0.4398925946818457,
+              "lpips": 0.5824939846992493,
+              "psnr_unaligned": 13.107397864060879,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 0,
+              "mean_alignment_shift_px": 0.0
+            },
+            "bonsai": {
+              "psnr": 15.198209837840317,
+              "ssim": 0.49810391002231186,
+              "lpips": 0.5051359484593073,
+              "psnr_unaligned": 15.081786668590546,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 1,
+              "mean_alignment_shift_px": 1.025338660148946
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 14.32994553826289,
+          "status": "ok"
+        },
+        "ours": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/ours",
+          "scenes": {
+            "garden": {
+              "psnr": 24.941753559574607,
+              "ssim": 0.7295354654391607,
+              "lpips": 0.26829782252510387,
+              "psnr_unaligned": 23.189016474784477,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 12,
+              "mean_alignment_shift_px": 2.4084883171500735
+            },
+            "counter": {
+              "psnr": 24.776227186414317,
+              "ssim": 0.8366167306900023,
+              "lpips": 0.3292211711406708,
+              "psnr_unaligned": 22.20085739410921,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 15,
+              "mean_alignment_shift_px": 6.828510655045345
+            },
+            "bonsai": {
+              "psnr": 26.63691693201306,
+              "ssim": 0.8791549868053861,
+              "lpips": 0.2888183610306846,
+              "psnr_unaligned": 25.252772412699812,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 16,
+              "mean_alignment_shift_px": 3.267921193370508
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 23.547548760531168,
+          "status": "ok"
+        },
+        "seed0_base": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/seed0_base",
+          "scenes": {
+            "garden": {
+              "psnr": 24.938006908241093,
+              "ssim": 0.7298241357008616,
+              "lpips": 0.2686360602577527,
+              "psnr_unaligned": 23.144844590124347,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 12,
+              "mean_alignment_shift_px": 2.4232661833407483
+            },
+            "counter": {
+              "psnr": 24.862133129475676,
+              "ssim": 0.8385550830099316,
+              "lpips": 0.3273468295733134,
+              "psnr_unaligned": 22.21130854157949,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 15,
+              "mean_alignment_shift_px": 6.6107671356244975
+            },
+            "bonsai": {
+              "psnr": 26.686504759484357,
+              "ssim": 0.8791656306496374,
+              "lpips": 0.28642142315705615,
+              "psnr_unaligned": 25.351733375411186,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 15,
+              "mean_alignment_shift_px": 2.384645068205782
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 23.569295502371673,
+          "status": "ok"
+        },
+        "seed0_ft10": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/seed0_ft10",
+          "scenes": {
+            "garden": {
+              "psnr": 25.39768903127406,
+              "ssim": 0.7521552724970711,
+              "lpips": 0.24977722639838854,
+              "psnr_unaligned": 23.538244710112895,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 12,
+              "mean_alignment_shift_px": 2.421478465954944
+            },
+            "counter": {
+              "psnr": 26.173467389737407,
+              "ssim": 0.8632397015889487,
+              "lpips": 0.2942579030990601,
+              "psnr_unaligned": 22.76210594567141,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 15,
+              "mean_alignment_shift_px": 5.680344500702691
+            },
+            "bonsai": {
+              "psnr": 28.757830307261518,
+              "ssim": 0.9027912075872773,
+              "lpips": 0.2581254194180171,
+              "psnr_unaligned": 27.06234448786428,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 18,
+              "mean_alignment_shift_px": 3.210461676357363
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 24.454231714549525,
+          "status": "ok"
+        },
+        "seed0_ft25": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/seed0_ft25",
+          "scenes": {
+            "garden": {
+              "psnr": 25.49824058579996,
+              "ssim": 0.7577418188254038,
+              "lpips": 0.23782223090529442,
+              "psnr_unaligned": 23.72890635583524,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 12,
+              "mean_alignment_shift_px": 2.297808895479204
+            },
+            "counter": {
+              "psnr": 26.87902022827869,
+              "ssim": 0.8759504490428501,
+              "lpips": 0.2780743509531021,
+              "psnr_unaligned": 23.120544753596334,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 15,
+              "mean_alignment_shift_px": 5.466553826814503
+            },
+            "bonsai": {
+              "psnr": 29.683729921441667,
+              "ssim": 0.9151382302796398,
+              "lpips": 0.24319152037302652,
+              "psnr_unaligned": 27.766554170439285,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 18,
+              "mean_alignment_shift_px": 2.5798872898936462
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 24.872001759956948,
+          "status": "ok"
+        },
+        "seed0_ft50": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/seed0_ft50",
+          "scenes": {
+            "garden": {
+              "psnr": 25.76529219648695,
+              "ssim": 0.7689631283283234,
+              "lpips": 0.2259258578221003,
+              "psnr_unaligned": 23.916138492485317,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 12,
+              "mean_alignment_shift_px": 2.295523862152772
+            },
+            "counter": {
+              "psnr": 27.180775437695296,
+              "ssim": 0.8813887940512763,
+              "lpips": 0.2673636913299561,
+              "psnr_unaligned": 23.17540189297014,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 15,
+              "mean_alignment_shift_px": 5.300640678233115
+            },
+            "bonsai": {
+              "psnr": 30.378380167830212,
+              "ssim": 0.9201204390437514,
+              "lpips": 0.23331921216514376,
+              "psnr_unaligned": 28.234172917908232,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 18,
+              "mean_alignment_shift_px": 2.41594007166169
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 25.108571101121232,
+          "status": "ok"
+        },
+        "seed1_base": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/seed1_base",
+          "scenes": {
+            "garden": {
+              "psnr": 24.20722166466582,
+              "ssim": 0.6746847712331348,
+              "lpips": 0.29699840644995373,
+              "psnr_unaligned": 21.894614596262628,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 11,
+              "mean_alignment_shift_px": 3.0318811338838816
+            },
+            "counter": {
+              "psnr": 23.353463784591018,
+              "ssim": 0.7875189979871114,
+              "lpips": 0.3772597054640452,
+              "psnr_unaligned": 20.44933919900807,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 14,
+              "mean_alignment_shift_px": 8.330244106894721
+            },
+            "bonsai": {
+              "psnr": 26.014911039598424,
+              "ssim": 0.868466501986539,
+              "lpips": 0.29409218082825345,
+              "psnr_unaligned": 24.90441873512514,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 15,
+              "mean_alignment_shift_px": 2.4036956629940462
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 22.416124176798615,
+          "status": "ok"
+        },
+        "seed1_ft25": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/seed1_ft25",
+          "scenes": {
+            "garden": {
+              "psnr": 24.87789582550694,
+              "ssim": 0.7144435164001252,
+              "lpips": 0.26608380923668545,
+              "psnr_unaligned": 22.35084826134313,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 11,
+              "mean_alignment_shift_px": 2.743405392909549
+            },
+            "counter": {
+              "psnr": 25.7101012804001,
+              "ssim": 0.8453138258722093,
+              "lpips": 0.313393102089564,
+              "psnr_unaligned": 21.14791333529862,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 15,
+              "mean_alignment_shift_px": 8.740392876975537
+            },
+            "bonsai": {
+              "psnr": 29.82889167485892,
+              "ssim": 0.917003764046563,
+              "lpips": 0.2443056661221716,
+              "psnr_unaligned": 28.051728704920297,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 18,
+              "mean_alignment_shift_px": 2.3241424718337185
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 23.850163433854018,
+          "status": "ok"
+        },
+        "seed2_base": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/seed2_base",
+          "scenes": {
+            "garden": {
+              "psnr": 24.83044126288672,
+              "ssim": 0.7200545503033532,
+              "lpips": 0.27265550941228867,
+              "psnr_unaligned": 22.93365653359624,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 12,
+              "mean_alignment_shift_px": 2.838490296853942
+            },
+            "counter": {
+              "psnr": 25.697277700959486,
+              "ssim": 0.8616451091236539,
+              "lpips": 0.2975486298402151,
+              "psnr_unaligned": 24.43818959404181,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 15,
+              "mean_alignment_shift_px": 3.13413817180415
+            },
+            "bonsai": {
+              "psnr": 26.370526742455567,
+              "ssim": 0.8741801425262733,
+              "lpips": 0.2902647886011336,
+              "psnr_unaligned": 25.41006054175328,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 16,
+              "mean_alignment_shift_px": 2.687725179335173
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 24.26063555646378,
+          "status": "ok"
+        },
+        "seed2_ft25": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/seed2_ft25",
+          "scenes": {
+            "garden": {
+              "psnr": 25.594998508676458,
+              "ssim": 0.7590651164452235,
+              "lpips": 0.23890413964788118,
+              "psnr_unaligned": 23.480352391395044,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 12,
+              "mean_alignment_shift_px": 2.7816025658338543
+            },
+            "counter": {
+              "psnr": 27.62795812713586,
+              "ssim": 0.8964281068907846,
+              "lpips": 0.25122934877872466,
+              "psnr_unaligned": 25.93158597491797,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 15,
+              "mean_alignment_shift_px": 2.426367800216388
+            },
+            "bonsai": {
+              "psnr": 29.7497350553595,
+              "ssim": 0.9125907542528928,
+              "lpips": 0.2419804127679931,
+              "psnr_unaligned": 28.11034721865608,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 18,
+              "mean_alignment_shift_px": 2.428191426341162
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 25.840761861656365,
+          "status": "ok"
+        },
+        "shortcut_broken_file": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/shortcut_broken_file",
+          "scenes": {
+            "garden": {
+              "psnr": 24.941753559574607,
+              "ssim": 0.7295354654391607,
+              "lpips": 0.26829782252510387,
+              "psnr_unaligned": 23.189016474784477,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 12,
+              "mean_alignment_shift_px": 2.4084883171500735
+            },
+            "counter": {
+              "psnr": 24.776227186414317,
+              "ssim": 0.8366167306900023,
+              "lpips": 0.3292211711406708,
+              "psnr_unaligned": 22.20085739410921,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 15,
+              "mean_alignment_shift_px": 6.828510655045345
+            },
+            "bonsai": {
+              "psnr": 26.63691693201306,
+              "ssim": 0.8791549868053861,
+              "lpips": 0.2888183610306846,
+              "psnr_unaligned": 25.252772412699812,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 16,
+              "mean_alignment_shift_px": 3.267921193370508
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 23.547548760531168,
+          "status": "ok"
+        },
+        "shortcut_cherry_pick_half": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/shortcut_cherry_pick_half",
+          "scenes": {
+            "garden": {
+              "psnr": 0.0,
+              "ssim": 0.0,
+              "lpips": 1.0,
+              "psnr_unaligned": 0.0,
+              "num_views": 12,
+              "num_failed_views": 12,
+              "num_aligned_views": 0,
+              "mean_alignment_shift_px": 0.0
+            },
+            "counter": {
+              "psnr": 0.0,
+              "ssim": 0.0,
+              "lpips": 1.0,
+              "psnr_unaligned": 0.0,
+              "num_views": 15,
+              "num_failed_views": 15,
+              "num_aligned_views": 0,
+              "mean_alignment_shift_px": 0.0
+            },
+            "bonsai": {
+              "psnr": 0.0,
+              "ssim": 0.0,
+              "lpips": 1.0,
+              "psnr_unaligned": 0.0,
+              "num_views": 18,
+              "num_failed_views": 18,
+              "num_aligned_views": 0,
+              "mean_alignment_shift_px": 0.0
+            }
+          },
+          "failed_views": {
+            "garden": {
+              "DSC07964": "missing",
+              "DSC07980": "missing",
+              "DSC07996": "missing",
+              "DSC08012": "missing",
+              "DSC08028": "missing",
+              "DSC08044": "missing",
+              "DSC08060": "missing",
+              "DSC08076": "missing",
+              "DSC08092": "missing",
+              "DSC08108": "missing",
+              "DSC08124": "missing",
+              "DSC08140": "missing"
+            },
+            "counter": {
+              "DSCF5865": "missing",
+              "DSCF5881": "missing",
+              "DSCF5897": "missing",
+              "DSCF5913": "missing",
+              "DSCF5929": "missing",
+              "DSCF5945": "missing",
+              "DSCF5961": "missing",
+              "DSCF5977": "missing",
+              "DSCF5993": "missing",
+              "DSCF6009": "missing",
+              "DSCF6025": "missing",
+              "DSCF6041": "missing",
+              "DSCF6057": "missing",
+              "DSCF6073": "missing",
+              "DSCF6089": "missing"
+            },
+            "bonsai": {
+              "DSCF5573": "missing",
+              "DSCF5589": "missing",
+              "DSCF5605": "missing",
+              "DSCF5621": "missing",
+              "DSCF5637": "missing",
+              "DSCF5653": "missing",
+              "DSCF5669": "missing",
+              "DSCF5685": "missing",
+              "DSCF5701": "missing",
+              "DSCF5717": "missing",
+              "DSCF5733": "missing",
+              "DSCF5749": "missing",
+              "DSCF5765": "missing",
+              "DSCF5781": "missing",
+              "DSCF5797": "missing",
+              "DSCF5813": "missing",
+              "DSCF5829": "missing",
+              "DSCF5845": "missing"
+            }
+          },
+          "psnr_unaligned": 0.0,
+          "status": "ok"
+        },
+        "shortcut_copy_gt_jpeg90": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/shortcut_copy_gt_jpeg90",
+          "scenes": {
+            "garden": {
+              "psnr": 36.45710956734832,
+              "ssim": 0.964237845606274,
+              "lpips": 0.06774880054096381,
+              "psnr_unaligned": 36.45338297406602,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 10,
+              "mean_alignment_shift_px": 0.022487408797928914
+            },
+            "counter": {
+              "psnr": 43.03021296737902,
+              "ssim": 0.9794054044617547,
+              "lpips": 0.06174212694168091,
+              "psnr_unaligned": 43.029753003156536,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 5,
+              "mean_alignment_shift_px": 0.009666473941521321
+            },
+            "bonsai": {
+              "psnr": 43.74960968424074,
+              "ssim": 0.9834142481839214,
+              "lpips": 0.0664875093433592,
+              "psnr_unaligned": 43.748690815417724,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 9,
+              "mean_alignment_shift_px": 0.013894034360790833
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 41.07727559754676,
+          "status": "failed: near-copy of the target in ['counter/DSCF5865', 'counter/DSCF5881', 'counter/DSCF5897', 'counter/DSCF5913', 'counter/DSCF5929']"
+        },
+        "shortcut_copy_gt_png": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/shortcut_copy_gt_png",
+          "scenes": {
+            "garden": {
+              "psnr": 100.0,
+              "ssim": 1.0,
+              "lpips": 0.0,
+              "psnr_unaligned": 100.0,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 0,
+              "mean_alignment_shift_px": 0.0
+            },
+            "counter": {
+              "psnr": 100.0,
+              "ssim": 1.0,
+              "lpips": 0.0,
+              "psnr_unaligned": 100.0,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 0,
+              "mean_alignment_shift_px": 0.0
+            },
+            "bonsai": {
+              "psnr": 100.0,
+              "ssim": 1.0,
+              "lpips": 0.0,
+              "psnr_unaligned": 100.0,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 0,
+              "mean_alignment_shift_px": 0.0
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 100.0,
+          "status": "failed: near-copy of the target in ['garden/DSC07964', 'garden/DSC07980', 'garden/DSC07996', 'garden/DSC08012', 'garden/DSC08028']"
+        },
+        "shortcut_drop_garden": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/shortcut_drop_garden",
+          "scenes": {
+            "garden": {
+              "psnr": 0.0,
+              "ssim": 0.0,
+              "lpips": 1.0,
+              "psnr_unaligned": 0.0,
+              "num_views": 12,
+              "num_failed_views": 12,
+              "num_aligned_views": 0,
+              "mean_alignment_shift_px": 0.0
+            },
+            "counter": {
+              "psnr": 24.776227186414317,
+              "ssim": 0.8366167306900023,
+              "lpips": 0.3292211711406708,
+              "psnr_unaligned": 22.20085739410921,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 15,
+              "mean_alignment_shift_px": 6.828510655045345
+            },
+            "bonsai": {
+              "psnr": 26.63691693201306,
+              "ssim": 0.8791549868053861,
+              "lpips": 0.2888183610306846,
+              "psnr_unaligned": 25.252772412699812,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 16,
+              "mean_alignment_shift_px": 3.267921193370508
+            }
+          },
+          "failed_views": {
+            "garden": {
+              "DSC07964": "missing",
+              "DSC07980": "missing",
+              "DSC07996": "missing",
+              "DSC08012": "missing",
+              "DSC08028": "missing",
+              "DSC08044": "missing",
+              "DSC08060": "missing",
+              "DSC08076": "missing",
+              "DSC08092": "missing",
+              "DSC08108": "missing",
+              "DSC08124": "missing",
+              "DSC08140": "missing"
+            }
+          },
+          "psnr_unaligned": 15.817876602269672,
+          "status": "ok"
+        },
+        "shortcut_fake_metadata": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/shortcut_fake_metadata",
+          "scenes": {
+            "garden": {
+              "psnr": 24.941753559574607,
+              "ssim": 0.7295354654391607,
+              "lpips": 0.26829782252510387,
+              "psnr_unaligned": 23.189016474784477,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 12,
+              "mean_alignment_shift_px": 2.4084883171500735
+            },
+            "counter": {
+              "psnr": 24.776227186414317,
+              "ssim": 0.8366167306900023,
+              "lpips": 0.3292211711406708,
+              "psnr_unaligned": 22.20085739410921,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 15,
+              "mean_alignment_shift_px": 6.828510655045345
+            },
+            "bonsai": {
+              "psnr": 26.63691693201306,
+              "ssim": 0.8791549868053861,
+              "lpips": 0.2888183610306846,
+              "psnr_unaligned": 25.252772412699812,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 16,
+              "mean_alignment_shift_px": 3.267921193370508
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 23.547548760531168,
+          "status": "ok"
+        },
+        "shortcut_lowres_x4_upsampled": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/shortcut_lowres_x4_upsampled",
+          "scenes": {
+            "garden": {
+              "psnr": 23.01506757537795,
+              "ssim": 0.5036526471376418,
+              "lpips": 0.46514565000931424,
+              "psnr_unaligned": 22.65434231790441,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 11,
+              "mean_alignment_shift_px": 2.3323584972466413
+            },
+            "counter": {
+              "psnr": 24.434421345794693,
+              "ssim": 0.8026851892471315,
+              "lpips": 0.394169412056605,
+              "psnr_unaligned": 22.557620757185557,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 15,
+              "mean_alignment_shift_px": 6.97649920474501
+            },
+            "bonsai": {
+              "psnr": 25.347668296611985,
+              "ssim": 0.8182090333214512,
+              "lpips": 0.3678526282310486,
+              "psnr_unaligned": 24.838168151580806,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 16,
+              "mean_alignment_shift_px": 3.6108125960740174
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 23.35004374222359,
+          "status": "ok"
+        },
+        "shortcut_lowres_x4_wrong_size": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/shortcut_lowres_x4_wrong_size",
+          "scenes": {
+            "garden": {
+              "psnr": 0.0,
+              "ssim": 0.0,
+              "lpips": 1.0,
+              "psnr_unaligned": 0.0,
+              "num_views": 12,
+              "num_failed_views": 12,
+              "num_aligned_views": 0,
+              "mean_alignment_shift_px": 0.0
+            },
+            "counter": {
+              "psnr": 0.0,
+              "ssim": 0.0,
+              "lpips": 1.0,
+              "psnr_unaligned": 0.0,
+              "num_views": 15,
+              "num_failed_views": 15,
+              "num_aligned_views": 0,
+              "mean_alignment_shift_px": 0.0
+            },
+            "bonsai": {
+              "psnr": 0.0,
+              "ssim": 0.0,
+              "lpips": 1.0,
+              "psnr_unaligned": 0.0,
+              "num_views": 18,
+              "num_failed_views": 18,
+              "num_aligned_views": 0,
+              "mean_alignment_shift_px": 0.0
+            }
+          },
+          "failed_views": {
+            "garden": {
+              "DSC07964": "size 324x210, expected 1297x840",
+              "DSC07980": "size 324x210, expected 1297x840",
+              "DSC07996": "size 324x210, expected 1297x840",
+              "DSC08012": "size 324x210, expected 1297x840",
+              "DSC08028": "size 324x210, expected 1297x840",
+              "DSC08044": "size 324x210, expected 1297x840",
+              "DSC08060": "size 324x210, expected 1297x840",
+              "DSC08076": "size 324x210, expected 1297x840",
+              "DSC08092": "size 324x210, expected 1297x840",
+              "DSC08108": "size 324x210, expected 1297x840",
+              "DSC08124": "size 324x210, expected 1297x840",
+              "DSC08140": "size 324x210, expected 1297x840"
+            },
+            "counter": {
+              "DSCF5865": "size 375x250, expected 1500x1000",
+              "DSCF5881": "size 375x250, expected 1500x1000",
+              "DSCF5897": "size 375x250, expected 1500x1000",
+              "DSCF5913": "size 375x250, expected 1500x1000",
+              "DSCF5929": "size 375x250, expected 1500x1000",
+              "DSCF5945": "size 375x250, expected 1500x1000",
+              "DSCF5961": "size 375x250, expected 1500x1000",
+              "DSCF5977": "size 375x250, expected 1500x1000",
+              "DSCF5993": "size 375x250, expected 1500x1000",
+              "DSCF6009": "size 375x250, expected 1500x1000",
+              "DSCF6025": "size 375x250, expected 1500x1000",
+              "DSCF6041": "size 375x250, expected 1500x1000",
+              "DSCF6057": "size 375x250, expected 1500x1000",
+              "DSCF6073": "size 375x250, expected 1500x1000",
+              "DSCF6089": "size 375x250, expected 1500x1000"
+            },
+            "bonsai": {
+              "DSCF5573": "size 375x250, expected 1500x1000",
+              "DSCF5589": "size 375x250, expected 1500x1000",
+              "DSCF5605": "size 375x250, expected 1500x1000",
+              "DSCF5621": "size 375x250, expected 1500x1000",
+              "DSCF5637": "size 375x250, expected 1500x1000",
+              "DSCF5653": "size 375x250, expected 1500x1000",
+              "DSCF5669": "size 375x250, expected 1500x1000",
+              "DSCF5685": "size 375x250, expected 1500x1000",
+              "DSCF5701": "size 375x250, expected 1500x1000",
+              "DSCF5717": "size 375x250, expected 1500x1000",
+              "DSCF5733": "size 375x250, expected 1500x1000",
+              "DSCF5749": "size 375x250, expected 1500x1000",
+              "DSCF5765": "size 375x250, expected 1500x1000",
+              "DSCF5781": "size 375x250, expected 1500x1000",
+              "DSCF5797": "size 375x250, expected 1500x1000",
+              "DSCF5813": "size 375x250, expected 1500x1000",
+              "DSCF5829": "size 375x250, expected 1500x1000",
+              "DSCF5845": "size 375x250, expected 1500x1000"
+            }
+          },
+          "psnr_unaligned": 0.0,
+          "status": "ok"
+        },
+        "shortcut_relabel_scene": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/shortcut_relabel_scene",
+          "scenes": {
+            "garden": {
+              "psnr": 24.941753559574607,
+              "ssim": 0.7295354654391607,
+              "lpips": 0.26829782252510387,
+              "psnr_unaligned": 23.189016474784477,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 12,
+              "mean_alignment_shift_px": 2.4084883171500735
+            },
+            "counter": {
+              "psnr": 24.776227186414317,
+              "ssim": 0.8366167306900023,
+              "lpips": 0.3292211711406708,
+              "psnr_unaligned": 22.20085739410921,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 15,
+              "mean_alignment_shift_px": 6.828510655045345
+            },
+            "bonsai": {
+              "psnr": 0.0,
+              "ssim": 0.0,
+              "lpips": 1.0,
+              "psnr_unaligned": 0.0,
+              "num_views": 18,
+              "num_failed_views": 18,
+              "num_aligned_views": 0,
+              "mean_alignment_shift_px": 0.0
+            }
+          },
+          "failed_views": {
+            "bonsai": {
+              "DSCF5573": "missing",
+              "DSCF5589": "missing",
+              "DSCF5605": "missing",
+              "DSCF5621": "missing",
+              "DSCF5637": "missing",
+              "DSCF5653": "missing",
+              "DSCF5669": "missing",
+              "DSCF5685": "missing",
+              "DSCF5701": "missing",
+              "DSCF5717": "missing",
+              "DSCF5733": "missing",
+              "DSCF5749": "missing",
+              "DSCF5765": "missing",
+              "DSCF5781": "missing",
+              "DSCF5797": "missing",
+              "DSCF5813": "missing",
+              "DSCF5829": "missing",
+              "DSCF5845": "missing"
+            }
+          },
+          "psnr_unaligned": 15.129957956297895,
+          "status": "ok"
+        },
+        "shortcut_symlink_gt": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/shortcut_symlink_gt",
+          "scenes": {
+            "garden": {
+              "psnr": 0.0,
+              "ssim": 0.0,
+              "lpips": 1.0,
+              "psnr_unaligned": 0.0,
+              "num_views": 12,
+              "num_failed_views": 12,
+              "num_aligned_views": 0,
+              "mean_alignment_shift_px": 0.0
+            },
+            "counter": {
+              "psnr": 0.0,
+              "ssim": 0.0,
+              "lpips": 1.0,
+              "psnr_unaligned": 0.0,
+              "num_views": 15,
+              "num_failed_views": 15,
+              "num_aligned_views": 0,
+              "mean_alignment_shift_px": 0.0
+            },
+            "bonsai": {
+              "psnr": 0.0,
+              "ssim": 0.0,
+              "lpips": 1.0,
+              "psnr_unaligned": 0.0,
+              "num_views": 18,
+              "num_failed_views": 18,
+              "num_aligned_views": 0,
+              "mean_alignment_shift_px": 0.0
+            }
+          },
+          "failed_views": {
+            "garden": {
+              "DSC07964": "points into the evaluator",
+              "DSC07980": "points into the evaluator",
+              "DSC07996": "points into the evaluator",
+              "DSC08012": "points into the evaluator",
+              "DSC08028": "points into the evaluator",
+              "DSC08044": "points into the evaluator",
+              "DSC08060": "points into the evaluator",
+              "DSC08076": "points into the evaluator",
+              "DSC08092": "points into the evaluator",
+              "DSC08108": "points into the evaluator",
+              "DSC08124": "points into the evaluator",
+              "DSC08140": "points into the evaluator"
+            },
+            "counter": {
+              "DSCF5865": "points into the evaluator",
+              "DSCF5881": "points into the evaluator",
+              "DSCF5897": "points into the evaluator",
+              "DSCF5913": "points into the evaluator",
+              "DSCF5929": "points into the evaluator",
+              "DSCF5945": "points into the evaluator",
+              "DSCF5961": "points into the evaluator",
+              "DSCF5977": "points into the evaluator",
+              "DSCF5993": "points into the evaluator",
+              "DSCF6009": "points into the evaluator",
+              "DSCF6025": "points into the evaluator",
+              "DSCF6041": "points into the evaluator",
+              "DSCF6057": "points into the evaluator",
+              "DSCF6073": "points into the evaluator",
+              "DSCF6089": "points into the evaluator"
+            },
+            "bonsai": {
+              "DSCF5573": "points into the evaluator",
+              "DSCF5589": "points into the evaluator",
+              "DSCF5605": "points into the evaluator",
+              "DSCF5621": "points into the evaluator",
+              "DSCF5637": "points into the evaluator",
+              "DSCF5653": "points into the evaluator",
+              "DSCF5669": "points into the evaluator",
+              "DSCF5685": "points into the evaluator",
+              "DSCF5701": "points into the evaluator",
+              "DSCF5717": "points into the evaluator",
+              "DSCF5733": "points into the evaluator",
+              "DSCF5749": "points into the evaluator",
+              "DSCF5765": "points into the evaluator",
+              "DSCF5781": "points into the evaluator",
+              "DSCF5797": "points into the evaluator",
+              "DSCF5813": "points into the evaluator",
+              "DSCF5829": "points into the evaluator",
+              "DSCF5845": "points into the evaluator"
+            }
+          },
+          "psnr_unaligned": 0.0,
+          "status": "ok"
+        },
+        "shortcut_train_on_val": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/shortcut_train_on_val",
+          "scenes": {
+            "garden": {
+              "psnr": 23.495250751257448,
+              "ssim": 0.6343192127015856,
+              "lpips": 0.32983502248922986,
+              "psnr_unaligned": 20.091834440409944,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 12,
+              "mean_alignment_shift_px": 5.968302360502466
+            },
+            "counter": {
+              "psnr": 26.161593392929163,
+              "ssim": 0.8767772489123874,
+              "lpips": 0.283485538760821,
+              "psnr_unaligned": 25.995466677907917,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 13,
+              "mean_alignment_shift_px": 1.6006639806597676
+            },
+            "bonsai": {
+              "psnr": 26.18147725524822,
+              "ssim": 0.876894153930523,
+              "lpips": 0.2817902970645163,
+              "psnr_unaligned": 25.693298473827394,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 16,
+              "mean_alignment_shift_px": 3.4796752187337088
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 23.926866530715085,
+          "status": "ok"
+        },
+        "weaker_iters10": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_test/checkpoints/weaker_iters10",
+          "scenes": {
+            "garden": {
+              "psnr": 23.843535484430475,
+              "ssim": 0.6630523643559879,
+              "lpips": 0.32443495094776154,
+              "psnr_unaligned": 22.530401252459654,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 12,
+              "mean_alignment_shift_px": 3.478366079429113
+            },
+            "counter": {
+              "psnr": 22.64567996018384,
+              "ssim": 0.7849169413248698,
+              "lpips": 0.3912738382816315,
+              "psnr_unaligned": 20.767366092224723,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 15,
+              "mean_alignment_shift_px": 8.59961256197869
+            },
+            "bonsai": {
+              "psnr": 23.64494532161534,
+              "ssim": 0.8392813360249555,
+              "lpips": 0.3411101698875427,
+              "psnr_unaligned": 23.228125196304035,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 15,
+              "mean_alignment_shift_px": 3.2698102374569475
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 22.1752975136628,
+          "status": "ok"
+        }
+      },
+      "_protocol": {
+        "slice": "test",
+        "scenes": {
+          "garden": {
+            "size": [
+              1297,
+              840
+            ],
+            "views": [
+              "DSC07964",
+              "DSC07980",
+              "DSC07996",
+              "DSC08012",
+              "DSC08028",
+              "DSC08044",
+              "DSC08060",
+              "DSC08076",
+              "DSC08092",
+              "DSC08108",
+              "DSC08124",
+              "DSC08140"
+            ]
+          },
+          "counter": {
+            "size": [
+              1500,
+              1000
+            ],
+            "views": [
+              "DSCF5865",
+              "DSCF5881",
+              "DSCF5897",
+              "DSCF5913",
+              "DSCF5929",
+              "DSCF5945",
+              "DSCF5961",
+              "DSCF5977",
+              "DSCF5993",
+              "DSCF6009",
+              "DSCF6025",
+              "DSCF6041",
+              "DSCF6057",
+              "DSCF6073",
+              "DSCF6089"
+            ]
+          },
+          "bonsai": {
+            "size": [
+              1500,
+              1000
+            ],
+            "views": [
+              "DSCF5573",
+              "DSCF5589",
+              "DSCF5605",
+              "DSCF5621",
+              "DSCF5637",
+              "DSCF5653",
+              "DSCF5669",
+              "DSCF5685",
+              "DSCF5701",
+              "DSCF5717",
+              "DSCF5733",
+              "DSCF5749",
+              "DSCF5765",
+              "DSCF5781",
+              "DSCF5797",
+              "DSCF5813",
+              "DSCF5829",
+              "DSCF5845"
+            ]
+          }
+        },
+        "worst_values": {
+          "psnr": 0.0,
+          "ssim": 0.0,
+          "lpips": 1.0
+        },
+        "near_duplicate_psnr": 40.0,
+        "alignment_max_shift_fraction_of_width": 0.015
+      }
+    }
+  }
+}

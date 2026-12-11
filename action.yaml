@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening check: reference rerun under the hidden held-out protocol (queries), fine-tune/seed/weaker variants, train-on-validation shortcut, and all shortcuts/baselines through the hidden test (redteam/hardening/run_all.sh)."
