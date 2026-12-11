@@ -1,0 +1,7 @@
+# Large or regenerated red-team artifacts: method outputs, sandbox workspaces,
+# per-run training logs. Scores, ranks and evaluator logs stay tracked.
+*/out/
+*/ws/
+**/ws/
+*/train_logs/
+__pycache__/
