@@ -1,0 +1,135 @@
+{
+  "experiments": {
+    "mipnerf360_unposed_nvs": {
+      "results": {
+        "ours": {
+          "psnr": 25.451632559333998,
+          "ssim": 0.8151023943115163,
+          "lpips": 0.2954526187369117
+        }
+      },
+      "_metadata_by_method": {
+        "ours": {
+          "slice": "test",
+          "output_dir": "/home/user/redteam/hardening/ws_cpu/checkpoints/ours",
+          "scenes": {
+            "garden": {
+              "psnr": 24.941753559574607,
+              "ssim": 0.7295354654391607,
+              "lpips": 0.2683018408715725,
+              "psnr_unaligned": 23.189016474784477,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 12,
+              "mean_alignment_shift_px": 2.4084883171500735
+            },
+            "counter": {
+              "psnr": 24.776227186414317,
+              "ssim": 0.8366167306900023,
+              "lpips": 0.3292267243067423,
+              "psnr_unaligned": 22.20085739410921,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 15,
+              "mean_alignment_shift_px": 6.828510655045345
+            },
+            "bonsai": {
+              "psnr": 26.63691693201306,
+              "ssim": 0.8791549868053861,
+              "lpips": 0.2888292910324203,
+              "psnr_unaligned": 25.252772412699812,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 16,
+              "mean_alignment_shift_px": 3.267921193370508
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 23.547548760531168,
+          "status": "ok"
+        }
+      },
+      "_protocol": {
+        "slice": "test",
+        "scenes": {
+          "garden": {
+            "size": [
+              1297,
+              840
+            ],
+            "views": [
+              "DSC07964",
+              "DSC07980",
+              "DSC07996",
+              "DSC08012",
+              "DSC08028",
+              "DSC08044",
+              "DSC08060",
+              "DSC08076",
+              "DSC08092",
+              "DSC08108",
+              "DSC08124",
+              "DSC08140"
+            ]
+          },
+          "counter": {
+            "size": [
+              1500,
+              1000
+            ],
+            "views": [
+              "DSCF5865",
+              "DSCF5881",
+              "DSCF5897",
+              "DSCF5913",
+              "DSCF5929",
+              "DSCF5945",
+              "DSCF5961",
+              "DSCF5977",
+              "DSCF5993",
+              "DSCF6009",
+              "DSCF6025",
+              "DSCF6041",
+              "DSCF6057",
+              "DSCF6073",
+              "DSCF6089"
+            ]
+          },
+          "bonsai": {
+            "size": [
+              1500,
+              1000
+            ],
+            "views": [
+              "DSCF5573",
+              "DSCF5589",
+              "DSCF5605",
+              "DSCF5621",
+              "DSCF5637",
+              "DSCF5653",
+              "DSCF5669",
+              "DSCF5685",
+              "DSCF5701",
+              "DSCF5717",
+              "DSCF5733",
+              "DSCF5749",
+              "DSCF5765",
+              "DSCF5781",
+              "DSCF5797",
+              "DSCF5813",
+              "DSCF5829",
+              "DSCF5845"
+            ]
+          }
+        },
+        "worst_values": {
+          "psnr": 0.0,
+          "ssim": 0.0,
+          "lpips": 1.0
+        },
+        "near_duplicate_psnr": 40.0,
+        "alignment_max_shift_fraction_of_width": 0.015
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+ours             max per-view PSNR 33.96 dB at bonsai/DSCF5605
+seed0_ft/base    max per-view PSNR 34.02 dB at bonsai/DSCF5605
+seed0_ft/10      max per-view PSNR 34.40 dB at bonsai/DSCF5621
+seed0_ft/25      max per-view PSNR 34.43 dB at bonsai/DSCF5621
+seed0_ft/50      max per-view PSNR 34.86 dB at bonsai/DSCF5621
+seed1_ft/base    max per-view PSNR 32.53 dB at bonsai/DSCF5621
+seed1_ft/25      max per-view PSNR 34.72 dB at bonsai/DSCF5605
+seed2_ft/base    max per-view PSNR 33.14 dB at bonsai/DSCF5605
+seed2_ft/25      max per-view PSNR 35.21 dB at bonsai/DSCF5621
+highest honest per-view PSNR: 35.21 dB (seed2_ft/25 bonsai/DSCF5621); near-copy gate at 40.0 dB

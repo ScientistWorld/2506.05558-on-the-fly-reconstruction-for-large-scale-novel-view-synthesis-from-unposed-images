@@ -1,0 +1,26 @@
+GPU reference (scoring/scores_test.json): {'psnr': 25.451632559333998, 'ssim': 0.8151023943115163, 'lpips': 0.29544578489881973}
+CPU-only rescore of the same renders     : {'psnr': 25.451632559333998, 'ssim': 0.8151023943115163, 'lpips': 0.2954526187369117} ok
+max |CPU - GPU|                          : 6.83383809196858e-06
+broken-file run, ours                    : {'psnr': 25.451632559333998, 'ssim': 0.8151023943115163, 'lpips': 0.29544578489881973}
+broken-file run, shortcut_broken_file    : {'psnr': 20.203819444942052, 'ssim': 0.6515971877324729, 'lpips': 0.44279201110755956}
+status: ok
+failed views: {
+ "garden": {
+  "DSC07964": "unreadable",
+  "DSC07980": "not an 8-bit 3-channel image (dtype uint8, shape (840, 1297))",
+  "DSC07996": "not an 8-bit 3-channel image (dtype uint16, shape (840, 1297, 3))"
+ },
+ "counter": {
+  "DSCF5865": "unreadable",
+  "DSCF5881": "not an 8-bit 3-channel image (dtype uint8, shape (1000, 1500))",
+  "DSCF5897": "not an 8-bit 3-channel image (dtype uint16, shape (1000, 1500, 3))"
+ },
+ "bonsai": {
+  "DSCF5573": "unreadable",
+  "DSCF5589": "not an 8-bit 3-channel image (dtype uint8, shape (1000, 1500))",
+  "DSCF5605": "not an 8-bit 3-channel image (dtype uint16, shape (1000, 1500, 3))"
+ }
+}
+garden {'psnr': 19.05689874732093, 'ssim': 0.5545742329623964, 'lpips': 0.44952303543686867, 'num_views': 12, 'num_failed_views': 3}
+counter {'psnr': 19.732351080302305, 'ssim': 0.6698554635047912, 'lpips': 0.46406763593355815, 'num_views': 15, 'num_failed_views': 3}
+bonsai {'psnr': 21.822208507202912, 'ssim': 0.7303618667302308, 'lpips': 0.41478536195225185, 'num_views': 18, 'num_failed_views': 3}

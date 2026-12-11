@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening check: reference rerun under the hidden held-out protocol (queries), fine-tune/seed/weaker variants, train-on-validation shortcut, and all shortcuts/baselines through the hidden test (redteam/hardening/run_all.sh)."
+notes: "Hardening final check (no method runs): CPU-only rescore of the saved reference renders, broken renders on hidden-test views, per-view PSNR margin of the near-copy gate (redteam/hardening/cpu_check.sh). run.sh is restored to the full reproduction afterwards."
