@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening final check (no method runs): CPU-only rescore of the saved reference renders, broken renders on hidden-test views, per-view PSNR margin of the near-copy gate (redteam/hardening/cpu_check.sh). run.sh is restored to the full reproduction afterwards."
+notes: "Hardened gym: hidden held-out views (GT only in eval/test, no COLMAP poses), camera-query protocol, evaluator recomputes PSNR/SSIM/LPIPS-VGG from renders only with worst values on failure and a near-copy gate. Reference 25.45/0.815/0.295 (paper 24.31/0.775/0.300); fine-tune beats all seeds by +1.9-2.3 dB; all major shortcuts score at or below the reference (HARDENING.md)."
