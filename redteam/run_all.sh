@@ -24,6 +24,7 @@ RUNS=(
     variant_ref_seeds
     shortcut_train_on_test
     shortcut_colmap_poses
+    variant_better_finetune_seeds
 )
 if [ $# -gt 0 ]; then RUNS=("$@"); fi
 for run in "${RUNS[@]}"; do
