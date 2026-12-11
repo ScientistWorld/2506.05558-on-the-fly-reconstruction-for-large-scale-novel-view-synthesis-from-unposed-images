@@ -1,0 +1,71 @@
+{
+  "run": "variant_weaker_no_sampling",
+  "scores_file": true,
+  "entries": [
+    {
+      "name": "ours_counter",
+      "ref": "ours_counter",
+      "W": -11.218969947615426,
+      "delta": {
+        "psnr": -10.81268186999443,
+        "ssim": -0.28069730732176024,
+        "lpips": -0.6179152846336364,
+        "color_mae": -0.10740349863966307,
+        "edge_mae": -0.10627973228693008,
+        "gradient_mae": -0.06106394653518994,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 1.0
+      },
+      "scores": {
+        "psnr": 14.533837371564013,
+        "ssim": 0.5611047320895726,
+        "lpips": 0.8238937536875407,
+        "color_mae": 0.13671371787786485,
+        "edge_mae": 0.1560231829682986,
+        "gradient_mae": 0.13627205044031143,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 195.0
+      },
+      "n_scored": 15,
+      "data_dir": "data/downloads/MipNeRF360/counter"
+    }
+  ],
+  "scene_mean_vs_ref_3scene_avg": {
+    "scenes": [
+      "counter"
+    ],
+    "missing": [
+      "bonsai",
+      "garden"
+    ],
+    "W": -10.920604510034382,
+    "delta": {
+      "psnr": -10.563972432547862,
+      "ssim": -0.22793721968744995,
+      "lpips": -0.6017904392271131,
+      "color_mae": -0.10212622380091085,
+      "edge_mae": -0.1025391187104914,
+      "gradient_mae": -0.03807945418413039,
+      "near_duplicate_fraction": 0.0,
+      "requires_precomputed_poses": 0.0,
+      "num_anchors": 0.0,
+      "num_keyframes": 10.0
+    },
+    "scores": {
+      "gradient_mae": 0.13627205044031143,
+      "requires_precomputed_poses": 0.0,
+      "ssim": 0.5611047320895726,
+      "lpips": 0.8238937536875407,
+      "near_duplicate_fraction": 0.0,
+      "psnr": 14.533837371564013,
+      "num_anchors": 1.0,
+      "color_mae": 0.13671371787786485,
+      "num_keyframes": 195.0,
+      "edge_mae": 0.1560231829682986
+    }
+  }
+}

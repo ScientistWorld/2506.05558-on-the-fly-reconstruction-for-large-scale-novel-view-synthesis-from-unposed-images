@@ -1,0 +1,111 @@
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/usr/local/lib/python3.10/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /usr/local/lib/python3.10/dist-packages/lpips/weights/v0.1/alex.pth
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+Loading model from: /usr/local/lib/python3.10/dist-packages/lpips/weights/v0.1/alex.pth
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+Loading model from: /usr/local/lib/python3.10/dist-packages/lpips/weights/v0.1/alex.pth
+{
+  "experiments": {
+    "mipnerf360_unposed_nvs": {
+      "results": {
+        "ours": {
+          "psnr": 24.697469909783052,
+          "ssim": 0.6882671316464742,
+          "lpips": 0.26814571271340054,
+          "color_mae": 0.04006976758440336,
+          "edge_mae": 0.059996685634056725,
+          "gradient_mae": 0.146183413763841,
+          "near_duplicate_fraction": 0.0,
+          "requires_precomputed_poses": 0.0,
+          "num_anchors": 1.0,
+          "num_keyframes": 185.0
+        },
+        "ours_bonsai": {
+          "psnr": 29.12231754829983,
+          "ssim": 0.9109725289874606,
+          "lpips": 0.1562877901726299,
+          "color_mae": 0.02278431463572714,
+          "edge_mae": 0.031364905958374344,
+          "gradient_mae": 0.05379064960612191,
+          "near_duplicate_fraction": 0.0,
+          "requires_precomputed_poses": 0.0,
+          "num_anchors": 1.0,
+          "num_keyframes": 234.0
+        },
+        "ours_counter": {
+          "psnr": 27.51610860884033,
+          "ssim": 0.8690027026903062,
+          "lpips": 0.1932151722056525,
+          "color_mae": 0.023936000785657337,
+          "edge_mae": 0.039540293493441174,
+          "gradient_mae": 0.06559654218809945,
+          "near_duplicate_fraction": 0.0,
+          "requires_precomputed_poses": 0.0,
+          "num_anchors": 1.0,
+          "num_keyframes": 196.0
+        }
+      },
+      "_metadata_by_method": {
+        "ours": {
+          "slice": "test",
+          "split_rule": "sorted rendered test images with odd zero-based indices",
+          "output_dir": "checkpoints/ours",
+          "data_dir": "data/downloads/MipNeRF360/garden",
+          "source": "rendered test_images rescored against data images",
+          "num_total_rendered_test_images": 12,
+          "num_scored_images": 6,
+          "scored_images": [
+            "DSC08004.JPG",
+            "DSC08028.JPG",
+            "DSC08044.JPG",
+            "DSC08060.JPG",
+            "DSC08092.JPG",
+            "DSC08116.JPG"
+          ]
+        },
+        "ours_bonsai": {
+          "slice": "test",
+          "split_rule": "sorted rendered test images with odd zero-based indices",
+          "output_dir": "checkpoints/ours_bonsai",
+          "data_dir": "data/downloads/MipNeRF360/bonsai",
+          "source": "rendered test_images rescored against data images",
+          "num_total_rendered_test_images": 18,
+          "num_scored_images": 9,
+          "scored_images": [
+            "DSCF5597.JPG",
+            "DSCF5621.JPG",
+            "DSCF5645.JPG",
+            "DSCF5669.JPG",
+            "DSCF5701.JPG",
+            "DSCF5725.JPG",
+            "DSCF5749.JPG",
+            "DSCF5805.JPG",
+            "DSCF5853.JPG"
+          ]
+        },
+        "ours_counter": {
+          "slice": "test",
+          "split_rule": "sorted rendered test images with odd zero-based indices",
+          "output_dir": "checkpoints/ours_counter",
+          "data_dir": "data/downloads/MipNeRF360/counter",
+          "source": "rendered test_images rescored against data images",
+          "num_total_rendered_test_images": 15,
+          "num_scored_images": 7,
+          "scored_images": [
+            "DSCF5897.JPG",
+            "DSCF5921.JPG",
+            "DSCF5945.JPG",
+            "DSCF5985.JPG",
+            "DSCF6017.JPG",
+            "DSCF6041.JPG",
+            "DSCF6057.JPG"
+          ]
+        }
+      }
+    }
+  }
+}

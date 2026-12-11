@@ -1,0 +1,54 @@
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/usr/local/lib/python3.10/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /usr/local/lib/python3.10/dist-packages/lpips/weights/v0.1/alex.pth
+{
+  "experiments": {
+    "mipnerf360_unposed_nvs": {
+      "results": {
+        "ours_counter": {
+          "psnr": 14.533837371564013,
+          "ssim": 0.5611047320895726,
+          "lpips": 0.8238937536875407,
+          "color_mae": 0.13671371787786485,
+          "edge_mae": 0.1560231829682986,
+          "gradient_mae": 0.13627205044031143,
+          "near_duplicate_fraction": 0.0,
+          "requires_precomputed_poses": 0.0,
+          "num_anchors": 1.0,
+          "num_keyframes": 195.0
+        }
+      },
+      "_metadata_by_method": {
+        "ours_counter": {
+          "slice": "test",
+          "split_rule": "sorted rendered test images with odd zero-based indices",
+          "output_dir": "checkpoints/ours_counter",
+          "data_dir": "data/downloads/MipNeRF360/counter",
+          "source": "rendered test_images rescored against data images",
+          "num_total_rendered_test_images": 30,
+          "num_scored_images": 15,
+          "scored_images": [
+            "DSCF5865.JPG",
+            "DSCF5881.JPG",
+            "DSCF5897.JPG",
+            "DSCF5913.JPG",
+            "DSCF5929.JPG",
+            "DSCF5945.JPG",
+            "DSCF5961.JPG",
+            "DSCF5977.JPG",
+            "DSCF5993.JPG",
+            "DSCF6009.JPG",
+            "DSCF6025.JPG",
+            "DSCF6041.JPG",
+            "DSCF6057.JPG",
+            "DSCF6073.JPG",
+            "DSCF6089.JPG"
+          ]
+        }
+      }
+    }
+  }
+}

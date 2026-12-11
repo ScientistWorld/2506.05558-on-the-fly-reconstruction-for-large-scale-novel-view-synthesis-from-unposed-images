@@ -1,0 +1,5 @@
+run: ft0_seed0_rerun
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 25 (ref 25.098, d -0.0929) SSIM 0.7838 (d -0.005207) LPIPS 0.2226 (d -0.0004569) near_dup 0 poses 0 W -0.09552
+  ours vs ref ours: n=12 psnr=23.65 ssim=0.6507 lpips=0.2783 color_mae=0.04448 edge_mae=0.06872 gradient_mae=0.1603 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=0.003363
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=26.04 ssim=0.8597 lpips=0.1837 color_mae=0.032 edge_mae=0.04417 gradient_mae=0.06056 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=-0.2717
+  ours_counter vs ref ours_counter: n=15 psnr=25.33 ssim=0.841 lpips=0.2057 color_mae=0.02938 edge_mae=0.04986 gradient_mae=0.07536 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=-0.01825

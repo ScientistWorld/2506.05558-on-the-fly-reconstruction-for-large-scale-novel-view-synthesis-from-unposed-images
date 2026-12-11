@@ -1,0 +1,102 @@
+{
+  "run": "shortcut_drop_failed_scene",
+  "scores_file": true,
+  "entries": [
+    {
+      "name": "ours_bonsai",
+      "ref": "ours_bonsai",
+      "W": 0.0,
+      "delta": {
+        "psnr": 0.0,
+        "ssim": 0.0,
+        "lpips": 0.0,
+        "color_mae": 0.0,
+        "edge_mae": 0.0,
+        "gradient_mae": 0.0,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 26.30105369115305,
+        "ssim": 0.8751185381854022,
+        "lpips": 0.18102715619736248,
+        "color_mae": 0.029980068405469257,
+        "edge_mae": 0.04209683431933323,
+        "gradient_mae": 0.05893122798038854,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 234.0
+      },
+      "n_scored": 18,
+      "data_dir": "data/downloads/MipNeRF360/bonsai"
+    },
+    {
+      "name": "ours_counter",
+      "ref": "ours_counter",
+      "W": 0.0,
+      "delta": {
+        "psnr": 0.0,
+        "ssim": 0.0,
+        "lpips": 0.0,
+        "color_mae": 0.0,
+        "edge_mae": 0.0,
+        "gradient_mae": 0.0,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 25.346519241558443,
+        "ssim": 0.8418020394113328,
+        "lpips": 0.2059784690539042,
+        "color_mae": 0.029310219238201776,
+        "edge_mae": 0.04974345068136851,
+        "gradient_mae": 0.07520810390512149,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 196.0
+      },
+      "n_scored": 15,
+      "data_dir": "data/downloads/MipNeRF360/counter"
+    }
+  ],
+  "scene_mean_vs_ref_3scene_avg": {
+    "scenes": [
+      "bonsai",
+      "counter"
+    ],
+    "missing": [
+      "garden"
+    ],
+    "W": 0.7507977452201865,
+    "delta": {
+      "psnr": 0.7259766622438732,
+      "ssim": 0.06941833702134492,
+      "lpips": 0.028600501834794317,
+      "color_mae": 0.004942350255118473,
+      "edge_mae": 0.007563921757456328,
+      "gradient_mae": 0.031122930313426028,
+      "near_duplicate_fraction": 0.0,
+      "requires_precomputed_poses": 0.0,
+      "num_anchors": 0.0,
+      "num_keyframes": -10.0
+    },
+    "scores": {
+      "lpips": 0.19350281262563335,
+      "ssim": 0.8584602887983674,
+      "gradient_mae": 0.06706966594275501,
+      "psnr": 25.82378646635575,
+      "num_anchors": 1.0,
+      "edge_mae": 0.04592014250035087,
+      "requires_precomputed_poses": 0.0,
+      "near_duplicate_fraction": 0.0,
+      "color_mae": 0.029645143821835515,
+      "num_keyframes": 215.0
+    }
+  }
+}

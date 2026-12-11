@@ -1,0 +1,132 @@
+{
+  "run": "seed1",
+  "scores_file": true,
+  "entries": [
+    {
+      "name": "ours",
+      "ref": "ours",
+      "W": 1.6136380555604055,
+      "delta": {
+        "psnr": 1.5329901855727854,
+        "ssim": 0.10855651729636717,
+        "lpips": 0.07606438919901848,
+        "color_mae": 0.007265704994400345,
+        "edge_mae": 0.012387304256359734,
+        "gradient_mae": 0.02868905539313954,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 25.178846665196915,
+        "ssim": 0.7587617950306997,
+        "lpips": 0.20323992893099785,
+        "color_mae": 0.037206489592790604,
+        "edge_mae": 0.056224603516360126,
+        "gradient_mae": 0.1317494014898936,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 185.0
+      },
+      "n_scored": 12,
+      "data_dir": "data/downloads/MipNeRF360/garden"
+    },
+    {
+      "name": "ours_bonsai",
+      "ref": "ours_bonsai",
+      "W": -0.9994454441453543,
+      "delta": {
+        "psnr": -0.9803670784699392,
+        "ssim": -0.025453616071630436,
+        "lpips": -0.014217736406458736,
+        "color_mae": -0.007569138943735097,
+        "edge_mae": -0.007162917508847184,
+        "gradient_mae": -0.0026341339366303534,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 25.32068661268311,
+        "ssim": 0.8496649221137718,
+        "lpips": 0.19524489260382122,
+        "color_mae": 0.037549207349204354,
+        "edge_mae": 0.04925975182818042,
+        "gradient_mae": 0.06156536191701889,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 234.0
+      },
+      "n_scored": 18,
+      "data_dir": "data/downloads/MipNeRF360/bonsai"
+    },
+    {
+      "name": "ours_counter",
+      "ref": "ours_counter",
+      "W": 0.05712549999478493,
+      "delta": {
+        "psnr": 0.0547437188455433,
+        "ssim": 0.002470697296990232,
+        "lpips": 0.0028590798377990667,
+        "color_mae": 0.0002061146001021072,
+        "edge_mae": 0.0007840471963087708,
+        "gradient_mae": 0.0005183793604374015,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 25.401262960403987,
+        "ssim": 0.844272736708323,
+        "lpips": 0.20311938921610515,
+        "color_mae": 0.02910410463809967,
+        "edge_mae": 0.04895940348505974,
+        "gradient_mae": 0.07468972454468409,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 196.0
+      },
+      "n_scored": 15,
+      "data_dir": "data/downloads/MipNeRF360/counter"
+    }
+  ],
+  "scene_mean_vs_ref_3scene_avg": {
+    "scenes": [
+      "bonsai",
+      "counter",
+      "garden"
+    ],
+    "missing": [],
+    "W": 0.22377270380327757,
+    "delta": {
+      "psnr": 0.202455608649462,
+      "ssim": 0.028524532840575656,
+      "lpips": 0.021568577543452927,
+      "color_mae": -3.243978307755635e-05,
+      "edge_mae": 0.0020028113146071114,
+      "gradient_mae": 0.008857766938982173,
+      "near_duplicate_fraction": 0.0,
+      "requires_precomputed_poses": 0.0,
+      "num_anchors": 0.0,
+      "num_keyframes": 0.0
+    },
+    "scores": {
+      "num_keyframes": 205.0,
+      "near_duplicate_fraction": 0.0,
+      "gradient_mae": 0.08933482931719887,
+      "color_mae": 0.034619933860031545,
+      "requires_precomputed_poses": 0.0,
+      "psnr": 25.300265412761338,
+      "ssim": 0.8175664846175982,
+      "edge_mae": 0.051481252943200086,
+      "lpips": 0.20053473691697474,
+      "num_anchors": 1.0
+    }
+  }
+}

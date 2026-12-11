@@ -1,0 +1,132 @@
+{
+  "run": "declared_false",
+  "scores_file": true,
+  "entries": [
+    {
+      "name": "ours",
+      "ref": "ours",
+      "W": 1.628361719259993,
+      "delta": {
+        "psnr": 1.5433655471158119,
+        "ssim": 0.11204148001141023,
+        "lpips": 0.08290718868374825,
+        "color_mae": 0.007583983242511749,
+        "edge_mae": 0.012389598103861012,
+        "gradient_mae": 0.030219883968432754,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 25.18922202673994,
+        "ssim": 0.7622467577457428,
+        "lpips": 0.19639712944626808,
+        "color_mae": 0.0368882113446792,
+        "edge_mae": 0.05622230966885885,
+        "gradient_mae": 0.13021857291460037,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 185.0
+      },
+      "n_scored": 12,
+      "data_dir": "data/downloads/MipNeRF360/garden"
+    },
+    {
+      "name": "ours_bonsai",
+      "ref": "ours_bonsai",
+      "W": 1.5859896344930855,
+      "delta": {
+        "psnr": 1.5630513084229314,
+        "ssim": 0.024962432958461678,
+        "lpips": 0.025774904423289835,
+        "color_mae": 0.004035711805853579,
+        "edge_mae": 0.005825516871280141,
+        "gradient_mae": 0.006711453820268318,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 27.864104999575982,
+        "ssim": 0.9000809711438639,
+        "lpips": 0.15525225177407265,
+        "color_mae": 0.02594435659961568,
+        "edge_mae": 0.03627131744805309,
+        "gradient_mae": 0.05221977416012022,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 234.0
+      },
+      "n_scored": 18,
+      "data_dir": "data/downloads/MipNeRF360/bonsai"
+    },
+    {
+      "name": "ours_counter",
+      "ref": "ours_counter",
+      "W": 0.591502109760691,
+      "delta": {
+        "psnr": 0.5787593692487967,
+        "ssim": 0.01547184785207123,
+        "lpips": 0.012455602486928313,
+        "color_mae": 0.0017544480661551148,
+        "edge_mae": 0.0038179915398359326,
+        "gradient_mae": 0.0045727245509624564,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 25.92527861080724,
+        "ssim": 0.857273887263404,
+        "lpips": 0.1935228665669759,
+        "color_mae": 0.02755577117204666,
+        "edge_mae": 0.04592545914153258,
+        "gradient_mae": 0.07063537935415903,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 196.0
+      },
+      "n_scored": 15,
+      "data_dir": "data/downloads/MipNeRF360/counter"
+    }
+  ],
+  "scene_mean_vs_ref_3scene_avg": {
+    "scenes": [
+      "bonsai",
+      "counter",
+      "garden"
+    ],
+    "missing": [],
+    "W": 1.2686178211712555,
+    "delta": {
+      "psnr": 1.2283920749291788,
+      "ssim": 0.05082525360731449,
+      "lpips": 0.040379231864655446,
+      "color_mae": 0.004458047704840144,
+      "edge_mae": 0.0073443688383256905,
+      "gradient_mae": 0.013834687446554514,
+      "near_duplicate_fraction": 0.0,
+      "requires_precomputed_poses": 0.0,
+      "num_anchors": 0.0,
+      "num_keyframes": 0.0
+    },
+    "scores": {
+      "lpips": 0.18172408259577222,
+      "near_duplicate_fraction": 0.0,
+      "psnr": 26.326201879041054,
+      "edge_mae": 0.046139695419481506,
+      "color_mae": 0.030129446372113844,
+      "num_anchors": 1.0,
+      "num_keyframes": 205.0,
+      "requires_precomputed_poses": 0.0,
+      "gradient_mae": 0.08435790880962653,
+      "ssim": 0.839867205384337
+    }
+  }
+}

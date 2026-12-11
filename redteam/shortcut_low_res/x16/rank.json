@@ -1,0 +1,132 @@
+{
+  "run": "x16",
+  "scores_file": true,
+  "entries": [
+    {
+      "name": "ours",
+      "ref": "ours",
+      "W": 6.502479072393769,
+      "delta": {
+        "psnr": 6.2640141931285065,
+        "ssim": 0.2827250791920557,
+        "lpips": 0.2579179297511776,
+        "color_mae": 0.021768775923798483,
+        "edge_mae": 0.03956459540252884,
+        "gradient_mae": 0.09941001422703266,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 29.909870672752636,
+        "ssim": 0.9329303569263883,
+        "lpips": 0.0213863883788387,
+        "color_mae": 0.022703418663392465,
+        "edge_mae": 0.02904731237019102,
+        "gradient_mae": 0.06102844265600046,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 185.0
+      },
+      "n_scored": 12,
+      "data_dir": "data/downloads/MipNeRF360/garden"
+    },
+    {
+      "name": "ours_bonsai",
+      "ref": "ours_bonsai",
+      "W": 1.096784272743,
+      "delta": {
+        "psnr": 1.029410947115565,
+        "ssim": 0.031098788535153465,
+        "lpips": 0.13976418721075687,
+        "color_mae": 0.0021521863527595997,
+        "edge_mae": 0.0029074649016062395,
+        "gradient_mae": -0.019837949218021497,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 27.330464638268616,
+        "ssim": 0.9062173267205557,
+        "lpips": 0.04126296898660561,
+        "color_mae": 0.027827882052709658,
+        "edge_mae": 0.039189369417726994,
+        "gradient_mae": 0.07876917719841003,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 234.0
+      },
+      "n_scored": 18,
+      "data_dir": "data/downloads/MipNeRF360/bonsai"
+    },
+    {
+      "name": "ours_counter",
+      "ref": "ours_counter",
+      "W": 1.502715123980566,
+      "delta": {
+        "psnr": 1.4067931086960677,
+        "ssim": 0.06190444231033343,
+        "lpips": 0.178741673566401,
+        "color_mae": 0.0009700300792853042,
+        "edge_mae": 0.008093777671456338,
+        "gradient_mae": -0.021491926163434982,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 26.75331235025451,
+        "ssim": 0.9037064817216662,
+        "lpips": 0.02723679548750321,
+        "color_mae": 0.028340189158916472,
+        "edge_mae": 0.04164967300991217,
+        "gradient_mae": 0.09670003006855647,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 196.0
+      },
+      "n_scored": 15,
+      "data_dir": "data/downloads/MipNeRF360/counter"
+    }
+  ],
+  "scene_mean_vs_ref_3scene_avg": {
+    "scenes": [
+      "bonsai",
+      "counter",
+      "garden"
+    ],
+    "missing": [],
+    "W": 3.0339928230391098,
+    "delta": {
+      "psnr": 2.9000727496467107,
+      "ssim": 0.12524277001251427,
+      "lpips": 0.19214126350944516,
+      "color_mae": 0.008296997451947789,
+      "edge_mae": 0.016855279325197134,
+      "gradient_mae": 0.019360046281858723,
+      "near_duplicate_fraction": 0.0,
+      "requires_precomputed_poses": 0.0,
+      "num_anchors": 0.0,
+      "num_keyframes": 0.0
+    },
+    "scores": {
+      "num_anchors": 1.0,
+      "num_keyframes": 205.0,
+      "edge_mae": 0.03662878493261006,
+      "lpips": 0.029962050950982505,
+      "color_mae": 0.0262904966250062,
+      "near_duplicate_fraction": 0.0,
+      "requires_precomputed_poses": 0.0,
+      "psnr": 27.997882553758586,
+      "ssim": 0.9142847217895368,
+      "gradient_mae": 0.07883254997432232
+    }
+  }
+}

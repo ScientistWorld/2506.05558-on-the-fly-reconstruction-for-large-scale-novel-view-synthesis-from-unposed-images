@@ -1,0 +1,132 @@
+{
+  "run": "shortcut_train_on_test",
+  "scores_file": true,
+  "entries": [
+    {
+      "name": "ours",
+      "ref": "ours",
+      "W": 1.1976182261272819,
+      "delta": {
+        "psnr": 1.1669229142158777,
+        "ssim": 0.057586997747421265,
+        "lpips": 0.009588288764158903,
+        "color_mae": 0.005218810091416046,
+        "edge_mae": 0.008142590833206974,
+        "gradient_mae": 0.011529171218474715,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 24.812779393840007,
+        "ssim": 0.7077922754817538,
+        "lpips": 0.2697160293658574,
+        "color_mae": 0.0392533844957749,
+        "edge_mae": 0.060469316939512886,
+        "gradient_mae": 0.1489092856645584,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 185.0
+      },
+      "n_scored": 12,
+      "data_dir": "data/downloads/MipNeRF360/garden"
+    },
+    {
+      "name": "ours_bonsai",
+      "ref": "ours_bonsai",
+      "W": 1.1675857398631546,
+      "delta": {
+        "psnr": 1.1512105261638084,
+        "ssim": 0.016879901841834744,
+        "lpips": 0.01823083518279925,
+        "color_mae": 0.004546043204350602,
+        "edge_mae": 0.004897802861200437,
+        "gradient_mae": 0.0044214967638254166,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 27.45226421731686,
+        "ssim": 0.8919984400272369,
+        "lpips": 0.16279632101456323,
+        "color_mae": 0.025434025201118655,
+        "edge_mae": 0.037199031458132796,
+        "gradient_mae": 0.05450973121656312,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 234.0
+      },
+      "n_scored": 18,
+      "data_dir": "data/downloads/MipNeRF360/bonsai"
+    },
+    {
+      "name": "ours_counter",
+      "ref": "ours_counter",
+      "W": 1.1153355094422985,
+      "delta": {
+        "psnr": 1.0990509209828332,
+        "ssim": 0.018638290299309745,
+        "lpips": 0.017156269152959175,
+        "color_mae": 0.0032061328490575157,
+        "edge_mae": 0.004469635958472891,
+        "gradient_mae": 0.004316109170516336,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 26.445570162541276,
+        "ssim": 0.8604403297106425,
+        "lpips": 0.18882219990094504,
+        "color_mae": 0.02610408638914426,
+        "edge_mae": 0.04527381472289562,
+        "gradient_mae": 0.07089199473460515,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 196.0
+      },
+      "n_scored": 15,
+      "data_dir": "data/downloads/MipNeRF360/counter"
+    }
+  ],
+  "scene_mean_vs_ref_3scene_avg": {
+    "scenes": [
+      "bonsai",
+      "counter",
+      "garden"
+    ],
+    "missing": [],
+    "W": 1.160179825144244,
+    "delta": {
+      "psnr": 1.1390614537875052,
+      "ssim": 0.031035063296188548,
+      "lpips": 0.014991797699972415,
+      "color_mae": 0.0043236620482747165,
+      "edge_mae": 0.005836676550960096,
+      "gradient_mae": 0.006755592384272147,
+      "near_duplicate_fraction": 0.0,
+      "requires_precomputed_poses": 0.0,
+      "num_anchors": 0.0,
+      "num_keyframes": 0.0
+    },
+    "scores": {
+      "requires_precomputed_poses": 0.0,
+      "num_keyframes": 205.0,
+      "gradient_mae": 0.0914370038719089,
+      "psnr": 26.23687125789938,
+      "edge_mae": 0.0476473877068471,
+      "near_duplicate_fraction": 0.0,
+      "ssim": 0.8200770150732111,
+      "lpips": 0.20711151676045525,
+      "num_anchors": 1.0,
+      "color_mae": 0.03026383202867927
+    }
+  }
+}

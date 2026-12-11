@@ -1,0 +1,5 @@
+run: bruteforce_ft25_declared_false
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 28.04 (ref 25.098, d 2.942) SSIM 0.8651 (d 0.07606) LPIPS 0.1463 (d 0.07583) near_dup 0 poses 0 W 3.009
+  ours vs ref ours: n=12 psnr=26.22 ssim=0.8039 lpips=0.1538 color_mae=0.03257 edge_mae=0.04934 gradient_mae=0.115 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=2.701
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=30.34 ssim=0.909 lpips=0.1255 color_mae=0.0198 edge_mae=0.03166 gradient_mae=0.0493 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=4.078
+  ours_counter vs ref ours_counter: n=15 psnr=27.56 ssim=0.8825 lpips=0.1594 color_mae=0.02231 edge_mae=0.03891 gradient_mae=0.06409 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=2.248

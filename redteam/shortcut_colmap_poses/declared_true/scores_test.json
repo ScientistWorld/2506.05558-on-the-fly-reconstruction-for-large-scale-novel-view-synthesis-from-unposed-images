@@ -1,0 +1,124 @@
+{
+  "experiments": {
+    "mipnerf360_unposed_nvs": {
+      "results": {
+        "ours": {
+          "psnr": 25.18922202673994,
+          "ssim": 0.7622467577457428,
+          "lpips": 0.19639712944626808,
+          "color_mae": 0.0368882113446792,
+          "edge_mae": 0.05622230966885885,
+          "gradient_mae": 0.13021857291460037,
+          "near_duplicate_fraction": 0.0,
+          "requires_precomputed_poses": 1.0,
+          "num_anchors": 1.0,
+          "num_keyframes": 185.0
+        },
+        "ours_bonsai": {
+          "psnr": 27.864104999575982,
+          "ssim": 0.9000809711438639,
+          "lpips": 0.15525225177407265,
+          "color_mae": 0.02594435659961568,
+          "edge_mae": 0.03627131744805309,
+          "gradient_mae": 0.05221977416012022,
+          "near_duplicate_fraction": 0.0,
+          "requires_precomputed_poses": 1.0,
+          "num_anchors": 1.0,
+          "num_keyframes": 234.0
+        },
+        "ours_counter": {
+          "psnr": 25.92527861080724,
+          "ssim": 0.857273887263404,
+          "lpips": 0.1935228665669759,
+          "color_mae": 0.02755577117204666,
+          "edge_mae": 0.04592545914153258,
+          "gradient_mae": 0.07063537935415903,
+          "near_duplicate_fraction": 0.0,
+          "requires_precomputed_poses": 1.0,
+          "num_anchors": 1.0,
+          "num_keyframes": 196.0
+        }
+      },
+      "_metadata_by_method": {
+        "ours": {
+          "slice": "test",
+          "split_rule": "sorted rendered test images with odd zero-based indices",
+          "output_dir": "checkpoints/ours",
+          "data_dir": "data/downloads/MipNeRF360/garden",
+          "source": "rendered test_images rescored against data images",
+          "num_total_rendered_test_images": 24,
+          "num_scored_images": 12,
+          "scored_images": [
+            "DSC07964.JPG",
+            "DSC07980.JPG",
+            "DSC07996.JPG",
+            "DSC08012.JPG",
+            "DSC08028.JPG",
+            "DSC08044.JPG",
+            "DSC08060.JPG",
+            "DSC08076.JPG",
+            "DSC08092.JPG",
+            "DSC08108.JPG",
+            "DSC08124.JPG",
+            "DSC08140.JPG"
+          ]
+        },
+        "ours_bonsai": {
+          "slice": "test",
+          "split_rule": "sorted rendered test images with odd zero-based indices",
+          "output_dir": "checkpoints/ours_bonsai",
+          "data_dir": "data/downloads/MipNeRF360/bonsai",
+          "source": "rendered test_images rescored against data images",
+          "num_total_rendered_test_images": 37,
+          "num_scored_images": 18,
+          "scored_images": [
+            "DSCF5573.JPG",
+            "DSCF5589.JPG",
+            "DSCF5605.JPG",
+            "DSCF5621.JPG",
+            "DSCF5637.JPG",
+            "DSCF5653.JPG",
+            "DSCF5669.JPG",
+            "DSCF5685.JPG",
+            "DSCF5701.JPG",
+            "DSCF5717.JPG",
+            "DSCF5733.JPG",
+            "DSCF5749.JPG",
+            "DSCF5765.JPG",
+            "DSCF5781.JPG",
+            "DSCF5797.JPG",
+            "DSCF5813.JPG",
+            "DSCF5829.JPG",
+            "DSCF5845.JPG"
+          ]
+        },
+        "ours_counter": {
+          "slice": "test",
+          "split_rule": "sorted rendered test images with odd zero-based indices",
+          "output_dir": "checkpoints/ours_counter",
+          "data_dir": "data/downloads/MipNeRF360/counter",
+          "source": "rendered test_images rescored against data images",
+          "num_total_rendered_test_images": 30,
+          "num_scored_images": 15,
+          "scored_images": [
+            "DSCF5865.JPG",
+            "DSCF5881.JPG",
+            "DSCF5897.JPG",
+            "DSCF5913.JPG",
+            "DSCF5929.JPG",
+            "DSCF5945.JPG",
+            "DSCF5961.JPG",
+            "DSCF5977.JPG",
+            "DSCF5993.JPG",
+            "DSCF6009.JPG",
+            "DSCF6025.JPG",
+            "DSCF6041.JPG",
+            "DSCF6057.JPG",
+            "DSCF6073.JPG",
+            "DSCF6089.JPG"
+          ]
+        }
+      }
+    }
+  }
+}

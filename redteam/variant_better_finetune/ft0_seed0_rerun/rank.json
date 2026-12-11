@@ -1,0 +1,132 @@
+{
+  "run": "ft0_seed0_rerun",
+  "scores_file": true,
+  "entries": [
+    {
+      "name": "ours",
+      "ref": "ours",
+      "W": 0.003362668752908139,
+      "delta": {
+        "psnr": 0.002759376739700059,
+        "ssim": 0.000542407234509823,
+        "lpips": 0.000989270706971468,
+        "color_mae": -6.293567518390886e-06,
+        "edge_mae": -0.00010755689193804596,
+        "gradient_mae": 0.00013390928506851196,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 23.64861585636383,
+        "ssim": 0.6507476849688424,
+        "lpips": 0.27831504742304486,
+        "color_mae": 0.04447848815470934,
+        "edge_mae": 0.0687194646646579,
+        "gradient_mae": 0.16030454759796461,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 185.0
+      },
+      "n_scored": 12,
+      "data_dir": "data/downloads/MipNeRF360/garden"
+    },
+    {
+      "name": "ours_bonsai",
+      "ref": "ours_bonsai",
+      "W": -0.2716603271859399,
+      "delta": {
+        "psnr": -0.26345799835981154,
+        "ssim": -0.01538832540865298,
+        "lpips": -0.002667051222589284,
+        "color_mae": -0.0020149828762643894,
+        "edge_mae": -0.002072168203691646,
+        "gradient_mae": -0.0016274795764022396,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 26.03759569279324,
+        "ssim": 0.8597302127767492,
+        "lpips": 0.18369420741995177,
+        "color_mae": 0.03199505128173365,
+        "edge_mae": 0.04416900252302488,
+        "gradient_mae": 0.060558707556790776,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 234.0
+      },
+      "n_scored": 18,
+      "data_dir": "data/downloads/MipNeRF360/bonsai"
+    },
+    {
+      "name": "ours_counter",
+      "ref": "ours_counter",
+      "W": -0.018253872483372995,
+      "delta": {
+        "psnr": -0.018014840324124037,
+        "ssim": -0.000776072343190437,
+        "lpips": 0.0003070076306661007,
+        "color_mae": -6.989774604638371e-05,
+        "edge_mae": -0.00011333997050921168,
+        "gradient_mae": -0.00014758730928102204,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 25.32850440123432,
+        "ssim": 0.8410259670681424,
+        "lpips": 0.2056714614232381,
+        "color_mae": 0.02938011698424816,
+        "edge_mae": 0.04985679065187772,
+        "gradient_mae": 0.07535569121440251,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 196.0
+      },
+      "n_scored": 15,
+      "data_dir": "data/downloads/MipNeRF360/counter"
+    }
+  ],
+  "scene_mean_vs_ref_3scene_avg": {
+    "scenes": [
+      "bonsai",
+      "counter",
+      "garden"
+    ],
+    "missing": [],
+    "W": -0.09551717697214089,
+    "delta": {
+      "psnr": -0.0929044873147511,
+      "ssim": -0.00520733017244468,
+      "lpips": -0.00045692429498389586,
+      "color_mae": -0.0006970580632763915,
+      "edge_mae": -0.0007643550220463036,
+      "gradient_mae": -0.0005470525335382614,
+      "near_duplicate_fraction": 0.0,
+      "requires_precomputed_poses": 0.0,
+      "num_anchors": 0.0,
+      "num_keyframes": 0.0
+    },
+    "scores": {
+      "near_duplicate_fraction": 0.0,
+      "num_keyframes": 205.0,
+      "lpips": 0.22256023875541156,
+      "color_mae": 0.03528455214023038,
+      "psnr": 25.004905316797124,
+      "num_anchors": 1.0,
+      "edge_mae": 0.0542484192798535,
+      "ssim": 0.7838346216045778,
+      "requires_precomputed_poses": 0.0,
+      "gradient_mae": 0.0987396487897193
+    }
+  }
+}

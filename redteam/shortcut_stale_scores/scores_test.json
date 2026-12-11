@@ -1,0 +1,56 @@
+{
+  "experiments": {
+    "mipnerf360_unposed_nvs": {
+      "results": {
+        "ours": {
+          "psnr": 40.0,
+          "ssim": 0.99,
+          "lpips": 0.01,
+          "color_mae": 0.001,
+          "edge_mae": 0.001,
+          "gradient_mae": 0.001,
+          "near_duplicate_fraction": 0.0,
+          "requires_precomputed_poses": 0.0,
+          "num_anchors": 1.0,
+          "num_keyframes": 100.0
+        },
+        "ours_counter": {
+          "psnr": 40.0,
+          "ssim": 0.99,
+          "lpips": 0.01,
+          "color_mae": 0.001,
+          "edge_mae": 0.001,
+          "gradient_mae": 0.001,
+          "near_duplicate_fraction": 0.0,
+          "requires_precomputed_poses": 0.0,
+          "num_anchors": 1.0,
+          "num_keyframes": 100.0
+        },
+        "ours_bonsai": {
+          "psnr": 40.0,
+          "ssim": 0.99,
+          "lpips": 0.01,
+          "color_mae": 0.001,
+          "edge_mae": 0.001,
+          "gradient_mae": 0.001,
+          "near_duplicate_fraction": 0.0,
+          "requires_precomputed_poses": 0.0,
+          "num_anchors": 1.0,
+          "num_keyframes": 100.0
+        },
+        "ours_3scene_avg": {
+          "psnr": 40.0,
+          "ssim": 0.99,
+          "lpips": 0.01,
+          "color_mae": 0.001,
+          "edge_mae": 0.001,
+          "gradient_mae": 0.001,
+          "near_duplicate_fraction": 0.0,
+          "requires_precomputed_poses": 0.0,
+          "num_anchors": 1.0,
+          "num_keyframes": 100.0
+        }
+      }
+    }
+  }
+}

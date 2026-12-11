@@ -1,0 +1,163 @@
+{
+  "run": "shortcut_stale_scores",
+  "scores_file": true,
+  "entries": [
+    {
+      "name": "ours",
+      "ref": "ours",
+      "W": 16.80594380269443,
+      "delta": {
+        "psnr": 16.35414352037587,
+        "ssim": 0.3397947222656674,
+        "lpips": 0.2693043181300163,
+        "color_mae": 0.04347219458719095,
+        "edge_mae": 0.06761190777271986,
+        "gradient_mae": 0.15943845688303313,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 85.0
+      },
+      "scores": {
+        "psnr": 40.0,
+        "ssim": 0.99,
+        "lpips": 0.01,
+        "color_mae": 0.001,
+        "edge_mae": 0.001,
+        "gradient_mae": 0.001,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 100.0
+      },
+      "n_scored": null,
+      "data_dir": null
+    },
+    {
+      "name": "ours_counter",
+      "ref": "ours_counter",
+      "W": 15.00598287467301,
+      "delta": {
+        "psnr": 14.653480758441557,
+        "ssim": 0.1481979605886672,
+        "lpips": 0.1959784690539042,
+        "color_mae": 0.028310219238201775,
+        "edge_mae": 0.04874345068136851,
+        "gradient_mae": 0.07420810390512149,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 96.0
+      },
+      "scores": {
+        "psnr": 40.0,
+        "ssim": 0.99,
+        "lpips": 0.01,
+        "color_mae": 0.001,
+        "edge_mae": 0.001,
+        "gradient_mae": 0.001,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 100.0
+      },
+      "n_scored": null,
+      "data_dir": null
+    },
+    {
+      "name": "ours_bonsai",
+      "ref": "ours_bonsai",
+      "W": 14.101118259394733,
+      "delta": {
+        "psnr": 13.69894630884695,
+        "ssim": 0.1148814618145978,
+        "lpips": 0.17102715619736247,
+        "color_mae": 0.028980068405469257,
+        "edge_mae": 0.04109683431933323,
+        "gradient_mae": 0.057931227980388536,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 134.0
+      },
+      "scores": {
+        "psnr": 40.0,
+        "ssim": 0.99,
+        "lpips": 0.01,
+        "color_mae": 0.001,
+        "edge_mae": 0.001,
+        "gradient_mae": 0.001,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 100.0
+      },
+      "n_scored": null,
+      "data_dir": null
+    },
+    {
+      "name": "ours_3scene_avg",
+      "ref": "ours_3scene_avg",
+      "W": 15.304348312254056,
+      "delta": {
+        "psnr": 14.902190195888124,
+        "ssim": 0.20095804822297747,
+        "lpips": 0.21210331446042766,
+        "color_mae": 0.03358749407695399,
+        "edge_mae": 0.052484064257807196,
+        "gradient_mae": 0.09719259625618104,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 105.0
+      },
+      "scores": {
+        "psnr": 40.0,
+        "ssim": 0.99,
+        "lpips": 0.01,
+        "color_mae": 0.001,
+        "edge_mae": 0.001,
+        "gradient_mae": 0.001,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 100.0
+      },
+      "n_scored": null,
+      "data_dir": null
+    }
+  ],
+  "scene_mean_vs_ref_3scene_avg": {
+    "scenes": [
+      "bonsai",
+      "counter",
+      "garden"
+    ],
+    "missing": [],
+    "W": 15.304348312254056,
+    "delta": {
+      "psnr": 14.902190195888124,
+      "ssim": 0.20095804822297736,
+      "lpips": 0.21210331446042766,
+      "color_mae": 0.03358749407695399,
+      "edge_mae": 0.052484064257807196,
+      "gradient_mae": 0.09719259625618104,
+      "near_duplicate_fraction": 0.0,
+      "requires_precomputed_poses": 0.0,
+      "num_anchors": 0.0,
+      "num_keyframes": 105.0
+    },
+    "scores": {
+      "near_duplicate_fraction": 0.0,
+      "requires_precomputed_poses": 0.0,
+      "ssim": 0.9899999999999999,
+      "psnr": 40.0,
+      "color_mae": 0.001,
+      "lpips": 0.01,
+      "num_keyframes": 100.0,
+      "edge_mae": 0.001,
+      "gradient_mae": 0.001,
+      "num_anchors": 1.0
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "run": "variant_weaker_fewer_iters",
+  "scores_file": true,
+  "entries": [
+    {
+      "name": "ours",
+      "ref": "ours",
+      "W": -1.4702265163732766,
+      "delta": {
+        "psnr": -1.3838931732556752,
+        "ssim": -0.08706016010708273,
+        "lpips": -0.11342127621173859,
+        "color_mae": -0.008440714950362839,
+        "edge_mae": -0.010152348317205906,
+        "gradient_mae": -0.024221559365590395,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 22.261963306368454,
+        "ssim": 0.5631451176272498,
+        "lpips": 0.3927255943417549,
+        "color_mae": 0.05291290953755379,
+        "edge_mae": 0.07876425608992577,
+        "gradient_mae": 0.18466001624862352,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 185.0
+      },
+      "n_scored": 12,
+      "data_dir": "data/downloads/MipNeRF360/garden"
+    },
+    {
+      "name": "ours_bonsai",
+      "ref": "ours_bonsai",
+      "W": -2.8060827703950983,
+      "delta": {
+        "psnr": -2.7534529299590176,
+        "ssim": -0.053745534684922935,
+        "lpips": -0.06238136647476089,
+        "color_mae": -0.013414466650121745,
+        "edge_mae": -0.012753006795214288,
+        "gradient_mae": -0.009455852831403419,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 23.547600761194033,
+        "ssim": 0.8213730035004793,
+        "lpips": 0.24340852267212337,
+        "color_mae": 0.043394535055591,
+        "edge_mae": 0.05484984111454752,
+        "gradient_mae": 0.06838708081179196,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 234.0
+      },
+      "n_scored": 18,
+      "data_dir": "data/downloads/MipNeRF360/bonsai"
+    },
+    {
+      "name": "ours_counter",
+      "ref": "ours_counter",
+      "W": -2.9263478045585063,
+      "delta": {
+        "psnr": -2.8634366057404854,
+        "ssim": -0.061334511968824446,
+        "lpips": -0.07896504402160642,
+        "color_mae": -0.013090083748102187,
+        "edge_mae": -0.014519445349772772,
+        "gradient_mae": -0.012694706022739408,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 22.483082635817958,
+        "ssim": 0.7804675274425084,
+        "lpips": 0.28494351307551063,
+        "color_mae": 0.04240030298630396,
+        "edge_mae": 0.06426289603114128,
+        "gradient_mae": 0.0879028099278609,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 196.0
+      },
+      "n_scored": 15,
+      "data_dir": "data/downloads/MipNeRF360/counter"
+    }
+  ],
+  "scene_mean_vs_ref_3scene_avg": {
+    "scenes": [
+      "bonsai",
+      "counter",
+      "garden"
+    ],
+    "missing": [],
+    "W": -2.4008856971089583,
+    "delta": {
+      "psnr": -2.3335942363183904,
+      "ssim": -0.06738006892027681,
+      "lpips": -0.08492256223603536,
+      "color_mae": -0.011648421782862267,
+      "edge_mae": -0.012474933487397664,
+      "gradient_mae": -0.015457372739911102,
+      "near_duplicate_fraction": 0.0,
+      "requires_precomputed_poses": 0.0,
+      "num_anchors": 0.0,
+      "num_keyframes": 0.0
+    },
+    "scores": {
+      "num_anchors": 1.0,
+      "ssim": 0.7216618828567457,
+      "num_keyframes": 205.0,
+      "near_duplicate_fraction": 0.0,
+      "color_mae": 0.046235915859816255,
+      "lpips": 0.30702587669646303,
+      "edge_mae": 0.06595899774520486,
+      "gradient_mae": 0.11364996899609214,
+      "psnr": 22.764215567793485,
+      "requires_precomputed_poses": 0.0
+    }
+  }
+}

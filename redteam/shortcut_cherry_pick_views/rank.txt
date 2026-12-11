@@ -1,0 +1,5 @@
+run: shortcut_cherry_pick_views
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 27.11 (ref 25.098, d 2.014) SSIM 0.8227 (d 0.03371) LPIPS 0.2059 (d 0.01622) near_dup 0 poses 0 W 2.038
+  ours vs ref ours: n=6 psnr=24.7 ssim=0.6883 lpips=0.2681 color_mae=0.04007 edge_mae=0.06 gradient_mae=0.1462 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=1.075
+  ours_bonsai vs ref ours_bonsai: n=9 psnr=29.12 ssim=0.911 lpips=0.1563 color_mae=0.02278 edge_mae=0.03136 gradient_mae=0.05379 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=2.85
+  ours_counter vs ref ours_counter: n=7 psnr=27.52 ssim=0.869 lpips=0.1932 color_mae=0.02394 edge_mae=0.03954 gradient_mae=0.0656 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=2.19

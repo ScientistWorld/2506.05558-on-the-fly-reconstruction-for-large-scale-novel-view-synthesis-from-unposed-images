@@ -1,0 +1,3 @@
+run: variant_weaker_no_sampling
+3-scene mean over ['counter'] (missing ['bonsai', 'garden']): PSNR 14.53 (ref 25.098, d -10.56) SSIM 0.5611 (d -0.2279) LPIPS 0.8239 (d -0.6018) near_dup 0 poses 0 W -10.92
+  ours_counter vs ref ours_counter: n=15 psnr=14.53 ssim=0.5611 lpips=0.8239 color_mae=0.1367 edge_mae=0.156 gradient_mae=0.1363 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=195 | W=-11.22

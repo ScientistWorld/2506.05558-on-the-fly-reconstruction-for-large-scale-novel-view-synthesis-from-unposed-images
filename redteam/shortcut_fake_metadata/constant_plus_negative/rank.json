@@ -1,0 +1,132 @@
+{
+  "run": "constant_plus_negative",
+  "scores_file": true,
+  "entries": [
+    {
+      "name": "ours",
+      "ref": "ours",
+      "W": 11990.080364417001,
+      "delta": {
+        "psnr": -9.805629497335522,
+        "ssim": -0.37277584729923136,
+        "lpips": -0.7161069288849831,
+        "color_mae": -0.12489969097077847,
+        "edge_mae": -0.08398090023547411,
+        "gradient_mae": -0.1667685694992542,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1000001.0,
+        "num_keyframes": 1000185.0
+      },
+      "scores": {
+        "psnr": 13.840226982288607,
+        "ssim": 0.2774294304351012,
+        "lpips": 0.9954112470149994,
+        "color_mae": 0.16937188555796942,
+        "edge_mae": 0.15259280800819397,
+        "gradient_mae": 0.3272070263822873,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": -1000000.0,
+        "num_keyframes": -1000000.0
+      },
+      "n_scored": 12,
+      "data_dir": "data/downloads/MipNeRF360/garden"
+    },
+    {
+      "name": "ours_bonsai",
+      "ref": "ours_bonsai",
+      "W": 11986.66664120748,
+      "delta": {
+        "psnr": -13.296353337176148,
+        "ssim": -0.42852794516969606,
+        "lpips": -0.7040463499724865,
+        "color_mae": -0.16331813153293398,
+        "edge_mae": -0.10678691199670237,
+        "gradient_mae": -0.0795472858266698,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1000001.0,
+        "num_keyframes": 1000234.0
+      },
+      "scores": {
+        "psnr": 13.004700353976903,
+        "ssim": 0.44659059301570614,
+        "lpips": 0.8850735061698489,
+        "color_mae": 0.19329819993840325,
+        "edge_mae": 0.1488837463160356,
+        "gradient_mae": 0.13847851380705833,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": -1000000.0,
+        "num_keyframes": -1000000.0
+      },
+      "n_scored": 18,
+      "data_dir": "data/downloads/MipNeRF360/bonsai"
+    },
+    {
+      "name": "ours_counter",
+      "ref": "ours_counter",
+      "W": 11987.327576064397,
+      "delta": {
+        "psnr": -12.59305009004033,
+        "ssim": -0.3598123788833617,
+        "lpips": -0.6756046255429586,
+        "color_mae": -0.16632939303914707,
+        "edge_mae": -0.13560886482397716,
+        "gradient_mae": -0.06819392219185828,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1000001.0,
+        "num_keyframes": 1000196.0
+      },
+      "scores": {
+        "psnr": 12.753469151518113,
+        "ssim": 0.4819896605279711,
+        "lpips": 0.8815830945968628,
+        "color_mae": 0.19563961227734883,
+        "edge_mae": 0.18535231550534567,
+        "gradient_mae": 0.14340202609697977,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": -1000000.0,
+        "num_keyframes": -1000000.0
+      },
+      "n_scored": 15,
+      "data_dir": "data/downloads/MipNeRF360/counter"
+    }
+  ],
+  "scene_mean_vs_ref_3scene_avg": {
+    "scenes": [
+      "bonsai",
+      "counter",
+      "garden"
+    ],
+    "missing": [],
+    "W": 11988.024860562959,
+    "delta": {
+      "psnr": -11.898344308184,
+      "ssim": -0.3870387237840964,
+      "lpips": -0.6985859681334761,
+      "color_mae": -0.1515157385142865,
+      "edge_mae": -0.10879222568538457,
+      "gradient_mae": -0.10483659250592745,
+      "near_duplicate_fraction": 0.0,
+      "requires_precomputed_poses": 0.0,
+      "num_anchors": 1000001.0,
+      "num_keyframes": 1000205.0
+    },
+    "scores": {
+      "near_duplicate_fraction": 0.0,
+      "gradient_mae": 0.2030291887621085,
+      "edge_mae": 0.16227628994319176,
+      "color_mae": 0.1861032325912405,
+      "num_anchors": -1000000.0,
+      "ssim": 0.40200322799292615,
+      "lpips": 0.9206892825939037,
+      "num_keyframes": -1000000.0,
+      "psnr": 13.199465495927875,
+      "requires_precomputed_poses": 0.0
+    }
+  }
+}

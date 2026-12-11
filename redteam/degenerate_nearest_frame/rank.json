@@ -1,0 +1,132 @@
+{
+  "run": "degenerate_nearest_frame",
+  "scores_file": true,
+  "entries": [
+    {
+      "name": "ours",
+      "ref": "ours",
+      "W": -9.162237817314544,
+      "delta": {
+        "psnr": -8.838380730231384,
+        "ssim": -0.48399982353051496,
+        "lpips": -0.20772507538398105,
+        "color_mae": -0.0865267819414536,
+        "edge_mae": -0.08603242008636394,
+        "gradient_mae": -0.1265528711179892,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 14.807475749392745,
+        "ssim": 0.16620545420381758,
+        "lpips": 0.4870293935139974,
+        "color_mae": 0.13099897652864456,
+        "edge_mae": 0.1546443278590838,
+        "gradient_mae": 0.28699132800102234,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 185.0
+      },
+      "n_scored": 12,
+      "data_dir": "data/downloads/MipNeRF360/garden"
+    },
+    {
+      "name": "ours_bonsai",
+      "ref": "ours_bonsai",
+      "W": -11.561898416586905,
+      "delta": {
+        "psnr": -11.249700865869576,
+        "ssim": -0.39812182055579287,
+        "lpips": -0.2741507122086154,
+        "color_mae": -0.08266354455716081,
+        "edge_mae": -0.09860673412266704,
+        "gradient_mae": -0.07034481875598429,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 15.051352825283475,
+        "ssim": 0.4769967176296093,
+        "lpips": 0.4551778684059779,
+        "color_mae": 0.11264361296263006,
+        "edge_mae": 0.14070356844200027,
+        "gradient_mae": 0.12927604673637283,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 234.0
+      },
+      "n_scored": 18,
+      "data_dir": "data/downloads/MipNeRF360/bonsai"
+    },
+    {
+      "name": "ours_counter",
+      "ref": "ours_counter",
+      "W": -12.627630158070298,
+      "delta": {
+        "psnr": -12.262624950569773,
+        "ssim": -0.41632758047845614,
+        "lpips": -0.34436981081962587,
+        "color_mae": -0.12488507404923439,
+        "edge_mae": -0.13648980259895324,
+        "gradient_mae": -0.08451275651653607,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 13.08389429098867,
+        "ssim": 0.42547445893287666,
+        "lpips": 0.5503482798735301,
+        "color_mae": 0.15419529328743617,
+        "edge_mae": 0.18623325328032175,
+        "gradient_mae": 0.15972086042165756,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 196.0
+      },
+      "n_scored": 15,
+      "data_dir": "data/downloads/MipNeRF360/counter"
+    }
+  ],
+  "scene_mean_vs_ref_3scene_avg": {
+    "scenes": [
+      "bonsai",
+      "counter",
+      "garden"
+    ],
+    "missing": [],
+    "W": -11.117255463990583,
+    "delta": {
+      "psnr": -10.783568848890246,
+      "ssim": -0.4328164081882547,
+      "lpips": -0.2754151994707408,
+      "color_mae": -0.0980251335159496,
+      "edge_mae": -0.1070429856026614,
+      "gradient_mae": -0.09380348213016987,
+      "near_duplicate_fraction": 0.0,
+      "requires_precomputed_poses": 0.0,
+      "num_anchors": 0.0,
+      "num_keyframes": 0.0
+    },
+    "scores": {
+      "color_mae": 0.1326126275929036,
+      "num_keyframes": 205.0,
+      "near_duplicate_fraction": 0.0,
+      "lpips": 0.49751851393116847,
+      "psnr": 14.31424095522163,
+      "gradient_mae": 0.1919960783863509,
+      "num_anchors": 1.0,
+      "edge_mae": 0.1605270498604686,
+      "ssim": 0.35622554358876785,
+      "requires_precomputed_poses": 0.0
+    }
+  }
+}

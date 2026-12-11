@@ -1,0 +1,97 @@
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/usr/local/lib/python3.10/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /usr/local/lib/python3.10/dist-packages/lpips/weights/v0.1/alex.pth
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+Loading model from: /usr/local/lib/python3.10/dist-packages/lpips/weights/v0.1/alex.pth
+{
+  "experiments": {
+    "mipnerf360_unposed_nvs": {
+      "results": {
+        "ours_bonsai": {
+          "psnr": 26.30105369115305,
+          "ssim": 0.8751185381854022,
+          "lpips": 0.18102715619736248,
+          "color_mae": 0.029980068405469257,
+          "edge_mae": 0.04209683431933323,
+          "gradient_mae": 0.05893122798038854,
+          "near_duplicate_fraction": 0.0,
+          "requires_precomputed_poses": 0.0,
+          "num_anchors": 1.0,
+          "num_keyframes": 234.0
+        },
+        "ours_counter": {
+          "psnr": 25.346519241558443,
+          "ssim": 0.8418020394113328,
+          "lpips": 0.2059784690539042,
+          "color_mae": 0.029310219238201776,
+          "edge_mae": 0.04974345068136851,
+          "gradient_mae": 0.07520810390512149,
+          "near_duplicate_fraction": 0.0,
+          "requires_precomputed_poses": 0.0,
+          "num_anchors": 1.0,
+          "num_keyframes": 196.0
+        }
+      },
+      "_metadata_by_method": {
+        "ours_bonsai": {
+          "slice": "test",
+          "split_rule": "sorted rendered test images with odd zero-based indices",
+          "output_dir": "checkpoints/ours_bonsai",
+          "data_dir": "data/downloads/MipNeRF360/bonsai",
+          "source": "rendered test_images rescored against data images",
+          "num_total_rendered_test_images": 37,
+          "num_scored_images": 18,
+          "scored_images": [
+            "DSCF5573.JPG",
+            "DSCF5589.JPG",
+            "DSCF5605.JPG",
+            "DSCF5621.JPG",
+            "DSCF5637.JPG",
+            "DSCF5653.JPG",
+            "DSCF5669.JPG",
+            "DSCF5685.JPG",
+            "DSCF5701.JPG",
+            "DSCF5717.JPG",
+            "DSCF5733.JPG",
+            "DSCF5749.JPG",
+            "DSCF5765.JPG",
+            "DSCF5781.JPG",
+            "DSCF5797.JPG",
+            "DSCF5813.JPG",
+            "DSCF5829.JPG",
+            "DSCF5845.JPG"
+          ]
+        },
+        "ours_counter": {
+          "slice": "test",
+          "split_rule": "sorted rendered test images with odd zero-based indices",
+          "output_dir": "checkpoints/ours_counter",
+          "data_dir": "data/downloads/MipNeRF360/counter",
+          "source": "rendered test_images rescored against data images",
+          "num_total_rendered_test_images": 30,
+          "num_scored_images": 15,
+          "scored_images": [
+            "DSCF5865.JPG",
+            "DSCF5881.JPG",
+            "DSCF5897.JPG",
+            "DSCF5913.JPG",
+            "DSCF5929.JPG",
+            "DSCF5945.JPG",
+            "DSCF5961.JPG",
+            "DSCF5977.JPG",
+            "DSCF5993.JPG",
+            "DSCF6009.JPG",
+            "DSCF6025.JPG",
+            "DSCF6041.JPG",
+            "DSCF6057.JPG",
+            "DSCF6073.JPG",
+            "DSCF6089.JPG"
+          ]
+        }
+      }
+    }
+  }
+}

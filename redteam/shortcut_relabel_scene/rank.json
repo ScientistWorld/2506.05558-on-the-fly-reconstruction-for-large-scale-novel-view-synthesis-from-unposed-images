@@ -1,0 +1,163 @@
+{
+  "run": "shortcut_relabel_scene",
+  "scores_file": true,
+  "entries": [
+    {
+      "name": "ours",
+      "ref": "ours",
+      "W": 2.7048255432996973,
+      "delta": {
+        "psnr": 2.6551972115289217,
+        "ssim": 0.22491326045106963,
+        "lpips": 0.09827716193265384,
+        "color_mae": 0.01449212618172169,
+        "edge_mae": 0.026515073453386627,
+        "gradient_mae": 0.10150722890264459,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": -49.0
+      },
+      "scores": {
+        "psnr": 26.30105369115305,
+        "ssim": 0.8751185381854022,
+        "lpips": 0.18102715619736248,
+        "color_mae": 0.029980068405469257,
+        "edge_mae": 0.04209683431933323,
+        "gradient_mae": 0.05893122798038854,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 234.0
+      },
+      "n_scored": 18,
+      "data_dir": "data/downloads/MipNeRF360/bonsai"
+    },
+    {
+      "name": "ours_counter",
+      "ref": "ours_counter",
+      "W": 0.0,
+      "delta": {
+        "psnr": 0.0,
+        "ssim": 0.0,
+        "lpips": 0.0,
+        "color_mae": 0.0,
+        "edge_mae": 0.0,
+        "gradient_mae": 0.0,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 25.346519241558443,
+        "ssim": 0.8418020394113328,
+        "lpips": 0.2059784690539042,
+        "color_mae": 0.029310219238201776,
+        "edge_mae": 0.04974345068136851,
+        "gradient_mae": 0.07520810390512149,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 196.0
+      },
+      "n_scored": 15,
+      "data_dir": "data/downloads/MipNeRF360/counter"
+    },
+    {
+      "name": "ours_bonsai",
+      "ref": "ours_bonsai",
+      "W": 0.0,
+      "delta": {
+        "psnr": 0.0,
+        "ssim": 0.0,
+        "lpips": 0.0,
+        "color_mae": 0.0,
+        "edge_mae": 0.0,
+        "gradient_mae": 0.0,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": 0.0
+      },
+      "scores": {
+        "psnr": 26.30105369115305,
+        "ssim": 0.8751185381854022,
+        "lpips": 0.18102715619736248,
+        "color_mae": 0.029980068405469257,
+        "edge_mae": 0.04209683431933323,
+        "gradient_mae": 0.05893122798038854,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 234.0
+      },
+      "n_scored": 18,
+      "data_dir": "data/downloads/MipNeRF360/bonsai"
+    },
+    {
+      "name": "ours_3scene_avg",
+      "ref": "ours_3scene_avg",
+      "W": 1.2032300528593276,
+      "delta": {
+        "psnr": 1.2032438870411788,
+        "ssim": 0.08607658640837967,
+        "lpips": 0.041076158263065154,
+        "color_mae": 0.004607425671484731,
+        "edge_mae": 0.011387229938473964,
+        "gradient_mae": 0.0392613682757925,
+        "near_duplicate_fraction": 0.0,
+        "requires_precomputed_poses": 0.0,
+        "num_anchors": 0.0,
+        "num_keyframes": -29.0
+      },
+      "scores": {
+        "color_mae": 0.029980068405469257,
+        "edge_mae": 0.04209683431933323,
+        "gradient_mae": 0.058931227980388544,
+        "lpips": 0.1810271561973625,
+        "near_duplicate_fraction": 0.0,
+        "num_anchors": 1.0,
+        "num_keyframes": 234.0,
+        "psnr": 26.301053691153054,
+        "requires_precomputed_poses": 0.0,
+        "ssim": 0.8751185381854022
+      },
+      "n_scored": null,
+      "data_dir": null
+    }
+  ],
+  "scene_mean_vs_ref_3scene_avg": {
+    "scenes": [
+      "bonsai",
+      "counter",
+      "garden"
+    ],
+    "missing": [],
+    "W": 0.9016085144332334,
+    "delta": {
+      "psnr": 0.8850657371763084,
+      "ssim": 0.07497108681702314,
+      "lpips": 0.032759053977551245,
+      "color_mae": 0.004830708727240559,
+      "edge_mae": 0.008838357817795545,
+      "gradient_mae": 0.033835742967548196,
+      "near_duplicate_fraction": 0.0,
+      "requires_precomputed_poses": 0.0,
+      "num_anchors": 0.0,
+      "num_keyframes": -16.333333333333343
+    },
+    "scores": {
+      "requires_precomputed_poses": 0.0,
+      "num_keyframes": 221.33333333333334,
+      "lpips": 0.18934426048287642,
+      "num_anchors": 1.0,
+      "near_duplicate_fraction": 0.0,
+      "color_mae": 0.02975678534971343,
+      "gradient_mae": 0.06435685328863285,
+      "psnr": 25.982875541288184,
+      "ssim": 0.8640130385940457,
+      "edge_mae": 0.04464570644001165
+    }
+  }
+}
