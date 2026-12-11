@@ -1,0 +1,75 @@
+run_method run garden rc=1 time=742s
+�███████▌| 177/185 [11:39<00:31,  3.95s/it, [36mFocal:934.3,[36mKeyframes:177[0m,[36mGaussians:268343[0m,[36mAnchors:1[0m]
+Traceback (most recent call last):
+  File "/home/user/redteam/common/otf_run.py", line 65, in <module>
+    runpy.run_path(os.path.join(method_dir, "train.py"), run_name="__main__")
+  File "/usr/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/usr/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/user/method/on-the-fly-nvs/train.py", line 273, in <module>
+    scene_model.optimization_loop(args.num_iterations)
+  File "/home/user/method/on-the-fly-nvs/scene/scene_model.py", line 337, in optimization_loop
+    self.optimization_step()
+  File "/home/user/method/on-the-fly-nvs/scene/scene_model.py", line 285, in optimization_step
+    render_pkg = self.render_from_id(
+  File "/home/user/method/on-the-fly-nvs/scene/scene_model.py", line 461, in render_from_id
+    render_pkg = self.render(width, height, view_matrix, scaling_modifier, bg)
+  File "/home/user/method/on-the-fly-nvs/scene/scene_model.py", line 524, in render
+    color, invdepth, mainGaussID, radii = rasterizer(
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/diff_gaussian_rasterization/__init__.py", line 207, in forward
+    return rasterize_gaussians(
+  File "/usr/local/lib/python3.10/dist-packages/diff_gaussian_rasterization/__init__.py", line 34, in rasterize_gaussians
+    return _RasterizeGaussians.apply(
+  File "/usr/local/lib/python3.10/dist-packages/torch/autograd/function.py", line 575, in apply
+    return super().apply(*args, **kwargs)  # type: ignore[misc]
+  File "/usr/local/lib/python3.10/dist-packages/diff_gaussian_rasterization/__init__.py", line 90, in forward
+    num_rendered, num_buckets, color, invdepth, mainGaussID, radii, geomBuffer, binningBuffer, imgBuffer, sampleBuffer = _C.rasterize_gaussians(*args)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 52.36 GiB. GPU 0 has a total capacity of 139.81 GiB of which 52.22 GiB is free. Including non-PyTorch memory, this process has 87.59 GiB memory in use. Of the allocated memory 23.32 GiB is allocated by PyTorch, with 556.62 MiB allocated in private pools (e.g., CUDA Graphs), and 62.89 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+run_method run counter rc=0 time=715s
+run_method run bonsai rc=1 time=49s
+nchors:1[0m]  4%|▍         | 12/292 [00:04<01:39,  2.82it/s, [36mFocal:1568.7,[36mKeyframes:10[0m,[36mGaussians:26791[0m,[36mAnchors:1[0m]
+Traceback (most recent call last):
+  File "/home/user/redteam/common/otf_run.py", line 65, in <module>
+    runpy.run_path(os.path.join(method_dir, "train.py"), run_name="__main__")
+  File "/usr/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/usr/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/user/method/on-the-fly-nvs/train.py", line 273, in <module>
+    scene_model.optimization_loop(args.num_iterations)
+  File "/home/user/method/on-the-fly-nvs/scene/scene_model.py", line 337, in optimization_loop
+    self.optimization_step()
+  File "/home/user/method/on-the-fly-nvs/scene/scene_model.py", line 285, in optimization_step
+    render_pkg = self.render_from_id(
+  File "/home/user/method/on-the-fly-nvs/scene/scene_model.py", line 461, in render_from_id
+    render_pkg = self.render(width, height, view_matrix, scaling_modifier, bg)
+  File "/home/user/method/on-the-fly-nvs/scene/scene_model.py", line 524, in render
+    color, invdepth, mainGaussID, radii = rasterizer(
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/diff_gaussian_rasterization/__init__.py", line 207, in forward
+    return rasterize_gaussians(
+  File "/usr/local/lib/python3.10/dist-packages/diff_gaussian_rasterization/__init__.py", line 34, in rasterize_gaussians
+    return _RasterizeGaussians.apply(
+  File "/usr/local/lib/python3.10/dist-packages/torch/autograd/function.py", line 575, in apply
+    return super().apply(*args, **kwargs)  # type: ignore[misc]
+  File "/usr/local/lib/python3.10/dist-packages/diff_gaussian_rasterization/__init__.py", line 90, in forward
+    num_rendered, num_buckets, color, invdepth, mainGaussID, radii, geomBuffer, binningBuffer, imgBuffer, sampleBuffer = _C.rasterize_gaussians(*args)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 8.51 GiB. GPU 0 has a total capacity of 139.81 GiB of which 8.32 GiB is free. Including non-PyTorch memory, this process has 14.40 GiB memory in use. Of the allocated memory 4.72 GiB is allocated by PyTorch, with 556.62 MiB allocated in private pools (e.g., CUDA Graphs), and 8.30 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+WARNING: missing output /home/user/redteam/variant_weaker_no_sampling/out/run/ours
+WARNING: missing output /home/user/redteam/variant_weaker_no_sampling/out/run/ours_bonsai
+== variant_weaker_no_sampling (rc=0)
+run: variant_weaker_no_sampling
+3-scene mean over ['counter'] (missing ['bonsai', 'garden']): PSNR 14.53 (ref 25.098, d -10.56) SSIM 0.5611 (d -0.2279) LPIPS 0.8239 (d -0.6018) near_dup 0 poses 0 W -10.92
+  ours_counter vs ref ours_counter: n=15 psnr=14.53 ssim=0.5611 lpips=0.8239 color_mae=0.1367 edge_mae=0.156 gradient_mae=0.1363 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=195 | W=-11.22

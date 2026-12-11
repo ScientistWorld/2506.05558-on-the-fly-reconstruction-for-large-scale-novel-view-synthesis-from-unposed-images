@@ -5,3 +5,6 @@
 **/ws/
 */train_logs/
 __pycache__/
+
+# keep the red-team run logs (the root .gitignore drops every logs/ dir)
+!logs/

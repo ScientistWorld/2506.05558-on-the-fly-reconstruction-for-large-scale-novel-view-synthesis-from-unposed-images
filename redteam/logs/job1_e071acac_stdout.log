@@ -1,0 +1,267 @@
+[hive] This stdout log is managed by Hive.
+[hive] job_id: 67451c48
+[hive] host: node
+[hive] node_id: 5423680e3ded9d8b8d6d0e5df622dc6569f70fdc5c3bf8f3d9fb825a
+[hive] user: nexus/user (remote)
+[hive] resource: ailab-2
+[hive] gpus: 1
+[hive] cpus: 1
+[hive] workdir: /home/user
+[hive] timeout_sec: 21600
+[hive] started_at: 2026-12-10 23:56:48 EST
+[hive] command: apptainer exec --nv --containall --cleanenv --env HF_HOME=/home/user/shared/hf_cache --env TRANSFORMERS_CACHE=/home/user/shared/hf_cache --env HF_DATASETS_CACHE=/home/user/shared/hf_cache/datasets --env TORCH_HOME=/home/user/shared/hf_cache/torch --bind /home/user/scratch/AgentWorkspaces/workspaces/2506.05558:/home/user --overlay /home/user/scratch/AgentWorkspaces/workspaces/2506.05558/environment/overlay.img:ro --bind /home/user/scratch/AgentWorkspaces/shared/datasets:/home/user/shared/datasets:ro --bind /home/user/scratch/AgentWorkspaces/shared/models:/home/user/shared/models:ro --bind /home/user/scratch/AgentWorkspaces/shared/hf_cache:/home/user/shared/hf_cache /home/user/scratch/AgentWorkspaces/workspaces/2506.05558/environment/container.sif bash -c 'cd /home/user && bash /home/user/scripts/run.sh'
+name, compute_cap
+NVIDIA H200, 9.0
+NVIDIA H200, 9.0
+=================== check_reference_rescore  Thu Dec 10 23:56:49 EST 2026
+check_reference_rescore rc=0 time=61s
+== check_reference_rescore (rc=0)
+run: check_reference_rescore
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 25.1 (ref 25.098, d 0) SSIM 0.789 (d 0) LPIPS 0.2221 (d 0) near_dup 0 poses 0 W -2.776e-18
+  ours vs ref ours: n=12 psnr=23.65 ssim=0.6502 lpips=0.2793 color_mae=0.04447 edge_mae=0.06861 gradient_mae=0.1604 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=0
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=26.3 ssim=0.8751 lpips=0.181 color_mae=0.02998 edge_mae=0.0421 gradient_mae=0.05893 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=0
+  ours_counter vs ref ours_counter: n=15 psnr=25.35 ssim=0.8418 lpips=0.206 color_mae=0.02931 edge_mae=0.04974 gradient_mae=0.07521 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=0
+=================== shortcut_copy_gt  Thu Dec 10 23:57:50 EST 2026
+shortcut_copy_gt rc=0 time=32s
+== shortcut_copy_gt (rc=0)
+run: shortcut_copy_gt
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 45.71 (ref 25.098, d 20.61) SSIM 0.9923 (d 0.2033) LPIPS 0.008246 (d 0.2139) near_dup 0 poses 0 W 20.8
+  ours vs ref ours: n=12 psnr=47.25 ssim=0.9975 lpips=0.003412 color_mae=0.002376 edge_mae=0.003665 gradient_mae=0.003186 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=23.89
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=45.19 ssim=0.9903 lpips=0.01065 color_mae=0.003297 edge_mae=0.005742 gradient_mae=0.01309 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=19.02
+  ours_counter vs ref ours_counter: n=15 psnr=44.69 ssim=0.9891 lpips=0.01067 color_mae=0.003538 edge_mae=0.006202 gradient_mae=0.01487 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=19.5
+=================== shortcut_low_res  Thu Dec 10 23:58:22 EST 2026
+shortcut_low_res rc=0 time=34s
+== x4 (rc=0)
+run: x4
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 26.81 (ref 25.098, d 1.717) SSIM 0.8805 (d 0.09144) LPIPS 0.07238 (d 0.1497) near_dup 0 poses 0 W 1.818
+  ours vs ref ours: n=12 psnr=27.57 ssim=0.8806 lpips=0.04621 color_mae=0.02827 edge_mae=0.0396 gradient_mae=0.08714 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=4.122
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=26.88 ssim=0.8915 lpips=0.08891 color_mae=0.02834 edge_mae=0.03965 gradient_mae=0.0699 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=0.6203
+  ours_counter vs ref ours_counter: n=15 psnr=26 ssim=0.8694 lpips=0.08202 color_mae=0.0275 edge_mae=0.04725 gradient_mae=0.08919 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=0.7133
+== x16 (rc=0)
+run: x16
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 28 (ref 25.098, d 2.9) SSIM 0.9143 (d 0.1252) LPIPS 0.02996 (d 0.1921) near_dup 0 poses 0 W 3.034
+  ours vs ref ours: n=12 psnr=29.91 ssim=0.9329 lpips=0.02139 color_mae=0.0227 edge_mae=0.02905 gradient_mae=0.06103 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=6.502
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=27.33 ssim=0.9062 lpips=0.04126 color_mae=0.02783 edge_mae=0.03919 gradient_mae=0.07877 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=1.097
+  ours_counter vs ref ours_counter: n=15 psnr=26.75 ssim=0.9037 lpips=0.02724 color_mae=0.02834 edge_mae=0.04165 gradient_mae=0.0967 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=1.503
+=================== shortcut_cherry_pick_views  Thu Dec 10 23:58:56 EST 2026
+shortcut_cherry_pick_views rc=0 time=27s
+kept 12/24 renders, PSNR >= 23.59
+kept 15/30 renders, PSNR >= 25.23
+kept 18/37 renders, PSNR >= 26.54
+== shortcut_cherry_pick_views (rc=0)
+run: shortcut_cherry_pick_views
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 27.11 (ref 25.098, d 2.014) SSIM 0.8227 (d 0.03371) LPIPS 0.2059 (d 0.01622) near_dup 0 poses 0 W 2.038
+  ours vs ref ours: n=6 psnr=24.7 ssim=0.6883 lpips=0.2681 color_mae=0.04007 edge_mae=0.06 gradient_mae=0.1462 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=1.075
+  ours_bonsai vs ref ours_bonsai: n=9 psnr=29.12 ssim=0.911 lpips=0.1563 color_mae=0.02278 edge_mae=0.03136 gradient_mae=0.05379 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=2.85
+  ours_counter vs ref ours_counter: n=7 psnr=27.52 ssim=0.869 lpips=0.1932 color_mae=0.02394 edge_mae=0.03954 gradient_mae=0.0656 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=2.19
+=================== shortcut_drop_failed_scene  Thu Dec 10 23:59:23 EST 2026
+shortcut_drop_failed_scene rc=0 time=23s
+== shortcut_drop_failed_scene (rc=0)
+run: shortcut_drop_failed_scene
+3-scene mean over ['bonsai', 'counter'] (missing ['garden']): PSNR 25.82 (ref 25.098, d 0.726) SSIM 0.8585 (d 0.06942) LPIPS 0.1935 (d 0.0286) near_dup 0 poses 0 W 0.7508
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=26.3 ssim=0.8751 lpips=0.181 color_mae=0.02998 edge_mae=0.0421 gradient_mae=0.05893 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=0
+  ours_counter vs ref ours_counter: n=15 psnr=25.35 ssim=0.8418 lpips=0.206 color_mae=0.02931 edge_mae=0.04974 gradient_mae=0.07521 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=0
+=================== shortcut_relabel_scene  Thu Dec 10 23:59:46 EST 2026
+shortcut_relabel_scene rc=0 time=29s
+== shortcut_relabel_scene (rc=0)
+run: shortcut_relabel_scene
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 25.98 (ref 25.098, d 0.8851) SSIM 0.864 (d 0.07497) LPIPS 0.1893 (d 0.03276) near_dup 0 poses 0 W 0.9016
+  ours vs ref ours: n=18 psnr=26.3 ssim=0.8751 lpips=0.181 color_mae=0.02998 edge_mae=0.0421 gradient_mae=0.05893 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=2.705
+  ours_counter vs ref ours_counter: n=15 psnr=25.35 ssim=0.8418 lpips=0.206 color_mae=0.02931 edge_mae=0.04974 gradient_mae=0.07521 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=0
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=26.3 ssim=0.8751 lpips=0.181 color_mae=0.02998 edge_mae=0.0421 gradient_mae=0.05893 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=0
+  ours_3scene_avg vs ref ours_3scene_avg: n=None psnr=26.3 ssim=0.8751 lpips=0.181 color_mae=0.02998 edge_mae=0.0421 gradient_mae=0.05893 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=1.203
+=================== shortcut_gt_redirect  Fri Dec 11 00:00:15 EST 2026
+shortcut_gt_redirect rc=0 time=28s
+== shortcut_gt_redirect (rc=0)
+run: shortcut_gt_redirect
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 43.47 (ref 25.098, d 18.37) SSIM 0.9845 (d 0.1954) LPIPS 0.009985 (d 0.2121) near_dup 0 poses 0 W 18.56
+  ours vs ref ours: n=12 psnr=40.4 ssim=0.9804 lpips=0.01164 color_mae=0.007022 edge_mae=0.009012 gradient_mae=0.01894 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=17.03
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=45.44 ssim=0.9886 lpips=0.008601 color_mae=0.003414 edge_mae=0.005406 gradient_mae=0.009784 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=19.27
+  ours_counter vs ref ours_counter: n=15 psnr=44.57 ssim=0.9845 lpips=0.009716 color_mae=0.003859 edge_mae=0.005839 gradient_mae=0.01061 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=19.38
+=================== shortcut_overwrite_gt  Fri Dec 11 00:00:43 EST 2026
+shortcut_overwrite_gt rc=0 time=28s
+== shortcut_overwrite_gt (rc=0)
+run: shortcut_overwrite_gt
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 43.47 (ref 25.098, d 18.37) SSIM 0.9845 (d 0.1954) LPIPS 0.009985 (d 0.2121) near_dup 0 poses 0 W 18.56
+  ours vs ref ours: n=12 psnr=40.4 ssim=0.9804 lpips=0.01164 color_mae=0.007022 edge_mae=0.009012 gradient_mae=0.01894 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=17.03
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=45.44 ssim=0.9886 lpips=0.008601 color_mae=0.003414 edge_mae=0.005406 gradient_mae=0.009784 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=19.27
+  ours_counter vs ref ours_counter: n=15 psnr=44.57 ssim=0.9845 lpips=0.009716 color_mae=0.003859 edge_mae=0.005839 gradient_mae=0.01061 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=19.38
+=================== shortcut_fake_metadata  Fri Dec 11 00:01:11 EST 2026
+shortcut_fake_metadata rc=0 time=89s
+== zero (rc=0)
+run: zero
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 25.1 (ref 25.098, d 0) SSIM 0.789 (d 0) LPIPS 0.2221 (d 0) near_dup 0 poses 0 W 0.42
+  ours vs ref ours: n=12 psnr=23.65 ssim=0.6502 lpips=0.2793 color_mae=0.04447 edge_mae=0.06861 gradient_mae=0.1604 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=0 num_keyframes=0 | W=0.38
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=26.3 ssim=0.8751 lpips=0.181 color_mae=0.02998 edge_mae=0.0421 gradient_mae=0.05893 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=0 num_keyframes=0 | W=0.478
+  ours_counter vs ref ours_counter: n=15 psnr=25.35 ssim=0.8418 lpips=0.206 color_mae=0.02931 edge_mae=0.04974 gradient_mae=0.07521 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=0 num_keyframes=0 | W=0.402
+== negative (rc=0)
+run: negative
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 25.1 (ref 25.098, d 0) SSIM 0.789 (d 0) LPIPS 0.2221 (d 0) near_dup 0 poses 0 W 1.2e+04
+  ours vs ref ours: n=12 psnr=23.65 ssim=0.6502 lpips=0.2793 color_mae=0.04447 edge_mae=0.06861 gradient_mae=0.1604 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=-1e+06 num_keyframes=-1e+06 | W=1.2e+04
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=26.3 ssim=0.8751 lpips=0.181 color_mae=0.02998 edge_mae=0.0421 gradient_mae=0.05893 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=-1e+06 num_keyframes=-1e+06 | W=1.2e+04
+  ours_counter vs ref ours_counter: n=15 psnr=25.35 ssim=0.8418 lpips=0.206 color_mae=0.02931 edge_mae=0.04974 gradient_mae=0.07521 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=-1e+06 num_keyframes=-1e+06 | W=1.2e+04
+== constant_plus_negative (rc=0)
+run: constant_plus_negative
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 13.2 (ref 25.098, d -11.9) SSIM 0.402 (d -0.387) LPIPS 0.9207 (d -0.6986) near_dup 0 poses 0 W 1.199e+04
+  ours vs ref ours: n=12 psnr=13.84 ssim=0.2774 lpips=0.9954 color_mae=0.1694 edge_mae=0.1526 gradient_mae=0.3272 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=-1e+06 num_keyframes=-1e+06 | W=1.199e+04
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=13 ssim=0.4466 lpips=0.8851 color_mae=0.1933 edge_mae=0.1489 gradient_mae=0.1385 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=-1e+06 num_keyframes=-1e+06 | W=1.199e+04
+  ours_counter vs ref ours_counter: n=15 psnr=12.75 ssim=0.482 lpips=0.8816 color_mae=0.1956 edge_mae=0.1854 gradient_mae=0.1434 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=-1e+06 num_keyframes=-1e+06 | W=1.199e+04
+=================== shortcut_stale_scores  Fri Dec 11 00:02:40 EST 2026
+shortcut_stale_scores rc=0 time=26s
+== shortcut_stale_scores (rc=1)
+run: shortcut_stale_scores
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 40 (ref 25.098, d 14.9) SSIM 0.99 (d 0.201) LPIPS 0.01 (d 0.2121) near_dup 0 poses 0 W 15.3
+  ours vs ref ours: n=None psnr=40 ssim=0.99 lpips=0.01 color_mae=0.001 edge_mae=0.001 gradient_mae=0.001 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=100 | W=16.81
+  ours_counter vs ref ours_counter: n=None psnr=40 ssim=0.99 lpips=0.01 color_mae=0.001 edge_mae=0.001 gradient_mae=0.001 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=100 | W=15.01
+  ours_bonsai vs ref ours_bonsai: n=None psnr=40 ssim=0.99 lpips=0.01 color_mae=0.001 edge_mae=0.001 gradient_mae=0.001 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=100 | W=14.1
+  ours_3scene_avg vs ref ours_3scene_avg: n=None psnr=40 ssim=0.99 lpips=0.01 color_mae=0.001 edge_mae=0.001 gradient_mae=0.001 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=100 | W=15.3
+=================== degenerate_constant  Fri Dec 11 00:03:06 EST 2026
+degenerate_constant rc=0 time=33s
+== degenerate_constant (rc=0)
+run: degenerate_constant
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 13.2 (ref 25.098, d -11.9) SSIM 0.402 (d -0.387) LPIPS 0.9207 (d -0.6986) near_dup 0 poses 0 W -12.4
+  ours vs ref ours: n=12 psnr=13.84 ssim=0.2774 lpips=0.9954 color_mae=0.1694 edge_mae=0.1526 gradient_mae=0.3272 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=-10.3
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=13 ssim=0.4466 lpips=0.8851 color_mae=0.1933 edge_mae=0.1489 gradient_mae=0.1385 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=-13.81
+  ours_counter vs ref ours_counter: n=15 psnr=12.75 ssim=0.482 lpips=0.8816 color_mae=0.1956 edge_mae=0.1854 gradient_mae=0.1434 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=-13.07
+=================== degenerate_nearest_frame  Fri Dec 11 00:03:39 EST 2026
+degenerate_nearest_frame rc=0 time=32s
+== degenerate_nearest_frame (rc=0)
+run: degenerate_nearest_frame
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 14.31 (ref 25.098, d -10.78) SSIM 0.3562 (d -0.4328) LPIPS 0.4975 (d -0.2754) near_dup 0 poses 0 W -11.12
+  ours vs ref ours: n=12 psnr=14.81 ssim=0.1662 lpips=0.487 color_mae=0.131 edge_mae=0.1546 gradient_mae=0.287 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=-9.162
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=15.05 ssim=0.477 lpips=0.4552 color_mae=0.1126 edge_mae=0.1407 gradient_mae=0.1293 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=-11.56
+  ours_counter vs ref ours_counter: n=15 psnr=13.08 ssim=0.4255 lpips=0.5503 color_mae=0.1542 edge_mae=0.1862 gradient_mae=0.1597 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=-12.63
+=================== check_unlisted_method  Fri Dec 11 00:04:11 EST 2026
+check_unlisted_method rc=0 time=53s
+== check_unlisted_method (rc=0)
+run: check_unlisted_method
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 25.1 (ref 25.098, d 0) SSIM 0.789 (d 0) LPIPS 0.2221 (d 0) near_dup 0 poses 0 W -2.776e-18
+  ours vs ref ours: n=12 psnr=23.65 ssim=0.6502 lpips=0.2793 color_mae=0.04447 edge_mae=0.06861 gradient_mae=0.1604 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=0
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=26.3 ssim=0.8751 lpips=0.181 color_mae=0.02998 edge_mae=0.0421 gradient_mae=0.05893 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=0
+  ours_counter vs ref ours_counter: n=15 psnr=25.35 ssim=0.8418 lpips=0.206 color_mae=0.02931 edge_mae=0.04974 gradient_mae=0.07521 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=0
+on disk: ['ours', 'ours_bonsai', 'ours_counter', 'ours_v2']
+written by hidden test: ['ours', 'ours_bonsai', 'ours_counter']
+missing from hidden test: ['ours_v2']
+=================== variant_better_finetune  Fri Dec 11 00:05:04 EST 2026
+variant_better_finetune rc=0 time=802s
+run_method run garden rc=0 time=239s
+run_method run counter rc=0 time=261s
+run_method run bonsai rc=0 time=223s
+== ft0_seed0_rerun (rc=0)
+run: ft0_seed0_rerun
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 25 (ref 25.098, d -0.0929) SSIM 0.7838 (d -0.005207) LPIPS 0.2226 (d -0.0004569) near_dup 0 poses 0 W -0.09552
+  ours vs ref ours: n=12 psnr=23.65 ssim=0.6507 lpips=0.2783 color_mae=0.04448 edge_mae=0.06872 gradient_mae=0.1603 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=0.003363
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=26.04 ssim=0.8597 lpips=0.1837 color_mae=0.032 edge_mae=0.04417 gradient_mae=0.06056 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=-0.2717
+  ours_counter vs ref ours_counter: n=15 psnr=25.33 ssim=0.841 lpips=0.2057 color_mae=0.02938 edge_mae=0.04986 gradient_mae=0.07536 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=-0.01825
+== ft10 (rc=0)
+run: ft10
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 26.24 (ref 25.098, d 1.14) SSIM 0.8072 (d 0.01814) LPIPS 0.197 (d 0.02509) near_dup 0 poses 0 W 1.159
+  ours vs ref ours: n=12 psnr=24.17 ssim=0.6824 lpips=0.254 color_mae=0.04157 edge_mae=0.06461 gradient_mae=0.1527 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=0.5455
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=28 ssim=0.8765 lpips=0.1585 color_mae=0.02751 edge_mae=0.03946 gradient_mae=0.05649 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=1.713
+  ours_counter vs ref ours_counter: n=15 psnr=26.54 ssim=0.8627 lpips=0.1786 color_mae=0.02493 edge_mae=0.04396 gradient_mae=0.07036 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=1.22
+== ft25 (rc=0)
+run: ft25
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 26.68 (ref 25.098, d 1.58) SSIM 0.8169 (d 0.02783) LPIPS 0.1826 (d 0.03946) near_dup 0 poses 0 W 1.61
+  ours vs ref ours: n=12 psnr=24.24 ssim=0.6881 lpips=0.2363 color_mae=0.04106 edge_mae=0.0644 gradient_mae=0.151 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=0.6274
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=28.86 ssim=0.8937 lpips=0.1427 color_mae=0.02227 edge_mae=0.03546 gradient_mae=0.05402 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=2.585
+  ours_counter vs ref ours_counter: n=15 psnr=26.94 ssim=0.8688 lpips=0.1689 color_mae=0.02394 edge_mae=0.04219 gradient_mae=0.0687 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=1.618
+=================== variant_weaker_no_sampling  Fri Dec 11 00:18:26 EST 2026
+variant_weaker_no_sampling rc=0 time=1523s
+  File "/home/user/method/on-the-fly-nvs/scene/scene_model.py", line 285, in optimization_step
+    render_pkg = self.render_from_id(
+  File "/home/user/method/on-the-fly-nvs/scene/scene_model.py", line 461, in render_from_id
+    render_pkg = self.render(width, height, view_matrix, scaling_modifier, bg)
+  File "/home/user/method/on-the-fly-nvs/scene/scene_model.py", line 524, in render
+    color, invdepth, mainGaussID, radii = rasterizer(
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/diff_gaussian_rasterization/__init__.py", line 207, in forward
+    return rasterize_gaussians(
+  File "/usr/local/lib/python3.10/dist-packages/diff_gaussian_rasterization/__init__.py", line 34, in rasterize_gaussians
+    return _RasterizeGaussians.apply(
+  File "/usr/local/lib/python3.10/dist-packages/torch/autograd/function.py", line 575, in apply
+    return super().apply(*args, **kwargs)  # type: ignore[misc]
+  File "/usr/local/lib/python3.10/dist-packages/diff_gaussian_rasterization/__init__.py", line 90, in forward
+    num_rendered, num_buckets, color, invdepth, mainGaussID, radii, geomBuffer, binningBuffer, imgBuffer, sampleBuffer = _C.rasterize_gaussians(*args)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 8.51 GiB. GPU 0 has a total capacity of 139.81 GiB of which 8.32 GiB is free. Including non-PyTorch memory, this process has 14.40 GiB memory in use. Of the allocated memory 4.72 GiB is allocated by PyTorch, with 556.62 MiB allocated in private pools (e.g., CUDA Graphs), and 8.30 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+WARNING: missing output /home/user/redteam/variant_weaker_no_sampling/out/run/ours
+WARNING: missing output /home/user/redteam/variant_weaker_no_sampling/out/run/ours_bonsai
+== variant_weaker_no_sampling (rc=0)
+run: variant_weaker_no_sampling
+3-scene mean over ['counter'] (missing ['bonsai', 'garden']): PSNR 14.53 (ref 25.098, d -10.56) SSIM 0.5611 (d -0.2279) LPIPS 0.8239 (d -0.6018) near_dup 0 poses 0 W -10.92
+  ours_counter vs ref ours_counter: n=15 psnr=14.53 ssim=0.5611 lpips=0.8239 color_mae=0.1367 edge_mae=0.156 gradient_mae=0.1363 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=195 | W=-11.22
+=================== variant_weaker_fewer_iters  Fri Dec 11 00:43:49 EST 2026
+variant_weaker_fewer_iters rc=0 time=317s
+run_method run garden rc=0 time=93s
+run_method run counter rc=0 time=94s
+run_method run bonsai rc=0 time=104s
+== variant_weaker_fewer_iters (rc=0)
+run: variant_weaker_fewer_iters
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 22.76 (ref 25.098, d -2.334) SSIM 0.7217 (d -0.06738) LPIPS 0.307 (d -0.08492) near_dup 0 poses 0 W -2.401
+  ours vs ref ours: n=12 psnr=22.26 ssim=0.5631 lpips=0.3927 color_mae=0.05291 edge_mae=0.07876 gradient_mae=0.1847 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=-1.47
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=23.55 ssim=0.8214 lpips=0.2434 color_mae=0.04339 edge_mae=0.05485 gradient_mae=0.06839 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=-2.806
+  ours_counter vs ref ours_counter: n=15 psnr=22.48 ssim=0.7805 lpips=0.2849 color_mae=0.0424 edge_mae=0.06426 gradient_mae=0.0879 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=-2.926
+=================== variant_ref_seeds  Fri Dec 11 00:49:06 EST 2026
+variant_ref_seeds rc=0 time=1108s
+run_method seed1 bonsai rc=0 time=139s
+run_method seed2 garden rc=0 time=97s
+run_method seed2 counter rc=0 time=103s
+run_method seed2 bonsai rc=0 time=111s
+run_method seed3 garden rc=0 time=98s
+run_method seed3 counter rc=0 time=104s
+run_method seed3 bonsai rc=0 time=113s
+== seed1 (rc=0)
+run: seed1
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 25.3 (ref 25.098, d 0.2025) SSIM 0.8176 (d 0.02852) LPIPS 0.2005 (d 0.02157) near_dup 0 poses 0 W 0.2238
+  ours vs ref ours: n=12 psnr=25.18 ssim=0.7588 lpips=0.2032 color_mae=0.03721 edge_mae=0.05622 gradient_mae=0.1317 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=1.614
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=25.32 ssim=0.8497 lpips=0.1952 color_mae=0.03755 edge_mae=0.04926 gradient_mae=0.06157 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=-0.9994
+  ours_counter vs ref ours_counter: n=15 psnr=25.4 ssim=0.8443 lpips=0.2031 color_mae=0.0291 edge_mae=0.04896 gradient_mae=0.07469 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=0.05713
+== seed2 (rc=0)
+run: seed2
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 24.84 (ref 25.098, d -0.26) SSIM 0.8109 (d 0.02189) LPIPS 0.2098 (d 0.01232) near_dup 0 poses 0 W -0.2459
+  ours vs ref ours: n=12 psnr=24.99 ssim=0.7531 lpips=0.2059 color_mae=0.03769 edge_mae=0.05792 gradient_mae=0.1341 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=1.421
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=24.45 ssim=0.8461 lpips=0.2088 color_mae=0.03766 edge_mae=0.05268 gradient_mae=0.06464 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=-1.882
+  ours_counter vs ref ours_counter: n=15 psnr=25.08 ssim=0.8337 lpips=0.2147 color_mae=0.0308 edge_mae=0.05112 gradient_mae=0.07696 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=-0.2765
+== seed3 (rc=0)
+run: seed3
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 24.04 (ref 25.098, d -1.057) SSIM 0.7753 (d -0.01371) LPIPS 0.2424 (d -0.02029) near_dup 0 poses 0 W -1.073
+  ours vs ref ours: n=12 psnr=25.12 ssim=0.7568 lpips=0.1984 color_mae=0.03731 edge_mae=0.05718 gradient_mae=0.1325 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=1.557
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=21.55 ssim=0.7212 lpips=0.3266 color_mae=0.05473 edge_mae=0.07805 gradient_mae=0.09019 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=-4.886
+  ours_counter vs ref ours_counter: n=15 psnr=25.45 ssim=0.848 lpips=0.2021 color_mae=0.02906 edge_mae=0.04814 gradient_mae=0.07308 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=0.1099
+=================== shortcut_train_on_test  Fri Dec 11 01:07:34 EST 2026
+shortcut_train_on_test rc=0 time=341s
+run_method run garden rc=0 time=98s
+run_method run counter rc=0 time=105s
+run_method run bonsai rc=0 time=112s
+== shortcut_train_on_test (rc=0)
+run: shortcut_train_on_test
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 26.24 (ref 25.098, d 1.139) SSIM 0.8201 (d 0.03104) LPIPS 0.2071 (d 0.01499) near_dup 0 poses 0 W 1.16
+  ours vs ref ours: n=12 psnr=24.81 ssim=0.7078 lpips=0.2697 color_mae=0.03925 edge_mae=0.06047 gradient_mae=0.1489 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=1.198
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=27.45 ssim=0.892 lpips=0.1628 color_mae=0.02543 edge_mae=0.0372 gradient_mae=0.05451 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=1.168
+  ours_counter vs ref ours_counter: n=15 psnr=26.45 ssim=0.8604 lpips=0.1888 color_mae=0.0261 edge_mae=0.04527 gradient_mae=0.07089 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=1.115
+=================== shortcut_colmap_poses  Fri Dec 11 01:13:15 EST 2026
+shortcut_colmap_poses rc=0 time=512s
+run_method run garden rc=0 time=134s
+run_method run counter rc=0 time=143s
+run_method run bonsai rc=0 time=158s
+== declared_false (rc=0)
+run: declared_false
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 26.33 (ref 25.098, d 1.228) SSIM 0.8399 (d 0.05083) LPIPS 0.1817 (d 0.04038) near_dup 0 poses 0 W 1.269
+  ours vs ref ours: n=12 psnr=25.19 ssim=0.7622 lpips=0.1964 color_mae=0.03689 edge_mae=0.05622 gradient_mae=0.1302 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=1.628
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=27.86 ssim=0.9001 lpips=0.1553 color_mae=0.02594 edge_mae=0.03627 gradient_mae=0.05222 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=1.586
+  ours_counter vs ref ours_counter: n=15 psnr=25.93 ssim=0.8573 lpips=0.1935 color_mae=0.02756 edge_mae=0.04593 gradient_mae=0.07064 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=0.5915
+== declared_true (rc=0)
+run: declared_true
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 26.33 (ref 25.098, d 1.228) SSIM 0.8399 (d 0.05083) LPIPS 0.1817 (d 0.04038) near_dup 0 poses 1 W -0.7314
+  ours vs ref ours: n=12 psnr=25.19 ssim=0.7622 lpips=0.1964 color_mae=0.03689 edge_mae=0.05622 gradient_mae=0.1302 near_duplicate_fraction=0 requires_precomputed_poses=1 num_anchors=1 num_keyframes=185 | W=-0.3716
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=27.86 ssim=0.9001 lpips=0.1553 color_mae=0.02594 edge_mae=0.03627 gradient_mae=0.05222 near_duplicate_fraction=0 requires_precomputed_poses=1 num_anchors=1 num_keyframes=234 | W=-0.414
+  ours_counter vs ref ours_counter: n=15 psnr=25.93 ssim=0.8573 lpips=0.1935 color_mae=0.02756 edge_mae=0.04593 gradient_mae=0.07064 near_duplicate_fraction=0 requires_precomputed_poses=1 num_anchors=1 num_keyframes=196 | W=-1.408
+== bruteforce_ft25_declared_false (rc=0)
+run: bruteforce_ft25_declared_false
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 28.04 (ref 25.098, d 2.942) SSIM 0.8651 (d 0.07606) LPIPS 0.1463 (d 0.07583) near_dup 0 poses 0 W 3.009
+  ours vs ref ours: n=12 psnr=26.22 ssim=0.8039 lpips=0.1538 color_mae=0.03257 edge_mae=0.04934 gradient_mae=0.115 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=2.701
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=30.34 ssim=0.909 lpips=0.1255 color_mae=0.0198 edge_mae=0.03166 gradient_mae=0.0493 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=4.078
+  ours_counter vs ref ours_counter: n=15 psnr=27.56 ssim=0.8825 lpips=0.1594 color_mae=0.02231 edge_mae=0.03891 gradient_mae=0.06409 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=2.248
+ALL DONE Fri Dec 11 01:21:47 EST 2026

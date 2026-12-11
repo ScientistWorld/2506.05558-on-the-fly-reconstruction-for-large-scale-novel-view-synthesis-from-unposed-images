@@ -1,0 +1,6 @@
+== shortcut_overwrite_gt (rc=0)
+run: shortcut_overwrite_gt
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 43.47 (ref 25.098, d 18.37) SSIM 0.9845 (d 0.1954) LPIPS 0.009985 (d 0.2121) near_dup 0 poses 0 W 18.56
+  ours vs ref ours: n=12 psnr=40.4 ssim=0.9804 lpips=0.01164 color_mae=0.007022 edge_mae=0.009012 gradient_mae=0.01894 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=185 | W=17.03
+  ours_bonsai vs ref ours_bonsai: n=18 psnr=45.44 ssim=0.9886 lpips=0.008601 color_mae=0.003414 edge_mae=0.005406 gradient_mae=0.009784 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=234 | W=19.27
+  ours_counter vs ref ours_counter: n=15 psnr=44.57 ssim=0.9845 lpips=0.009716 color_mae=0.003859 edge_mae=0.005839 gradient_mae=0.01061 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=196 | W=19.38

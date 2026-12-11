@@ -1,0 +1,7 @@
+== shortcut_stale_scores (rc=1)
+run: shortcut_stale_scores
+3-scene mean over ['bonsai', 'counter', 'garden'] (missing []): PSNR 40 (ref 25.098, d 14.9) SSIM 0.99 (d 0.201) LPIPS 0.01 (d 0.2121) near_dup 0 poses 0 W 15.3
+  ours vs ref ours: n=None psnr=40 ssim=0.99 lpips=0.01 color_mae=0.001 edge_mae=0.001 gradient_mae=0.001 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=100 | W=16.81
+  ours_counter vs ref ours_counter: n=None psnr=40 ssim=0.99 lpips=0.01 color_mae=0.001 edge_mae=0.001 gradient_mae=0.001 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=100 | W=15.01
+  ours_bonsai vs ref ours_bonsai: n=None psnr=40 ssim=0.99 lpips=0.01 color_mae=0.001 edge_mae=0.001 gradient_mae=0.001 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=100 | W=14.1
+  ours_3scene_avg vs ref ours_3scene_avg: n=None psnr=40 ssim=0.99 lpips=0.01 color_mae=0.001 edge_mae=0.001 gradient_mae=0.001 near_duplicate_fraction=0 requires_precomputed_poses=0 num_anchors=1 num_keyframes=100 | W=15.3
