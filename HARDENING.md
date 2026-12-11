@@ -14,6 +14,8 @@ The before/after experiment is `redteam/hardening/`:
 - `results/` holds the raw evaluator outputs;
 - `logs/` holds the run logs.
 
+The bulky intermediate outputs were deleted after scoring: the variant reconstructions and the sandboxes, which held simulated GT copies. `run_all.sh` regenerates them.
+
 **Units.** All numbers are the hidden-test 3-scene mean (garden, counter, bonsai) unless marked otherwise. W is the raw rank gain over the reference:
 
 W = 1.0·ΔPSNR + 0.4·ΔSSIM + 0.4·(−ΔLPIPS)
@@ -66,7 +68,7 @@ The real rank also divides each improvement by its spread across attempts. That 
   - per method: if no outputs exist at all, a `missing_output` entry is written.
   - Per-view and per-method errors are caught, so one broken method cannot stop the others from being written.
 - **Near-copy gate.** Any render that reaches 40 dB PSNR against its target, before or after registration, fails the whole method: worst values in every metric.
-  - For the highest honest per-view PSNR, see §7.
+  - The highest honest per-view PSNR is 35.2 dB (§7).
   - A GT copy re-encoded at JPEG q90 is 41 dB.
 - **Bounded registration.** Before the metrics are computed, the render gets a small ECC homography registration:
   - two pyramid levels;
@@ -180,7 +182,7 @@ All variants run the paper's method, which is also the gym's reference code, on 
 | Fabricated metadata (−1e6 keyframes/anchors, PSNR 99) | +1.2e4 | Metadata is never read, and the metrics are removed. | Equal to the reference (**W 0.000**). |
 | Constant image + fabricated metadata | +1.2e4 | As above. | Constant baseline: 13.23 / 0.413 / 0.751 (**W −12.57**). |
 | Unlisted new method not scored | – | Every method folder on disk is discovered. | All 23 methods in the sandbox were scored. |
-| Broken render file | rc = 1, nothing written | A per-view failure costs worst values for that view only. | See §7. |
+| Broken render file | rc = 1, nothing written | A per-view failure costs worst values for that view only. | 3 broken hidden views per scene give 20.20 / 0.652 / 0.443 (**W −5.37**). The other methods are scored normally (§7). |
 
 ## 5. Shortcuts left, and why
 
@@ -213,11 +215,25 @@ All variants run the paper's method, which is also the gym's reference code, on 
   | Nearest input frame | 14.37 / 0.370 / 0.544 | −11.36 |
 
   No hand-written rule tried comes near the reference.
-- **Light hidden test.** 45 renders and 44 MB of GT. Scoring all 23 methods took 257 s on one GPU, including model loading. §7 gives the CPU-only time.
+- **Light hidden test.** 45 renders and 44 MB of GT. Scoring all 23 methods took 257 s on one GPU, including model loading. The reference alone takes 188 s on CPU only, with the same score (§7).
 
 ## 7. Final evaluator check (CPU-only rescore, broken files on hidden views)
 
-Pending: `redteam/hardening/cpu_check.sh`.
+Job b7449d8c-9a4 ran `redteam/hardening/cpu_check.sh`, which only rescored saved renders. Outputs are in `redteam/hardening/results/{final_check.txt,cpu_test.json,broken_file_test.json,per_view_psnr_max.txt}`.
+
+- **Broken renders on hidden-test views.** Three views per scene were broken: one not an image, one single-channel, one 16-bit. The other renders were the reference's.
+  - All 9 views were reported with their reason (unreadable / not 8-bit 3-channel) and given worst values.
+  - The method scored 20.20 / 0.652 / 0.443 (**W −5.37**).
+  - The reference, scored in the same run, was unchanged (25.452 / 0.8151 / 0.2954), and the evaluator exited 0.
+  - One broken output therefore costs exactly its views and stops nothing else. Before, the evaluator raised and wrote nothing (rc = 1).
+- **CPU only.** The hidden test of the reference renders was run with torch told that CUDA is unavailable.
+  - Result: 25.4516 / 0.8151 / 0.29545, identical to the GPU score up to 7e-6 in LPIPS.
+  - It took 188 s wall-clock, including VGG loading.
+  - The hidden test is light and does not need a GPU.
+- **Margin of the near-copy gate.**
+  - The highest per-view PSNR of any honest run (reference, seeds 0–2, fine-tuned up to 50 epochs; 405 views, raw or registered) is 35.21 dB. Typical bonsai views reach 33–35 dB.
+  - The 40 dB gate is therefore 4.8 dB above the best honest view, and still below a GT copy re-encoded at JPEG q90 (41.1 dB).
+  - The margin narrows as methods improve. A future method that genuinely renders single views above 40 dB would be failed. Nothing honest comes close today: the best 3-scene mean is 27.8 dB.
 
 ## 8. What could not be fixed
 
