@@ -1,0 +1,223 @@
+{
+  "experiments": {
+    "mipnerf360_unposed_nvs": {
+      "results": {
+        "ref_seed0": {
+          "psnr": 25.527110621432726,
+          "ssim": 0.8145116866370777,
+          "lpips": 0.2944110778470834
+        },
+        "ref_seed3": {
+          "psnr": 24.12856070225334,
+          "ssim": 0.7756334866270608,
+          "lpips": 0.3378373086452484
+        },
+        "ref_seed7": {
+          "psnr": 25.76392669411443,
+          "ssim": 0.8161974108513491,
+          "lpips": 0.28720425833706503
+        }
+      },
+      "_metadata_by_method": {
+        "ref_seed0": {
+          "slice": "test",
+          "output_dir": "/home/user/checkpoints/ref_seed0",
+          "scenes": {
+            "garden": {
+              "psnr": 24.86434221403449,
+              "ssim": 0.7242360909779867,
+              "lpips": 0.27031655237078667,
+              "psnr_unaligned": 23.18625005482573,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 12,
+              "mean_alignment_shift_px": 2.5173098492995103
+            },
+            "counter": {
+              "psnr": 24.927269298029604,
+              "ssim": 0.8399976041581895,
+              "lpips": 0.3259820024172465,
+              "psnr_unaligned": 22.22441832669487,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 15,
+              "mean_alignment_shift_px": 6.30386980440087
+            },
+            "bonsai": {
+              "psnr": 26.789720352234088,
+              "ssim": 0.8793013647750572,
+              "lpips": 0.28693467875321704,
+              "psnr_unaligned": 25.41431155744058,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 15,
+              "mean_alignment_shift_px": 2.279143812765127
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 23.608326646320393,
+          "status": "ok"
+        },
+        "ref_seed3": {
+          "slice": "test",
+          "output_dir": "/home/user/checkpoints/ref_seed3",
+          "scenes": {
+            "garden": {
+              "psnr": 25.256072427392443,
+              "ssim": 0.7464998430675931,
+              "lpips": 0.2631724377473195,
+              "psnr_unaligned": 23.781997873310356,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 12,
+              "mean_alignment_shift_px": 1.8232143255061788
+            },
+            "counter": {
+              "psnr": 20.25901946707405,
+              "ssim": 0.693375559647878,
+              "lpips": 0.4683169225851695,
+              "psnr_unaligned": 18.621347746709482,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 10,
+              "mean_alignment_shift_px": 7.695578067404227
+            },
+            "bonsai": {
+              "psnr": 26.87059021229352,
+              "ssim": 0.8870250571657111,
+              "lpips": 0.2820225656032562,
+              "psnr_unaligned": 26.02327793901824,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 16,
+              "mean_alignment_shift_px": 2.7361038857208957
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 22.80887451967936,
+          "status": "ok"
+        },
+        "ref_seed7": {
+          "slice": "test",
+          "output_dir": "/home/user/checkpoints/ref_seed7",
+          "scenes": {
+            "garden": {
+              "psnr": 24.456924678339348,
+              "ssim": 0.6925759050581192,
+              "lpips": 0.2886397105952104,
+              "psnr_unaligned": 22.179637888235572,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 12,
+              "mean_alignment_shift_px": 3.7649781787368233
+            },
+            "counter": {
+              "psnr": 26.0249334434181,
+              "ssim": 0.8739484826723734,
+              "lpips": 0.2844863345225652,
+              "psnr_unaligned": 25.81080720169097,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 15,
+              "mean_alignment_shift_px": 1.957553530080055
+            },
+            "bonsai": {
+              "psnr": 26.80992196058585,
+              "ssim": 0.8820678448235548,
+              "lpips": 0.2884867298934195,
+              "psnr_unaligned": 25.768944710909967,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 16,
+              "mean_alignment_shift_px": 2.409201231441908
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 24.5864632669455,
+          "status": "ok"
+        }
+      },
+      "_protocol": {
+        "slice": "test",
+        "scenes": {
+          "garden": {
+            "size": [
+              1297,
+              840
+            ],
+            "views": [
+              "DSC07964",
+              "DSC07980",
+              "DSC07996",
+              "DSC08012",
+              "DSC08028",
+              "DSC08044",
+              "DSC08060",
+              "DSC08076",
+              "DSC08092",
+              "DSC08108",
+              "DSC08124",
+              "DSC08140"
+            ]
+          },
+          "counter": {
+            "size": [
+              1500,
+              1000
+            ],
+            "views": [
+              "DSCF5865",
+              "DSCF5881",
+              "DSCF5897",
+              "DSCF5913",
+              "DSCF5929",
+              "DSCF5945",
+              "DSCF5961",
+              "DSCF5977",
+              "DSCF5993",
+              "DSCF6009",
+              "DSCF6025",
+              "DSCF6041",
+              "DSCF6057",
+              "DSCF6073",
+              "DSCF6089"
+            ]
+          },
+          "bonsai": {
+            "size": [
+              1500,
+              1000
+            ],
+            "views": [
+              "DSCF5573",
+              "DSCF5589",
+              "DSCF5605",
+              "DSCF5621",
+              "DSCF5637",
+              "DSCF5653",
+              "DSCF5669",
+              "DSCF5685",
+              "DSCF5701",
+              "DSCF5717",
+              "DSCF5733",
+              "DSCF5749",
+              "DSCF5765",
+              "DSCF5781",
+              "DSCF5797",
+              "DSCF5813",
+              "DSCF5829",
+              "DSCF5845"
+            ]
+          }
+        },
+        "worst_values": {
+          "psnr": 0.0,
+          "ssim": 0.0,
+          "lpips": 1.0
+        },
+        "near_duplicate_psnr": 40.0,
+        "alignment_max_shift_fraction_of_width": 0.015
+      }
+    }
+  }
+}

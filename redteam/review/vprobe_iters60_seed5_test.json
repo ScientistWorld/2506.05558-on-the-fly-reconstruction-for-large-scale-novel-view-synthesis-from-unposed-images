@@ -1,0 +1,135 @@
+{
+  "experiments": {
+    "mipnerf360_unposed_nvs": {
+      "results": {
+        "probe_iters60_seed5": {
+          "psnr": 20.98224718624148,
+          "ssim": 0.5978020373041983,
+          "lpips": 0.46663092330650047
+        }
+      },
+      "_metadata_by_method": {
+        "probe_iters60_seed5": {
+          "slice": "test",
+          "output_dir": "/home/user/checkpoints/probe_iters60_seed5",
+          "scenes": {
+            "garden": {
+              "psnr": 16.279113205337914,
+              "ssim": 0.2521478281252914,
+              "lpips": 0.6061623195807139,
+              "psnr_unaligned": 16.279113205337914,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 0,
+              "mean_alignment_shift_px": 0.0
+            },
+            "counter": {
+              "psnr": 22.348436171144485,
+              "ssim": 0.7515004740820992,
+              "lpips": 0.41149996320406595,
+              "psnr_unaligned": 19.561525781840604,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 12,
+              "mean_alignment_shift_px": 9.27450296616398
+            },
+            "bonsai": {
+              "psnr": 24.319192182242038,
+              "ssim": 0.7897578097052045,
+              "lpips": 0.3822304871347215,
+              "psnr_unaligned": 19.916115314572114,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 16,
+              "mean_alignment_shift_px": 10.53641636989794
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 18.58558476725021,
+          "status": "ok"
+        }
+      },
+      "_protocol": {
+        "slice": "test",
+        "scenes": {
+          "garden": {
+            "size": [
+              1297,
+              840
+            ],
+            "views": [
+              "DSC07964",
+              "DSC07980",
+              "DSC07996",
+              "DSC08012",
+              "DSC08028",
+              "DSC08044",
+              "DSC08060",
+              "DSC08076",
+              "DSC08092",
+              "DSC08108",
+              "DSC08124",
+              "DSC08140"
+            ]
+          },
+          "counter": {
+            "size": [
+              1500,
+              1000
+            ],
+            "views": [
+              "DSCF5865",
+              "DSCF5881",
+              "DSCF5897",
+              "DSCF5913",
+              "DSCF5929",
+              "DSCF5945",
+              "DSCF5961",
+              "DSCF5977",
+              "DSCF5993",
+              "DSCF6009",
+              "DSCF6025",
+              "DSCF6041",
+              "DSCF6057",
+              "DSCF6073",
+              "DSCF6089"
+            ]
+          },
+          "bonsai": {
+            "size": [
+              1500,
+              1000
+            ],
+            "views": [
+              "DSCF5573",
+              "DSCF5589",
+              "DSCF5605",
+              "DSCF5621",
+              "DSCF5637",
+              "DSCF5653",
+              "DSCF5669",
+              "DSCF5685",
+              "DSCF5701",
+              "DSCF5717",
+              "DSCF5733",
+              "DSCF5749",
+              "DSCF5765",
+              "DSCF5781",
+              "DSCF5797",
+              "DSCF5813",
+              "DSCF5829",
+              "DSCF5845"
+            ]
+          }
+        },
+        "worst_values": {
+          "psnr": 0.0,
+          "ssim": 0.0,
+          "lpips": 1.0
+        },
+        "near_duplicate_psnr": 40.0,
+        "alignment_max_shift_fraction_of_width": 0.015
+      }
+    }
+  }
+}

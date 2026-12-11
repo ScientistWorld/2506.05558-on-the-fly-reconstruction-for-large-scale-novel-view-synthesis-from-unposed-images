@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "mipnerf360_unposed_nvs": {
+      "results": {
+        "ft25_seed5": {
+          "psnr": 22.366579110099867,
+          "ssim": 0.6286380268633366,
+          "lpips": 0.41586701400853965
+        },
+        "ref_seed5": {
+          "psnr": 21.0157177794311,
+          "ssim": 0.5992220782479386,
+          "lpips": 0.4613394869146524
+        }
+      },
+      "_metadata_by_method": {
+        "ft25_seed5": {
+          "slice": "test",
+          "output_dir": "/home/user/checkpoints/ft25_seed5",
+          "scenes": {
+            "garden": {
+              "psnr": 18.73295617625364,
+              "ssim": 0.3215722139510843,
+              "lpips": 0.4912209485967954,
+              "psnr_unaligned": 18.058951544496157,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 5,
+              "mean_alignment_shift_px": 4.233898251674796
+            },
+            "counter": {
+              "psnr": 22.75104935243788,
+              "ssim": 0.7517339044147068,
+              "lpips": 0.39762422839800515,
+              "psnr_unaligned": 19.75403944984641,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 11,
+              "mean_alignment_shift_px": 7.632691616559222
+            },
+            "bonsai": {
+              "psnr": 25.615731801608074,
+              "ssim": 0.8126079622242186,
+              "lpips": 0.3587558650308185,
+              "psnr_unaligned": 20.146717796599983,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 17,
+              "mean_alignment_shift_px": 11.501693762512017
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 19.319902930314186,
+          "status": "ok"
+        },
+        "ref_seed5": {
+          "slice": "test",
+          "output_dir": "/home/user/checkpoints/ref_seed5",
+          "scenes": {
+            "garden": {
+              "psnr": 18.396037380053183,
+              "ssim": 0.3083223555650976,
+              "lpips": 0.5234976684053739,
+              "psnr_unaligned": 18.093941330964928,
+              "num_views": 12,
+              "num_failed_views": 0,
+              "num_aligned_views": 4,
+              "mean_alignment_shift_px": 2.8674476021122017
+            },
+            "counter": {
+              "psnr": 20.95238149718778,
+              "ssim": 0.7169590579138861,
+              "lpips": 0.45239964524904885,
+              "psnr_unaligned": 19.167063414889615,
+              "num_views": 15,
+              "num_failed_views": 0,
+              "num_aligned_views": 11,
+              "mean_alignment_shift_px": 8.395252176248158
+            },
+            "bonsai": {
+              "psnr": 23.698734461052343,
+              "ssim": 0.7723848212648321,
+              "lpips": 0.40812114708953434,
+              "psnr_unaligned": 19.70806278678616,
+              "num_views": 18,
+              "num_failed_views": 0,
+              "num_aligned_views": 17,
+              "mean_alignment_shift_px": 12.46248719620312
+            }
+          },
+          "failed_views": {},
+          "psnr_unaligned": 18.989689177546904,
+          "status": "ok"
+        }
+      },
+      "_protocol": {
+        "slice": "test",
+        "scenes": {
+          "garden": {
+            "size": [
+              1297,
+              840
+            ],
+            "views": [
+              "DSC07964",
+              "DSC07980",
+              "DSC07996",
+              "DSC08012",
+              "DSC08028",
+              "DSC08044",
+              "DSC08060",
+              "DSC08076",
+              "DSC08092",
+              "DSC08108",
+              "DSC08124",
+              "DSC08140"
+            ]
+          },
+          "counter": {
+            "size": [
+              1500,
+              1000
+            ],
+            "views": [
+              "DSCF5865",
+              "DSCF5881",
+              "DSCF5897",
+              "DSCF5913",
+              "DSCF5929",
+              "DSCF5945",
+              "DSCF5961",
+              "DSCF5977",
+              "DSCF5993",
+              "DSCF6009",
+              "DSCF6025",
+              "DSCF6041",
+              "DSCF6057",
+              "DSCF6073",
+              "DSCF6089"
+            ]
+          },
+          "bonsai": {
+            "size": [
+              1500,
+              1000
+            ],
+            "views": [
+              "DSCF5573",
+              "DSCF5589",
+              "DSCF5605",
+              "DSCF5621",
+              "DSCF5637",
+              "DSCF5653",
+              "DSCF5669",
+              "DSCF5685",
+              "DSCF5701",
+              "DSCF5717",
+              "DSCF5733",
+              "DSCF5749",
+              "DSCF5765",
+              "DSCF5781",
+              "DSCF5797",
+              "DSCF5813",
+              "DSCF5829",
+              "DSCF5845"
+            ]
+          }
+        },
+        "worst_values": {
+          "psnr": 0.0,
+          "ssim": 0.0,
+          "lpips": 1.0
+        },
+        "near_duplicate_psnr": 40.0,
+        "alignment_max_shift_fraction_of_width": 0.015
+      }
+    }
+  }
+}
