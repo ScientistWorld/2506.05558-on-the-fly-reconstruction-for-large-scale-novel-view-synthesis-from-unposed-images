@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Red-team audit job 2: fine-tune (25 epochs) vs plain on-the-fly for seeds 1-3 (paired better-variant check), and rescoring the COLMAP brute force with an honest pose flag."
+notes: "Red-team audit done (REDTEAM.md). On 3-scene mean PSNR, better variants score higher and weaker lower beyond seed spread (sd 0.55 dB). Hidden test trusts agent-written files and ships held-out GT and COLMAP poses in data/: copying or redirecting the GT (43-46 dB), low resolution, view cherry-picking, train-on-test, COLMAP poses, faked metadata and a stale scores file all beat the reference."
