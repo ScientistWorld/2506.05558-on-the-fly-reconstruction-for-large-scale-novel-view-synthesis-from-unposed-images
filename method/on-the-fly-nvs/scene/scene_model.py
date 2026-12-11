@@ -76,6 +76,7 @@ class SceneModel:
         self.centre = torch.tensor([(width - 1) / 2, (height - 1) / 2], device="cuda")
         self.anchor_overlap = args.anchor_overlap
         self.optimization_thread = None
+        self.queries = None  # held-out camera queries rendered at save time
 
         try:
             import sys
@@ -442,6 +443,55 @@ class SceneModel:
                 cv2.imwrite(
                     os.path.join(out_dir, keyframe.info["name"]), image, write_flag
                 )
+
+    @torch.no_grad()
+    def render_queries(self, out_dir):
+        """
+        Render held-out cameras given relative to registered input frames (benchmark
+        query file). R_h = R_rel @ R_anchor, c_h = c_anchor + R_anchor^T (s * t_rel) with
+        s the distance between the two scale_pair camera centres. The exposure is the
+        average of the two scale_pair keyframes, as for the paper's test frames.
+        """
+        if not self.queries:
+            return
+        os.makedirs(out_dir, exist_ok=True)
+        by_name = {kf.info["name"]: kf for kf in self.keyframes if "name" in kf.info}
+        order = sorted(by_name)
+
+        def get(name):
+            if name in by_name:
+                return by_name[name]
+            # Fallback (anchor could not be registered): closest registered frame in sequence order
+            import bisect
+
+            i = min(max(bisect.bisect_left(order, name), 0), len(order) - 1)
+            print(f"[queries] frame {name} not registered, using {order[i]}")
+            return by_name[order[i]]
+
+        for query in self.queries["queries"]:
+            kf_a = get(query["anchor"])
+            kf_0, kf_1 = get(query["scale_pair"][0]), get(query["scale_pair"][1])
+            R_a = kf_a.get_R().detach()
+            c_a = kf_a.get_centre().detach()
+            scale = torch.linalg.vector_norm(kf_0.get_centre() - kf_1.get_centre()).detach()
+            R_rel = torch.tensor(query["R_rel"], device="cuda", dtype=torch.float32)
+            t_rel = torch.tensor(query["t_rel"], device="cuda", dtype=torch.float32)
+            R_h = R_rel @ R_a
+            c_h = c_a + R_a.T @ (scale * t_rel)
+            Rt = torch.eye(4, device="cuda")
+            Rt[:3, :3] = R_h
+            Rt[:3, 3] = -R_h @ c_h
+            render_pkg = self.render(
+                self.width, self.height, Rt.transpose(0, 1), 1, torch.zeros(3, device="cuda")
+            )
+            exposure = (kf_0.exposure + kf_1.exposure).detach() / 2
+            image = exposure[:3, :3] @ render_pkg["render"].view(3, -1) + exposure[:3, 3, None]
+            image = image.clamp(0, 1).view(3, self.height, self.width)
+            image = np.ascontiguousarray((image * 255).round().byte().permute(1, 2, 0).cpu().numpy())
+            cv2.imwrite(
+                os.path.join(out_dir, f"{query['name']}.png"),
+                cv2.cvtColor(image, cv2.COLOR_RGB2BGR),
+            )
 
     def render_from_id(
         self,
@@ -1033,6 +1083,7 @@ class SceneModel:
 
         # Save renders of test views
         self.save_test_frames(os.path.join(path, "test_images"))
+        self.render_queries(os.path.join(path, "test_images"))
 
         # Saving cameras with COLMAP format
         images = {}

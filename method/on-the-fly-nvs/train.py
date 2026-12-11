@@ -33,11 +33,11 @@ from scene.scene_model import SceneModel
 from utils import align_mean_up_fwd, increment_runtime
 
 if __name__ == "__main__":
-    torch.random.manual_seed(0)
-    torch.cuda.manual_seed(0)
-    np.random.seed(0)
-
     args = get_args()
+
+    torch.random.manual_seed(args.seed)
+    torch.cuda.manual_seed(args.seed)
+    np.random.seed(args.seed)
 
     # Initialize dataloader
     if "://" in args.source_path:
@@ -64,6 +64,19 @@ if __name__ == "__main__":
     depth_estimator = MonoDepthEstimator(width, height)
     scene_model = SceneModel(width, height, args, matcher)
     detector = Detector(args.num_kpts, width, height)
+
+    # Held-out camera queries: their anchor frames must be registered so the
+    # held-out views can be placed relative to them (as the paper always
+    # registers its test frames).
+    forced_keyframes = set()
+    if args.queries:
+        import json
+
+        with open(args.queries) as f:
+            scene_model.queries = json.load(f)
+        for query in scene_model.queries["queries"]:
+            forced_keyframes.add(query["anchor"])
+            forced_keyframes.update(query["scale_pair"])
 
     # Initialize the viewer
     if args.viewer_mode in ["server", "local"]:
@@ -139,8 +152,9 @@ if __name__ == "__main__":
             dist.median() > min_displacement
             and len(curr_prev_matches.kpts) > args.min_num_inliers
         )
-        # Always add test frames so we estimate their poses
-        should_add_keyframe |= info["is_test"]
+        # Always add test frames and query anchors so we estimate their poses
+        is_forced = info["is_test"] or info.get("name") in forced_keyframes
+        should_add_keyframe |= is_forced
         increment_runtime(runtimes["Load"], start_time)
 
         if should_add_keyframe:
@@ -239,7 +253,7 @@ if __name__ == "__main__":
                 increment_runtime(runtimes["tri"], start_time)
                 start_time = time.time()
                 Rt = pose_initializer.initialize_incremental(
-                    prev_keyframes, desc_kpts, n_keyframes, info["is_test"], image
+                    prev_keyframes, desc_kpts, n_keyframes, is_forced, image
                 )
                 increment_runtime(runtimes["BAI"], start_time)
                 start_time = time.time()

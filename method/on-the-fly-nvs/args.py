@@ -33,6 +33,7 @@ def get_args():
                         help="Number of frames to skip from the dataset.")
     
     parser.add_argument('--sh_degree', default=3)
+    parser.add_argument('--seed', type=int, default=0, help="Random seed (torch, CUDA and numpy)")
 
     ## COLMAP options
     parser.add_argument('--eval_poses', action='store_true',
@@ -116,7 +117,9 @@ def get_args():
     ## Evaluation
     parser.add_argument('--test_hold', type=int, default=-1, 
                         help="Holdout for test set, will exclude every test_hold image from the Gaussian optimization and use them for testing. The test frames will still be used for training the pose. If set to -1, no keyframes will be excluded from training.")
-    parser.add_argument('--test_frequency', type=int, default=-1, 
+    parser.add_argument('--queries', type=str, default="",
+                        help="JSON file of held-out camera queries (benchmark data/queries/<scene>.json). The anchor frames of the queries are always registered as keyframes, and every saved model renders the queried views to <save path>/test_images/<name>.png.")
+    parser.add_argument('--test_frequency', type=int, default=-1,
                         help="Test and get metrics every test_frequency keyframes")
     parser.add_argument('--display_runtimes', action='store_true', 
                         help="Display runtimes for each step in the tqdm bar")

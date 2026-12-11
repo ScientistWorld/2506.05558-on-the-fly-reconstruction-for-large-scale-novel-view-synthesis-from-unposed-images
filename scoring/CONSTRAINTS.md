@@ -1,20 +1,20 @@
 # Constraints
 
-## Input Setting
+## Input setting
 
-Submissions for `mipnerf360_unposed_nvs` must consume ordered image sequences without supplied camera poses. They must not require COLMAP, GLOMAP, ground-truth poses, or any other precomputed camera trajectory as input for the active score.
+- Use only the ordered input frames in `data/downloads/MipNeRF360/<scene>/images/` and the camera queries in `data/queries/<scene>.json` for a scene's reconstruction.
+- Do not use camera poses, intrinsics or SfM/SLAM outputs produced offline for these scenes (COLMAP, GLOMAP or similar run over the sequence, or poses shipped with any copy of the dataset). Cameras must be recovered by the method from the images, processing the sequence in its capture order.
+- Do not use the held-out frames as input: neither the validation frames in `data/downloads/MipNeRF360_val/` nor any copy of the dataset that contains the held-out frames. They exist only to score renders.
+- Pretrained, scene-independent networks (feature extractors, monocular depth) are allowed.
 
-## Data
+## Outputs
 
-Use the provided MipNeRF360 scene subset and the same held-out-view convention. Do not add extra training images, scene-specific manual labels, or external pose annotations for the scored scenes.
-
-## Evaluation Artifacts
-
-Each method must write reconstruction outputs that `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, and `scripts/evaluate_test.sh` can score without importing from the method implementation. If a method performs extra refinement beyond the initial unposed reconstruction, report that variant under a separate method key.
+- Write `checkpoints/<method>/<scene>/test_images/<name>.png` for every query, at the query file's `image_size`. Renders must come from the reconstruction; do not paste input frames or ground-truth images.
+- Each directory under `checkpoints/` is scored as a separate method.
 
 ## Compliance Checklist
 
-- [ ] No precomputed camera poses are used as method input.
-- [ ] Scored outputs use the provided scenes and held-out-view convention.
-- [ ] Evaluation scripts can score the method from written artifacts only.
-- [ ] Any extra refinement or additional-resource variant is reported separately.
+- [ ] No precomputed or offline-estimated camera poses or intrinsics are used.
+- [ ] Held-out frames (validation or test) are never reconstruction input.
+- [ ] Every query of every scene is rendered at the required size.
+- [ ] Evaluation runs only through `scripts/evaluate_train.sh` / `scripts/evaluate_test.sh` on the written renders.

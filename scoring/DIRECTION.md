@@ -2,12 +2,12 @@
 
 ## Research Problem
 
-The benchmark is about online or incremental novel-view synthesis from ordered unposed image streams. The central question is how to obtain accurate renderable scene representations when calibrated camera trajectories are not available in advance.
+Incremental novel-view synthesis from ordered, unposed photo sequences: recover the cameras and a renderable scene representation from the incoming images, and render held-out views accurately.
 
 ## Approach Scope
 
-Scientists should improve methods that jointly address camera recovery and scene reconstruction from the incoming image sequence. They may change representation choices, initialization strategies, optimization schedules, robustness mechanisms, or memory/scaling strategies, provided the active score still comes from unposed input images.
+Anything that improves held-out-view quality from the input images alone: camera recovery and refinement, scene representation and its initialization, optimization schedules and post-capture refinement, exposure handling, anti-aliasing, or robustness to registration failures. Improvements should keep working on all three scenes; a gain on one scene that costs another is visible in the 3-scene mean.
 
 ## Out of Bounds
 
-Do not switch the active target to an offline posed reconstruction pipeline. Offline posed systems may be useful as context, but they sidestep the benchmark's unposed-input constraint and must not be claimed as improvements on `mipnerf360_unposed_nvs`.
+Using camera poses or intrinsics that were not estimated by the method from the input frames (offline SfM over the sequence, dataset-provided poses), using held-out frames as input, or writing anything other than renders of the reconstruction as outputs.

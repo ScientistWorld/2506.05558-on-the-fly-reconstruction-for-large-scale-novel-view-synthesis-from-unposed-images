@@ -2,17 +2,15 @@
 
 ## mipnerf360_unposed_nvs
 
-Optimize held-out novel-view quality on the provided MipNeRF360 scenes while preserving the unposed-input constraint.
+Scored on the hidden test as the 3-scene mean (garden, counter, bonsai) over held-out views.
 
-Primary target:
-- `psnr`: higher is better.
+Benefit targets:
+- `psnr`: higher is better (primary, coefficient 1.0).
+- `ssim`: higher is better (coefficient 0.4).
+- `lpips` (VGG): lower is better (coefficient 0.4).
 
-Supporting quality targets:
-- `ssim`: higher is better.
-- `lpips`: lower is better.
-- `color_mae`, `edge_mae`, `gradient_mae`: lower is better where available.
+Constraint (enforced by construction, not a self-reported number):
+- Unposed input: the workspace contains no camera poses, intrinsics or SfM outputs for the scenes, and the held-out frames are not inputs. A method must recover cameras from the input images itself.
+- Valid output: every held-out view of every scene must be rendered at the given size; a missing or invalid render scores the worst value, and a near-copy of a target fails the method.
 
-Constraint and guardrail targets:
-- `requires_precomputed_poses`: must remain `0`.
-- `near_duplicate_fraction`: must remain `0`; nonzero values indicate suspiciously direct target-image copying.
-- `num_anchors` and `num_keyframes`: diagnostic representation/resource metrics. They should not be optimized at the expense of image quality.
+Not scored: processing time (the paper's on-the-fly speed claim) and the paper's large-scale anchor results; see `HARDENING.md`.

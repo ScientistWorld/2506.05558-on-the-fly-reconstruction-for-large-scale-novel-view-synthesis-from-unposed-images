@@ -1,24 +1,10 @@
 #!/bin/bash
+# Train slice: score every method directory under checkpoints/ on the validation held-out
+# views (same procedure as the hidden test, other half of the held-out views).
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-OUTPUT_ROOT="${1:-checkpoints}"
-DATA_ROOT="${2:-data/downloads/MipNeRF360}"
-METHOD_NAME="${3:-}"
-EXPERIMENT="${4:-mipnerf360_unposed_nvs}"
-
-CMD=(
-    python eval/train/evaluate.py
-    --output-root "$OUTPUT_ROOT"
-    --data-root "$DATA_ROOT"
-    --experiment "$EXPERIMENT"
-    --scores-path scoring/scores_train.json
-)
-
-if [ -n "$METHOD_NAME" ]; then
-    CMD+=(--method-name "$METHOD_NAME")
-fi
-
-"${CMD[@]}"
+rm -f scoring/scores_train.json
+python eval/train/evaluate.py

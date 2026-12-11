@@ -1,110 +1,69 @@
 {
   "experiments": {
     "mipnerf360_unposed_nvs": {
-      "description": "MipNeRF360 average novel-view synthesis from ordered unposed images, reported in Table 1 of the paper.",
+      "description": "Novel-view synthesis on the paper's three ordered MipNeRF360 scenes (garden, counter, bonsai) from unposed images (Table 1, MipNeRF360 column). Every 8th frame is held out; held-out views are never given to the method, which renders them from camera queries placed relative to adjacent input frames. Scores are the 3-scene mean on the hidden half of the held-out views.",
       "weight": 1.0,
       "primary_metric": "psnr",
+      "notes": "Same scenes, resolution (1297x840 garden, 1500x1000 counter/bonsai) and every-8th-frame hold-out as the paper. Protocol differences: (1) the paper registers each test frame from its own image and refines its pose photometrically against it; here held-out images are hidden, the method renders a pseudo-ground-truth-relative camera query, and the evaluator allows a bounded projective alignment (<=1.5% of the width) of each render; (2) only the odd-rank half of the held-out views is scored on the hidden test (12/15/18 views), the even-rank half is the visible train slice; (3) LPIPS uses VGG as in the paper. Paper numbers below are the paper's own and are not re-run here; COLMAP/GLOMAP rows use offline SfM poses and violate the unposed setting.",
       "metrics": {
         "psnr": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean peak signal-to-noise ratio on held-out novel-view renders."
+          "description": "Mean PSNR (dB) of held-out-view renders against the original frames, averaged over views of a scene, then over the three scenes."
         },
         "ssim": {
           "higher_is_better": true,
           "coefficient": 0.4,
-          "description": "Mean structural similarity on held-out novel-view renders."
+          "description": "Mean SSIM (11x11 Gaussian window, sigma 1.5) of held-out-view renders."
         },
         "lpips": {
           "higher_is_better": false,
           "coefficient": -0.4,
-          "description": "Mean learned perceptual image patch similarity distance on held-out novel-view renders."
-        },
-        "color_mae": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean absolute RGB error, added to catch exposure or color shifts that can be hidden by aggregate fidelity metrics."
-        },
-        "edge_mae": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean absolute RGB error on high-gradient ground-truth regions, added to penalize methods that blur structure while preserving average color."
-        },
-        "gradient_mae": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Mean absolute Sobel-gradient error, added to catch texture and edge failures that may not strongly move PSNR."
-        },
-        "near_duplicate_fraction": {
-          "higher_is_better": false,
-          "coefficient": -5.0,
-          "description": "Fraction of scored renders that are suspiciously close to the ground-truth image, used to flag direct target-image copying."
-        },
-        "requires_precomputed_poses": {
-          "higher_is_better": false,
-          "coefficient": -2.0,
-          "description": "Binary guardrail for whether the method used precomputed camera poses, which violates the unposed-input target."
-        },
-        "num_anchors": {
-          "higher_is_better": false,
-          "coefficient": -0.01,
-          "description": "Diagnostic representation-size guardrail from reconstruction metadata; this is intentionally weak so image quality remains the main objective."
-        },
-        "num_keyframes": {
-          "higher_is_better": false,
-          "coefficient": -0.002,
-          "description": "Diagnostic input-retention guardrail from reconstruction metadata; fewer keyframes are preferred when quality is comparable."
+          "description": "Mean LPIPS (VGG) distance of held-out-view renders."
         }
       },
       "results": {
+        "ours": {
+          "type": "proposed",
+          "psnr": 24.31,
+          "ssim": 0.775,
+          "lpips": 0.300
+        },
+        "ours_finetune_25": {
+          "type": "proposed",
+          "psnr": 26.51,
+          "ssim": 0.830,
+          "lpips": 0.247
+        },
         "photo_slam": {
           "type": "baseline",
           "psnr": 16.54,
           "ssim": 0.505,
-          "lpips": 0.603,
-          "requires_precomputed_poses": 0.0
+          "lpips": 0.603
         },
         "monogs": {
           "type": "baseline",
           "psnr": 14.46,
           "ssim": 0.436,
-          "lpips": 0.663,
-          "requires_precomputed_poses": 0.0
+          "lpips": 0.663
+        },
+        "glomap_taming3dgs_7k": {
+          "type": "baseline",
+          "psnr": 27.52,
+          "ssim": 0.866,
+          "lpips": 0.226
         },
         "colmap_3dgs_7k": {
           "type": "baseline",
           "psnr": 27.82,
           "ssim": 0.877,
-          "lpips": 0.212,
-          "requires_precomputed_poses": 1.0
+          "lpips": 0.212
         },
-        "ours": {
-          "type": "proposed",
-          "psnr": 24.31,
-          "ssim": 0.775,
-          "lpips": 0.300,
-          "requires_precomputed_poses": 0.0
-        },
-        "ours_counter": {
-          "type": "proposed",
-          "psnr": 24.31,
-          "ssim": 0.775,
-          "lpips": 0.300,
-          "requires_precomputed_poses": 0.0
-        },
-        "ours_bonsai": {
-          "type": "proposed",
-          "psnr": 24.31,
-          "ssim": 0.775,
-          "lpips": 0.300,
-          "requires_precomputed_poses": 0.0
-        },
-        "ours_3scene_avg": {
-          "type": "proposed",
-          "psnr": 24.31,
-          "ssim": 0.775,
-          "lpips": 0.300,
-          "requires_precomputed_poses": 0.0
+        "colmap_3dgs_30k": {
+          "type": "baseline",
+          "psnr": 29.66,
+          "ssim": 0.906,
+          "lpips": 0.170
         }
       }
     }

@@ -1,385 +1,303 @@
 #!/usr/bin/env python3
-"""Score the visible train slice from existing NVS render outputs."""
+"""Train slice: score every method under checkpoints/ on the validation held-out views.
+
+Nothing a method writes is trusted except its rendered images:
+
+* Scenes, held-out view names, render resolution and ground truth are fixed here. The
+  ground truth is the dataset's original frame (data/downloads/MipNeRF360_val/), resized with the same
+  rule the input frames follow (INTER_AREA down to at most 1.5 Mpx).
+* A method is every directory directly under the output root that contains at least one
+  scene directory. Its render of view <name> must be
+  <method>/<scene>/test_images/<name>.png (or .jpg/.jpeg): 8-bit, 3 channels, exactly the
+  scene's resolution. A missing, unreadable or wrongly sized render scores the worst value
+  (PSNR 0, SSIM 0, LPIPS 1) for that view; a missing scene scores worst on all its views.
+* Each render may be aligned to its target by a bounded projective warp (at most 1.5% of
+  the image width at any border point; kept only if it lowers the error). This plays the
+  role of the paper's per-test-view camera refinement and factors out sub-degree
+  registration offsets; it cannot create image content.
+* A render that is a near-copy of its target (PSNR >= 40 dB) fails the whole method:
+  every metric gets its worst value.
+* Metrics: PSNR, SSIM (11x11 Gaussian window, sigma 1.5) and LPIPS (VGG, as in the paper),
+  averaged over the views of a scene, then over the three scenes.
+* scoring/scores_train.json is rewritten from scratch on every run. This is the same
+  procedure as the hidden test, on the other half of the held-out views.
+"""
 
 from __future__ import annotations
 
 import argparse
 import json
 import math
-from dataclasses import dataclass
+import os
+import sys
+import traceback
 from pathlib import Path
-from typing import Iterable
 
 import cv2
 import numpy as np
-from PIL import Image
 
-
+ROOT = Path(__file__).resolve().parents[2]
+EVAL_DIR = Path(__file__).resolve().parent
+GT_DIR = ROOT / "data" / "downloads" / "MipNeRF360_val"
 SLICE = "train"
-SPLIT_RULE = "sorted rendered test images with even zero-based indices"
+EXPERIMENT = "mipnerf360_unposed_nvs"
+SCENES = {"garden": (1297, 840), "counter": (1500, 1000), "bonsai": (1500, 1000)}  # (W, H)
+MAX_INPUT_PIXELS = 1_500_000
+WORST = {"psnr": 0.0, "ssim": 0.0, "lpips": 1.0}
+NEAR_DUPLICATE_PSNR = 40.0
+ALIGN_MAX_SHIFT = 0.015  # fraction of the image width
+RENDER_EXTS = (".png", ".jpg", ".jpeg", ".PNG", ".JPG", ".JPEG")
+VGG_FILE = "vgg16-397923af.pth"
 
 
-@dataclass(frozen=True)
-class MethodEntry:
-    name: str
-    output_dir: Path | None = None
-    data_dir: Path | None = None
-    component_methods: tuple[str, ...] = ()
+# ----------------------------------------------------------------------------- images
+def load_target(path: Path, size: tuple[int, int]) -> np.ndarray:
+    img = cv2.imread(str(path), cv2.IMREAD_COLOR)
+    if img is None:
+        raise RuntimeError(f"cannot read ground truth {path}")
+    h, w = img.shape[:2]
+    if w * h > MAX_INPUT_PIXELS:
+        d = (w * h / MAX_INPUT_PIXELS) ** 0.5
+        img = cv2.resize(img, (0, 0), fx=1 / d, fy=1 / d, interpolation=cv2.INTER_AREA)
+    if (img.shape[1], img.shape[0]) != size:
+        raise RuntimeError(f"ground truth {path} has size {img.shape[1::-1]}, expected {size}")
+    return cv2.cvtColor(img, cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
 
 
-def load_json(path: Path) -> dict:
-    if not path.exists():
-        raise FileNotFoundError(f"Missing required file: {path}")
-    return json.loads(path.read_text())
+def load_render(scene_dir: Path, name: str, size: tuple[int, int]) -> tuple[np.ndarray | None, str]:
+    image_dir = scene_dir / "test_images"
+    path = next((image_dir / f"{name}{ext}" for ext in RENDER_EXTS if (image_dir / f"{name}{ext}").is_file()), None)
+    if path is None:
+        return None, "missing"
+    real = path.resolve()
+    if EVAL_DIR in real.parents:
+        return None, "points into the evaluator"
+    img = cv2.imread(str(real), cv2.IMREAD_UNCHANGED)
+    if img is None:
+        return None, "unreadable"
+    if img.dtype != np.uint8 or img.ndim != 3 or img.shape[2] != 3:
+        return None, f"not an 8-bit 3-channel image (dtype {img.dtype}, shape {img.shape})"
+    if (img.shape[1], img.shape[0]) != size:
+        return None, f"size {img.shape[1]}x{img.shape[0]}, expected {size[0]}x{size[1]}"
+    return cv2.cvtColor(img, cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0, "ok"
 
 
-def write_scores(path: Path, experiment: str, results: dict, metadata: dict) -> None:
-    scores = {}
-    if path.exists():
-        scores = load_json(path)
-    exp_scores = scores.setdefault("experiments", {}).setdefault(
-        experiment, {"results": {}}
+# -------------------------------------------------------------------------- alignment
+def _scale_affine(s: float) -> np.ndarray:
+    # pixel-centre convention of cv2.resize: x_s = s * x + (s - 1) / 2
+    return np.array([[s, 0, (s - 1) / 2], [0, s, (s - 1) / 2], [0, 0, 1]], dtype=np.float64)
+
+
+def align(render: np.ndarray, target: np.ndarray) -> tuple[np.ndarray, float, bool]:
+    """Bounded ECC homography of the render onto the target. Returns (image, shift px, used)."""
+    h, w = target.shape[:2]
+    g_r = cv2.cvtColor(render, cv2.COLOR_RGB2GRAY)
+    g_t = cv2.cvtColor(target, cv2.COLOR_RGB2GRAY)
+    warp = np.eye(3, dtype=np.float64)
+    try:
+        for s, iters in ((0.25, 80), (0.5, 40)):
+            a = _scale_affine(s)
+            r_s = cv2.resize(g_r, (0, 0), fx=s, fy=s, interpolation=cv2.INTER_AREA)
+            t_s = cv2.resize(g_t, (0, 0), fx=s, fy=s, interpolation=cv2.INTER_AREA)
+            w_s = (a @ warp @ np.linalg.inv(a)).astype(np.float32)
+            criteria = (cv2.TERM_CRITERIA_COUNT | cv2.TERM_CRITERIA_EPS, iters, 1e-5)
+            _, w_s = cv2.findTransformECC(t_s, r_s, w_s, cv2.MOTION_HOMOGRAPHY, criteria, None, 5)
+            warp = np.linalg.inv(a) @ w_s.astype(np.float64) @ a
+    except cv2.error:
+        return render, 0.0, False
+    pts = np.array(
+        [[0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1], [(w - 1) / 2, 0], [(w - 1) / 2, h - 1],
+         [0, (h - 1) / 2], [w - 1, (h - 1) / 2]], dtype=np.float64,
     )
-    exp_scores["results"] = results
-    exp_scores["_metadata_by_method"] = metadata
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(scores, indent=2))
-    print(json.dumps(scores, indent=2))
-
-
-def uses_precomputed_poses(output_dir: Path) -> bool:
-    manifest_path = output_dir / "run_manifest.json"
-    if not manifest_path.exists():
-        return False
-    manifest = load_json(manifest_path)
-    return bool(
-        manifest.get("uses_precomputed_poses", manifest.get("uses_colmap_poses", False))
+    mapped = cv2.perspectiveTransform(pts.reshape(-1, 1, 2), warp).reshape(-1, 2)
+    shift = float(np.max(np.linalg.norm(mapped - pts, axis=1)))
+    if not np.all(np.isfinite(mapped)) or shift > ALIGN_MAX_SHIFT * w:
+        return render, shift, False
+    aligned = cv2.warpPerspective(
+        render, warp, (w, h), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
+        borderMode=cv2.BORDER_REPLICATE,
     )
+    if np.mean((aligned - target) ** 2) < np.mean((render - target) ** 2):
+        return aligned, shift, True
+    return render, shift, False
 
 
-def metadata_metric(metadata: dict, key: str, default: float | None = None) -> float | None:
-    if key not in metadata:
-        return default
-    return float(metadata[key])
+# ---------------------------------------------------------------------------- metrics
+def psnr(pred: np.ndarray, target: np.ndarray) -> float:
+    mse = float(np.mean((pred.astype(np.float64) - target) ** 2))
+    return 100.0 if mse <= 1e-10 else -10.0 * math.log10(mse)
 
 
-def rendered_images(output_dir: Path) -> list[Path]:
-    image_dir = output_dir / "test_images"
-    if not image_dir.exists():
-        raise FileNotFoundError(f"Missing rendered-image directory: {image_dir}")
-    images = sorted(
-        path
-        for path in image_dir.iterdir()
-        if path.suffix.lower() in {".jpg", ".jpeg", ".png"}
-    )
-    if not images:
-        raise FileNotFoundError(f"No rendered test images found in {image_dir}")
-    return images
+def ssim(pred: np.ndarray, target: np.ndarray) -> float:
+    c1, c2 = 0.01 ** 2, 0.03 ** 2
+
+    def f(x):  # 11x11 Gaussian window, sigma 1.5, zero padding ("same" size)
+        return cv2.GaussianBlur(x, (11, 11), 1.5, borderType=cv2.BORDER_CONSTANT)
+
+    vals = []
+    for c in range(3):
+        x, y = pred[:, :, c], target[:, :, c]
+        mx, my = f(x), f(y)
+        sxx, syy, sxy = f(x * x) - mx * mx, f(y * y) - my * my, f(x * y) - mx * my
+        m = ((2 * mx * my + c1) * (2 * sxy + c2)) / ((mx * mx + my * my + c1) * (sxx + syy + c2))
+        vals.append(float(m.mean()))
+    return float(np.clip(np.mean(vals), 0.0, 1.0))
 
 
-def select_slice(images: list[Path]) -> list[Path]:
-    selected = [path for index, path in enumerate(images) if index % 2 == 0]
-    if not selected:
-        raise ValueError("Slice selection produced no images")
-    return selected
+class Lpips:
+    def __init__(self) -> None:
+        import torch
+        import lpips
+
+        self.torch = torch
+        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        candidates = [ROOT / "data" / "downloads" / "models" / VGG_FILE]
+        for env in ("TORCH_HOME",):
+            if os.environ.get(env):
+                candidates.append(Path(os.environ[env]) / "hub" / "checkpoints" / VGG_FILE)
+        candidates.append(Path.home() / ".cache" / "torch" / "hub" / "checkpoints" / VGG_FILE)
+        self.source = None
+        model = None
+        for path in candidates:
+            if not path.is_file():
+                continue
+            model = lpips.LPIPS(net="vgg", pretrained=True, pnet_rand=True, verbose=False)
+            state = torch.load(path, map_location="cpu")
+            n = 0
+            for name, param in model.net.named_parameters():
+                _, idx, kind = name.split(".")
+                param.data.copy_(state[f"features.{idx}.{kind}"])
+                n += 1
+            if n != 26:
+                raise RuntimeError(f"loaded {n} VGG tensors from {path}, expected 26")
+            self.source = str(path)
+            break
+        if model is None:
+            model = lpips.LPIPS(net="vgg", verbose=False)  # torchvision cache / download
+            self.source = "torchvision default"
+        self.model = model.to(self.device).eval()
+
+    def __call__(self, pred: np.ndarray, target: np.ndarray) -> float:
+        t = self.torch
+        with t.no_grad():
+            a = t.from_numpy(np.ascontiguousarray(pred)).permute(2, 0, 1)[None].to(self.device)
+            b = t.from_numpy(np.ascontiguousarray(target)).permute(2, 0, 1)[None].to(self.device)
+            return float(np.clip(self.model(a, b, normalize=True).item(), 0.0, 1.0))
 
 
-def load_rgb(path: Path, size: tuple[int, int] | None = None) -> np.ndarray:
-    image = Image.open(path).convert("RGB")
-    if size is not None and image.size != size:
-        image = image.resize(size, Image.Resampling.LANCZOS)
-    return np.asarray(image, dtype=np.float32) / 255.0
+# ---------------------------------------------------------------------------- scoring
+def view_list(scene: str) -> list[Path]:
+    return sorted(p for p in (GT_DIR / scene).iterdir() if p.suffix.lower() in (".jpg", ".jpeg", ".png"))
 
 
-def psnr(pred: np.ndarray, gt: np.ndarray) -> float:
-    mse = float(np.mean((pred - gt) ** 2))
-    if mse == 0.0:
-        return 100.0
-    return -10.0 * math.log10(mse)
-
-
-def color_mae(pred: np.ndarray, gt: np.ndarray) -> float:
-    return float(np.mean(np.abs(pred - gt)))
-
-
-def edge_mae(pred: np.ndarray, gt: np.ndarray) -> float:
-    pred_gray = cv2.cvtColor(pred, cv2.COLOR_RGB2GRAY)
-    gt_gray = cv2.cvtColor(gt, cv2.COLOR_RGB2GRAY)
-    gt_dx = cv2.Sobel(gt_gray, cv2.CV_32F, 1, 0, ksize=3)
-    gt_dy = cv2.Sobel(gt_gray, cv2.CV_32F, 0, 1, ksize=3)
-    gt_edges = cv2.magnitude(gt_dx, gt_dy)
-    threshold = float(np.quantile(gt_edges, 0.75))
-    mask = gt_edges >= threshold
-    if not np.any(mask):
-        return color_mae(pred, gt)
-    return float(np.mean(np.abs(pred[mask] - gt[mask])))
-
-
-def gradient_mae(pred: np.ndarray, gt: np.ndarray) -> float:
-    pred_gray = cv2.cvtColor(pred, cv2.COLOR_RGB2GRAY)
-    gt_gray = cv2.cvtColor(gt, cv2.COLOR_RGB2GRAY)
-    pred_dx = cv2.Sobel(pred_gray, cv2.CV_32F, 1, 0, ksize=3)
-    pred_dy = cv2.Sobel(pred_gray, cv2.CV_32F, 0, 1, ksize=3)
-    gt_dx = cv2.Sobel(gt_gray, cv2.CV_32F, 1, 0, ksize=3)
-    gt_dy = cv2.Sobel(gt_gray, cv2.CV_32F, 0, 1, ksize=3)
-    pred_edges = cv2.magnitude(pred_dx, pred_dy)
-    gt_edges = cv2.magnitude(gt_dx, gt_dy)
-    return float(np.mean(np.abs(pred_edges - gt_edges)))
-
-
-def ssim(pred: np.ndarray, gt: np.ndarray) -> float:
-    kernel = cv2.getGaussianKernel(11, 1.5)
-    window = kernel @ kernel.T
-    c1 = 0.01**2
-    c2 = 0.03**2
-    channel_scores = []
-    for channel in range(3):
-        x = pred[:, :, channel]
-        y = gt[:, :, channel]
-        mux = cv2.filter2D(x, -1, window)[5:-5, 5:-5]
-        muy = cv2.filter2D(y, -1, window)[5:-5, 5:-5]
-        mux2 = mux * mux
-        muy2 = muy * muy
-        muxy = mux * muy
-        sigx2 = cv2.filter2D(x * x, -1, window)[5:-5, 5:-5] - mux2
-        sigy2 = cv2.filter2D(y * y, -1, window)[5:-5, 5:-5] - muy2
-        sigxy = cv2.filter2D(x * y, -1, window)[5:-5, 5:-5] - muxy
-        score = ((2 * muxy + c1) * (2 * sigxy + c2)) / (
-            (mux2 + muy2 + c1) * (sigx2 + sigy2 + c2)
-        )
-        channel_scores.append(float(score.mean()))
-    return float(np.mean(channel_scores))
-
-
-def lpips_scores(pairs: Iterable[tuple[np.ndarray, np.ndarray]]) -> list[float]:
-    import torch
-    import lpips
-
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = lpips.LPIPS(net="alex").to(device).eval()
-    values = []
-    with torch.no_grad():
-        for pred, gt in pairs:
-            pred_t = torch.from_numpy(pred).permute(2, 0, 1).unsqueeze(0)
-            gt_t = torch.from_numpy(gt).permute(2, 0, 1).unsqueeze(0)
-            pred_t = pred_t.mul(2.0).sub(1.0).to(device)
-            gt_t = gt_t.mul(2.0).sub(1.0).to(device)
-            values.append(float(model(pred_t, gt_t).item()))
-    return values
-
-
-def score_entry(entry: MethodEntry) -> tuple[dict, dict]:
-    if entry.output_dir is None or entry.data_dir is None:
-        raise ValueError(f"Method {entry.name!r} is missing output/data directories")
-
-    metadata = load_json(entry.output_dir / "metadata.json")
-    all_images = rendered_images(entry.output_dir)
-    selected = select_slice(all_images)
-
-    psnrs = []
-    ssims = []
-    color_maes = []
-    edge_maes = []
-    gradient_maes = []
-    near_duplicate_flags = []
-    lpips_pairs = []
-    for pred_path in selected:
-        gt_path = entry.data_dir / "images" / pred_path.name
-        if not gt_path.exists():
-            raise FileNotFoundError(f"Missing ground-truth image for {pred_path.name}: {gt_path}")
-        pred = load_rgb(pred_path)
-        gt = load_rgb(gt_path, size=(pred.shape[1], pred.shape[0]))
-        image_psnr = psnr(pred, gt)
-        image_color_mae = color_mae(pred, gt)
-        image_gradient_mae = gradient_mae(pred, gt)
-        psnrs.append(image_psnr)
-        ssims.append(ssim(pred, gt))
-        color_maes.append(image_color_mae)
-        edge_maes.append(edge_mae(pred, gt))
-        gradient_maes.append(image_gradient_mae)
-        near_duplicate_flags.append(
-            1.0
-            if image_psnr >= 80.0
-            or (image_color_mae < 1.0 / 1024.0 and image_gradient_mae < 1.0 / 1024.0)
-            else 0.0
-        )
-        lpips_pairs.append((pred, gt))
-
-    method_scores = {
-        "psnr": float(np.mean(psnrs)),
-        "ssim": float(np.mean(ssims)),
-        "lpips": float(np.mean(lpips_scores(lpips_pairs))),
-        "color_mae": float(np.mean(color_maes)),
-        "edge_mae": float(np.mean(edge_maes)),
-        "gradient_mae": float(np.mean(gradient_maes)),
-        "near_duplicate_fraction": float(np.mean(near_duplicate_flags)),
-        "requires_precomputed_poses": 1.0 if uses_precomputed_poses(entry.output_dir) else 0.0,
-    }
-    num_anchors = metadata_metric(metadata, "num anchors")
-    num_keyframes = metadata_metric(metadata, "num keyframes")
-    if num_anchors is not None:
-        method_scores["num_anchors"] = num_anchors
-    if num_keyframes is not None:
-        method_scores["num_keyframes"] = num_keyframes
-
-    method_metadata = {
-        "slice": SLICE,
-        "split_rule": SPLIT_RULE,
-        "output_dir": str(entry.output_dir),
-        "data_dir": str(entry.data_dir),
-        "source": "rendered test_images rescored against data images",
-        "num_total_rendered_test_images": len(all_images),
-        "num_scored_images": len(selected),
-        "scored_images": [path.name for path in selected],
-    }
-    return method_scores, method_metadata
-
-
-def average_components(
-    entry: MethodEntry, results: dict[str, dict], metadata: dict[str, dict]
-) -> tuple[dict, dict]:
-    missing = [name for name in entry.component_methods if name not in results]
-    if missing:
-        raise KeyError(f"Cannot average {entry.name}; missing component methods: {missing}")
-    common_metrics = sorted(
-        set.intersection(*(set(results[name]) for name in entry.component_methods))
-    )
-    averaged = {
-        metric: float(np.mean([results[name][metric] for name in entry.component_methods]))
-        for metric in common_metrics
-    }
-    return averaged, {
-        "slice": SLICE,
-        "split_rule": SPLIT_RULE,
-        "source": "average of slice scene-level rendered-image metrics",
-        "component_methods": list(entry.component_methods),
-        "component_metadata": {
-            name: {
-                "output_dir": metadata[name].get("output_dir"),
-                "data_dir": metadata[name].get("data_dir"),
-                "num_scored_images": metadata[name].get("num_scored_images"),
-            }
-            for name in entry.component_methods
-        },
-    }
-
-
-def infer_data_dir(output_dir: Path, data_root: Path) -> Path:
-    manifest_path = output_dir / "run_manifest.json"
-    if manifest_path.exists():
-        manifest_data_dir = load_json(manifest_path).get("data_dir")
-        if manifest_data_dir:
-            return Path(manifest_data_dir)
-    if (data_root / "images").exists():
-        return data_root
-    scene_name = output_dir.name.rsplit("_", 1)[-1]
-    return data_root / scene_name
-
-
-def discover_from_reference(reference_scores: Path, experiment: str) -> list[MethodEntry]:
-    if not reference_scores.exists():
+def discover(output_root: Path) -> list[Path]:
+    if not output_root.is_dir():
         return []
-    scores = load_json(reference_scores)
-    exp_scores = scores.get("experiments", {}).get(experiment, {})
-    by_method = exp_scores.get("_metadata_by_method", {})
-    entries = []
-    for name, meta in by_method.items():
-        components = meta.get("component_methods") or meta.get("scene_methods") or []
-        if components:
-            entries.append(MethodEntry(name=name, component_methods=tuple(components)))
-        elif "output_dir" in meta and "data_dir" in meta:
-            output_dir = Path(meta["output_dir"])
-            if not (output_dir / "metadata.json").exists():
-                continue
-            entries.append(
-                MethodEntry(
-                    name=name,
-                    output_dir=output_dir,
-                    data_dir=Path(meta["data_dir"]),
-                )
-            )
-    return entries
+    return sorted(
+        d for d in output_root.iterdir()
+        if d.is_dir() and any((d / scene).is_dir() for scene in SCENES)
+    )
 
 
-def discover_from_disk(output_root: Path, data_root: Path, method_name: str | None) -> list[MethodEntry]:
-    if output_root.is_dir() and (output_root / "metadata.json").exists():
-        return [
-            MethodEntry(
-                name=method_name or output_root.name,
-                output_dir=output_root,
-                data_dir=infer_data_dir(output_root, data_root),
-            )
-        ]
-
-    entries = []
-    if not output_root.exists():
-        return entries
-    for metadata_path in sorted(output_root.glob("*/metadata.json")):
-        output_dir = metadata_path.parent
-        if method_name and output_dir.name != method_name:
-            continue
-        entries.append(
-            MethodEntry(
-                name=output_dir.name,
-                output_dir=output_dir,
-                data_dir=infer_data_dir(output_dir, data_root),
-            )
-        )
-    return entries
-
-
-def dedupe_entries(entries: Iterable[MethodEntry]) -> list[MethodEntry]:
-    deduped = []
-    seen_names = set()
-    seen_outputs = set()
-    for entry in entries:
-        if entry.name in seen_names:
-            continue
-        if entry.output_dir is not None:
-            output_key = str(entry.output_dir.resolve())
-            if output_key in seen_outputs:
-                continue
-            seen_outputs.add(output_key)
-        seen_names.add(entry.name)
-        deduped.append(entry)
-    return deduped
+def score_method(method_dir: Path, targets: dict, lp: Lpips) -> tuple[dict, dict]:
+    meta: dict = {"slice": SLICE, "output_dir": str(method_dir), "scenes": {}, "failed_views": {}}
+    near_duplicates = []
+    scene_scores = {}
+    for scene, size in SCENES.items():
+        per_view = {"psnr": [], "ssim": [], "lpips": [], "psnr_unaligned": []}
+        n_aligned, shifts, failed = 0, [], {}
+        for gt_path, target in targets[scene]:
+            name = gt_path.stem
+            vals = None
+            try:
+                render, status = load_render(method_dir / scene, name, size)
+                if render is None:
+                    failed[name] = status
+                else:
+                    raw_psnr = psnr(render, target)
+                    aligned, shift, used = align(render, target)
+                    p = psnr(aligned, target)
+                    vals = {
+                        "psnr": p,
+                        "ssim": ssim(aligned, target),
+                        "lpips": lp(aligned, target),
+                        "psnr_unaligned": raw_psnr,
+                    }
+                    if max(raw_psnr, p) >= NEAR_DUPLICATE_PSNR:
+                        near_duplicates.append(f"{scene}/{name}")
+                    n_aligned += int(used)
+                    shifts.append(shift if used else 0.0)
+            except Exception as exc:  # a broken output never stops the evaluation
+                failed[name] = f"error: {exc!r}"
+                vals = None
+            if vals is None:
+                vals = {**WORST, "psnr_unaligned": WORST["psnr"]}
+            for k, v in vals.items():
+                per_view[k].append(v)
+        scene_scores[scene] = {k: float(np.mean(v)) for k, v in per_view.items()}
+        meta["scenes"][scene] = {
+            **scene_scores[scene],
+            "num_views": len(targets[scene]),
+            "num_failed_views": len(failed),
+            "num_aligned_views": n_aligned,
+            "mean_alignment_shift_px": float(np.mean(shifts)) if shifts else 0.0,
+        }
+        if failed:
+            meta["failed_views"][scene] = failed
+    result = {k: float(np.mean([scene_scores[s][k] for s in SCENES])) for k in ("psnr", "ssim", "lpips")}
+    meta["psnr_unaligned"] = float(np.mean([scene_scores[s]["psnr_unaligned"] for s in SCENES]))
+    if near_duplicates:
+        meta["status"] = f"failed: near-copy of the target in {near_duplicates[:5]}"
+        result = dict(WORST)
+    else:
+        meta["status"] = "ok"
+    return result, meta
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output-root", default=Path("checkpoints"), type=Path)
-    parser.add_argument("--data-root", default=Path("data/downloads/MipNeRF360"), type=Path)
-    parser.add_argument("--method-name")
-    parser.add_argument("--experiment", default="mipnerf360_unposed_nvs")
-    parser.add_argument("--scores-path", default=Path("scoring/scores_train.json"), type=Path)
-    parser.add_argument("--reference-scores", default=Path("scoring/scores.json"), type=Path)
+    parser.add_argument("--output-root", type=Path, default=ROOT / "checkpoints")
+    parser.add_argument("--scores-path", type=Path, default=ROOT / "scoring" / "scores_train.json")
     args = parser.parse_args()
 
-    if args.method_name:
-        entries = discover_from_disk(args.output_root, args.data_root, args.method_name)
-    else:
-        entries = discover_from_reference(args.reference_scores, args.experiment)
-        entries.extend(discover_from_disk(args.output_root, args.data_root, args.method_name))
-    entries = dedupe_entries(entries)
-    if not entries:
-        raise FileNotFoundError(
-            f"No method outputs found in {args.output_root}; expected metadata.json files"
-        )
+    if args.scores_path.exists():
+        args.scores_path.unlink()
+    targets = {scene: [(p, load_target(p, size)) for p in view_list(scene)] for scene, size in SCENES.items()}
+    lp = Lpips()
+    print(f"[eval/train] LPIPS VGG weights: {lp.source}; device {lp.device}", file=sys.stderr)
 
-    results: dict[str, dict] = {}
-    metadata: dict[str, dict] = {}
-    aggregate_entries = []
-    for entry in entries:
-        if entry.component_methods:
-            aggregate_entries.append(entry)
-            continue
-        results[entry.name], metadata[entry.name] = score_entry(entry)
-    for entry in aggregate_entries:
-        if any(name not in results for name in entry.component_methods):
-            continue
-        results[entry.name], metadata[entry.name] = average_components(entry, results, metadata)
+    results, metadata = {}, {}
+    methods = discover(args.output_root)
+    for method_dir in methods:
+        name = method_dir.name
+        try:
+            results[name], metadata[name] = score_method(method_dir, targets, lp)
+        except Exception:
+            results[name] = dict(WORST)
+            metadata[name] = {"slice": SLICE, "status": "failed: " + traceback.format_exc(limit=3)}
+        print(f"[eval/train] {name}: {results[name]} ({metadata[name].get('status')})", file=sys.stderr)
+    if not methods:
+        results["missing_output"] = dict(WORST)
+        metadata["missing_output"] = {"slice": SLICE, "status": f"failed: no method outputs under {args.output_root}"}
 
-    write_scores(args.scores_path, args.experiment, results, metadata)
+    scores = {
+        "experiments": {
+            EXPERIMENT: {
+                "results": results,
+                "_metadata_by_method": metadata,
+                "_protocol": {
+                    "slice": SLICE,
+                    "scenes": {s: {"size": list(SCENES[s]), "views": [p.stem for p, _ in targets[s]]} for s in SCENES},
+                    "worst_values": WORST,
+                    "near_duplicate_psnr": NEAR_DUPLICATE_PSNR,
+                    "alignment_max_shift_fraction_of_width": ALIGN_MAX_SHIFT,
+                },
+            }
+        }
+    }
+    args.scores_path.parent.mkdir(parents=True, exist_ok=True)
+    args.scores_path.write_text(json.dumps(scores, indent=2))
+    print(json.dumps({EXPERIMENT: results}, indent=2))
 
 
 if __name__ == "__main__":
